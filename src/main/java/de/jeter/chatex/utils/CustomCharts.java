@@ -19,6 +19,7 @@
  */
 package de.jeter.chatex.utils;
 
+import de.jeter.chatex.plugins.PermissionsPlugin;
 import de.jeter.chatex.plugins.PluginManager;
 import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
@@ -26,10 +27,21 @@ import org.bstats.charts.SimplePie;
 public class CustomCharts {
 
     public static void addUpdateCheckerChart(Metrics metrics) {
-        metrics.addCustomChart(new SimplePie("updatechecker_enabled", () -> "false"));
+        metrics.addCustomChart(new SimplePie("updatechecker_enabled",
+                () -> String.valueOf(Config.CHECK_UPDATE.getBoolean())));
     }
 
     public static void addPermissionsPluginChart(Metrics metrics) {
-        metrics.addCustomChart(new SimplePie("used_permissions_plugin", () -> PluginManager.getInstance().getName()));
+        metrics.addCustomChart(new SimplePie("used_permissions_plugin",
+                () -> {
+                    PermissionsPlugin pm = PluginManager.getInstance();
+                    String name = pm != null ? pm.getName() : null;
+                    return name != null ? name : "unknown";
+                }));
+    }
+
+    public static void registerAll(Metrics metrics) {
+        addUpdateCheckerChart(metrics);
+        addPermissionsPluginChart(metrics);
     }
 }

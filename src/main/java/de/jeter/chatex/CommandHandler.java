@@ -87,7 +87,6 @@ public class CommandHandler implements CommandExecutor, TabCompleter {
             Map<String, String> values = new HashMap<>();
             values.put("%clearer%", clearerName);
 
-            // one message with many empty lines pushes the old chat out of the screen
             String blank = "§r";
             for (Player player : Bukkit.getOnlinePlayers()) {
                 for (int i = 0; i < 150; i++) {

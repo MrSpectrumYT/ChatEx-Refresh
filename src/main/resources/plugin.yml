@@ -1,12 +1,13 @@
 name: ChatEx-Refresh
 main: de.jeter.chatex.ChatEx
 version: ${project.version}
-license: GPL-2.0
+license: GPL-2.0-or-later
 authors: [Jeter, Wizard_x, MrSpectrumYT]
 description: "ChatEx-Refresh — a fork of the ChatEx plugin. Based on the original ChatEx by TheJeterLP. Additional original contribution: Wizard_x."
 softdepend: [LuckPerms, PlaceholderAPI]
-api-version: 1.13
+api-version: 1.18
 folia-supported: true
+website: https://modrinth.com/plugin/chatex-refresh
 
 commands:
   chatex:
@@ -41,8 +42,8 @@ permissions:
   chatex.chat.colorgradient:
     description: Permission to use gradient colors in /color
     default: op
-  сhatex.chat.color:
-    description: "All color permissions (legacy + HEX + gradient + magic)"
+  chatex.chat.color:
+    description: "All color permissions (legacy + HEX + magic)"
     default: op
     children:
       chatex.chat.colorlegacy: true
@@ -67,6 +68,12 @@ permissions:
   chatex.chat.minimessagerainbow:
     description: "Permission to use MiniMessage <rainbow> tag"
     default: op
+  chatex.chat.minimessagetransition:
+    description: "Permission to use MiniMessage <transition> tag"
+    default: op
+  chatex.chat.minimessageshadow:
+    description: "Permission to use MiniMessage <shadow> tag"
+    default: op
   chatex.chat.minimessageurl:
     description: "Permission to use <click:open_url> (links)"
     default: op
@@ -83,7 +90,7 @@ permissions:
     description: "Permission to use <hover:show_text>"
     default: op
   chatex.chat.minimessageinsertion:
-    description: "Permission to use <insertion>"
+    description: "Permission to use <insertion> / <insert>"
     default: op
   chatex.chat.minimessagekeybind:
     description: "Permission to use <key> keybind tag"
@@ -97,6 +104,24 @@ permissions:
   chatex.chat.minimessagenewline:
     description: "Permission to use <newline> tag"
     default: op
+  chatex.chat.minimessagepride:
+    description: "Permission to use MiniMessage <pride> tag"
+    default: op
+  chatex.chat.minimessagesprite:
+    description: "Permission to use MiniMessage <sprite> tag"
+    default: op
+  chatex.chat.minimessagehead:
+    description: "Permission to use MiniMessage <head> tag"
+    default: op
+  chatex.chat.minimessagenbt:
+    description: "Permission to use MiniMessage <nbt> and <data> tags"
+    default: op
+  chatex.chat.minimessageselector:
+    description: "Permission to use MiniMessage <selector> and <sel> tags"
+    default: op
+  chatex.chat.minimessagescore:
+    description: "Permission to use MiniMessage <score> tag"
+    default: op
   chatex.chat.minimessage:
     description: All MiniMessage permissions
     default: op
@@ -107,6 +132,8 @@ permissions:
       chatex.chat.minimessagemagic: true
       chatex.chat.minimessagegradient: true
       chatex.chat.minimessagerainbow: true
+      chatex.chat.minimessagetransition: true
+      chatex.chat.minimessageshadow: true
       chatex.chat.minimessageurl: true
       chatex.chat.minimessagesuggest: true
       chatex.chat.minimessagecommand: true
@@ -117,6 +144,12 @@ permissions:
       chatex.chat.minimessagefont: true
       chatex.chat.minimessagelang: true
       chatex.chat.minimessagenewline: true
+      chatex.chat.minimessagepride: true
+      chatex.chat.minimessagesprite: true
+      chatex.chat.minimessagehead: true
+      chatex.chat.minimessagenbt: true
+      chatex.chat.minimessageselector: true
+      chatex.chat.minimessagescore: true
   chatex.antispam.bypass:
     description: Permission to bypass the antispam system
     default: op

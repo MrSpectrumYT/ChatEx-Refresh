@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&f広告は許可されていません！'
     BlockedWord: '&fこの言葉は許可されていません！'
-    AdNotify: '&#9B2D30%player%&r &fがチャットで &#9B2D30%message%&r &fを書き込もうとしました！'
+    AdNotify: '&#9B2D30%player%&r &fが &#9B2D30%message%&r &fを書き込もうとしました！'
     NoOneListens: '&f近くにあなたの声を聞くプレイヤーがいません！グローバルモードを試してください！'
+    EmptyMessage: '&f空のメッセージは送信できません！'
   NoColorPermission: '&fレガシーカラーを使用する権限がありません！'
   NoModifierPermission: '&fフォーマットコードを使用する権限がありません！'
   NoHexPermission: '&fHEXカラーを使用する権限がありません！'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&f個人チャットカラーが設定されているため、チャットで色やテキスト装飾を使用できません！ <hover:show_text:''<#9B2D30>クリックしてチャットカラーをリセット''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r で削除してください。'
     Usage: |-
-      &f&fカラーチャットの使用法:
+      &f
+      &fカラーチャットの使用法:
       &f● <hover:show_text:'&#F34723レガシーカラーの例を提案'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— レガシーカラーを設定します。
       &f● <hover:show_text:'&#F34723HEXカラー例1を提案'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— HEXカラーを設定します。
       &f● <hover:show_text:'&#F34723HEXカラー例2を提案'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— HEXカラーを設定します。
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fMiniMessage obfuscatedタグを使用する権限がありません！'
     NoGradient: '&fMiniMessage gradientタグを使用する権限がありません！'
     NoRainbow: '&fMiniMessage rainbowタグを使用する権限がありません！'
+    NoTransition: '&fMiniMessage transitionタグを使用する権限がありません！'
+    NoShadow: '&fMiniMessage shadowタグを使用する権限がありません！'
     NoUrl: '&fチャットでクリック可能なリンクを使用する権限がありません！'
     NoSuggest: '&fチャットで suggest-command タグを使用する権限がありません！'
     NoCommand: '&fチャットで run-command タグを使用する権限がありません！'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fチャットで font タグを使用する権限がありません！'
     NoLang: '&fチャットで translatable タグを使用する権限がありません！'
     NoNewline: '&fチャットで newline タグを使用する権限がありません！'
+    NoPride: '&fMiniMessageのprideタグを使用する権限がありません！'
+    NoSprite: '&fMiniMessageのspriteタグを使用する権限がありません！'
+    NoHead: '&fMiniMessageのheadタグを使用する権限がありません！'
+    NoNbt: '&fMiniMessageのNBT/dataタグを使用する権限がありません！'
+    NoSelector: '&fMiniMessageのselectorタグを使用する権限がありません！'
+    NoScore: '&fMiniMessageのscoreタグを使用する権限がありません！'
+    NoTag: '&fこのタグを使用する権限がありません！'
   CommandResult:
     NoPermission: '&fこの権限がありません！権限: &#9B2D30%perm%&r&f。'
     WrongUsage: '&f使用方法が間違っています！ <hover:show_text:''&#F34723クリックして /%cmd% help を実行''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f と入力してください！'

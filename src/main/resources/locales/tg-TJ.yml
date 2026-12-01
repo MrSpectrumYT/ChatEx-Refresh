@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fРеклама иҷозат дода намешавад!'
     BlockedWord: '&fИн калима иҷозат дода намешавад!'
-    AdNotify: '&#9B2D30%player%&r &fкӯшиш кард, ки &#9B2D30%message%&r &fро дар чат нависад!'
+    AdNotify: '&#9B2D30%player%&r &fкӯшиш кард нависад &#9B2D30%message%&r&f!'
     NoOneListens: '&fДар наздикӣ бозигароне нест, ки шуморо шунаванд! Реҷаи глобалиро санҷед!'
+    EmptyMessage: '&fШумо паёми холӣ фиристода наметавонед!'
   NoColorPermission: '&fШумо иҷозати истифодаи рангҳои legacy надоред!'
   NoModifierPermission: '&fШумо иҷозати истифодаи кодҳои форматкунӣ надоред!'
   NoHexPermission: '&fШумо иҷозати истифодаи рангҳои HEX надоред!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fШумо ранги шахсии чат доред, бинобар ин шумо наметавонед рангҳо ё форматкунии матнро дар чат истифода баред! Барои нест кардани он <hover:show_text:''<#9B2D30>Барои аз нав танзим кардани ранги чат клик кунед''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r-ро истифода баред.'
     Usage: |-
-      &f&fИстифодаи чати рангин:
+      &f
+      &fИстифодаи чати рангин:
       &f● <hover:show_text:'&#F34723Намунаи ранги legacy-ро пешниҳод кунед'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— ранги legacy-ро танзим кунед.
       &f● <hover:show_text:'&#F34723Намунаи №1 ранги HEX-ро пешниҳод кунед'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— ранги HEX-ро танзим кунед.
       &f● <hover:show_text:'&#F34723Намунаи №2 ранги HEX-ро пешниҳод кунед'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— ранги HEX-ро танзим кунед.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fШумо иҷозати истифодаи теги obfuscated-и MiniMessage надоред!'
     NoGradient: '&fШумо иҷозати истифодаи теги gradient-и MiniMessage надоред!'
     NoRainbow: '&fШумо иҷозати истифодаи теги rainbow-и MiniMessage надоред!'
+    NoTransition: '&fШумо иҷозати истифодаи теги transition-и MiniMessage надоред!'
+    NoShadow: '&fШумо иҷозати истифодаи теги shadow-и MiniMessage надоред!'
     NoUrl: '&fШумо иҷозати истифодаи пайвандҳои кликшаванда дар чат надоред!'
     NoSuggest: '&fШумо иҷозати истифодаи теги suggest-command дар чат надоред!'
     NoCommand: '&fШумо иҷозати истифодаи теги run-command дар чат надоред!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fШумо иҷозати истифодаи теги font дар чат надоред!'
     NoLang: '&fШумо иҷозати истифодаи теги translatable дар чат надоред!'
     NoNewline: '&fШумо иҷозати истифодаи теги newline дар чат надоред!'
+    NoPride: '&fШумо барои истифодаи теги pride-и MiniMessage иҷозат надоред!'
+    NoSprite: '&fШумо барои истифодаи теги sprite-и MiniMessage иҷозат надоред!'
+    NoHead: '&fШумо барои истифодаи теги head-и MiniMessage иҷозат надоред!'
+    NoNbt: '&fШумо барои истифодаи теги NBT/data-и MiniMessage иҷозат надоред!'
+    NoSelector: '&fШумо барои истифодаи теги selector-и MiniMessage иҷозат надоред!'
+    NoScore: '&fШумо барои истифодаи теги score-и MiniMessage иҷозат надоред!'
+    NoTag: '&fШумо барои истифодаи ин тег иҷозат надоред!'
   CommandResult:
     NoPermission: '&fШумо барои ин иҷозат надоред! Иҷозат: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fИстифодаи нодуруст! Лутфан <hover:show_text:''&#F34723Барои иҷрои /%cmd% help клик кунед''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f-ро нависед!'

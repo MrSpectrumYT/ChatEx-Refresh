@@ -20,54 +20,110 @@
 package de.jeter.chatex.utils;
 
 import de.jeter.chatex.ChatEx;
+import de.jeter.chatex.text.Fmt;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-public class MentionManager {
+public final class MentionManager {
 
     private static volatile String cachedName;
     private static volatile Sound cachedSound;
     private static volatile String cachedKey;
 
+    private MentionManager() {
+    }
+
     public static void processMentions(Player sender, String message) {
         processMentionsWithRecipients(sender, message, null);
     }
 
-    /** {@code message} must be plain text (no color codes). */
     public static void processMentionsWithRecipients(Player sender, String message, Collection<Player> recipients) {
         if (!Config.MENTION_ENABLED.getBoolean()) return;
         if (!sender.hasPermission("chatex.mention")) return;
 
-        Set<Player> mentioned = new HashSet<>();
-        for (String word : message.split("\\s+")) {
-            String cleanWord = word.replaceAll("[^\\p{L}\\p{N}_]", "");
-            if (cleanWord.isEmpty() || cleanWord.equalsIgnoreCase(sender.getName())) {
-                continue;
-            }
-            Player target = Bukkit.getPlayerExact(cleanWord);
-            if (target != null && target.isOnline()) {
-                if (recipients != null && !recipients.contains(target)) {
-                    continue;
-                }
-                mentioned.add(target);
-            }
-        }
-
-        for (Player player : mentioned) {
-            ChatEx.getInstance().getTaskManager().runForEntity(player, () -> playMentionSound(player));
+        for (Player target : findMentioned(sender, message, recipients)) {
+            ChatEx.getInstance().getTaskManager().runForEntity(target, () -> playMentionSound(target));
         }
     }
+    
+    public static String applyFormat(Player sender, String messageMM, String plain, Collection<Player> recipients) {
+        return applyFormat(sender, messageMM, plain, recipients, false);
+    }
 
-    /**
-     * The sound is looked up by reflection, because Sound is an enum on old servers and an
-     * interface on new ones. The config accepts SOUND_NAME or a key like block.note_block.pling.
-     */
+    public static String applyFormat(Player sender, String messageMM, String plain, Collection<Player> recipients, boolean isGlobal) {
+        if (!Config.MENTION_ENABLED.getBoolean()) return messageMM;
+        if (!sender.hasPermission("chatex.mention")) return messageMM;
+
+        Set<Player> mentioned = findMentioned(sender, plain, recipients);
+        if (mentioned.isEmpty()) return messageMM;
+
+        for (Player target : mentioned) {
+            ChatEx.getInstance().getTaskManager().runForEntity(target, () -> playMentionSound(target));
+        }
+
+        String format = isGlobal ? Config.MENTION_GLOBAL_FORMAT.getString() : Config.MENTION_FORMAT.getString();
+        if (isGlobal && (format == null || format.isEmpty())) {
+            format = Config.MENTION_FORMAT.getString();
+        }
+
+        if (format == null || format.isEmpty()) return messageMM;
+
+        List<Player> sorted = mentioned.stream()
+                .sorted((a, b) -> Integer.compare(b.getName().length(), a.getName().length()))
+                .toList();
+
+        Map<String, String> replacements = new HashMap<>();
+        StringBuilder names = new StringBuilder();
+        for (Player target : sorted) {
+            String name = target.getName();
+            String replacement = format.replace("%player%", name);
+            replacement = Utils.replacePlayerPlaceholders(target, replacement);
+            replacements.put(name.toLowerCase(Locale.ROOT), Fmt.toMM(replacement));
+            if (names.length() > 0) names.append('|');
+            names.append(Pattern.quote(name));
+        }
+
+        Pattern pat = Pattern.compile("(?i)(?<!\\w)@?(?:" + names + ")(?!\\w)");
+        Matcher m = pat.matcher(messageMM);
+        StringBuffer sb = new StringBuffer();
+        while (m.find()) {
+            String found = m.group();
+            if (found.startsWith("@")) found = found.substring(1);
+            String replacement = replacements.get(found.toLowerCase(Locale.ROOT));
+            m.appendReplacement(sb, Matcher.quoteReplacement(replacement != null ? replacement : m.group()));
+        }
+        m.appendTail(sb);
+        return sb.toString();
+    }
+
+    private static Set<Player> findMentioned(Player sender, String plain, Collection<Player> recipients) {
+        Set<Player> mentioned = new HashSet<>();
+        if (plain == null || plain.isEmpty()) return mentioned;
+
+        for (String word : plain.split("\\s+")) {
+            String clean = word.startsWith("@") ? word.substring(1) : word;
+            clean = clean.replaceAll("[^\\p{L}\\p{N}_]", "");
+            if (clean.isEmpty() || clean.equalsIgnoreCase(sender.getName())) continue;
+
+            Player target = Bukkit.getPlayerExact(clean);
+            if (target == null || !target.isOnline()) continue;
+            if (recipients != null && !recipients.contains(target)) continue;
+            mentioned.add(target);
+        }
+        return mentioned;
+    }
+
     private static void resolve(String name) {
         if (name.equals(cachedName)) return;
         Sound found = null;

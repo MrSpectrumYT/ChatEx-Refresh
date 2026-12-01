@@ -35,11 +35,11 @@ public class SimpleAdManager implements AdManager {
     private static final Pattern webpattern = Pattern.compile("((?:[\\w-]+)(?:\\.[\\w-]+)+)(?:[\\w.,@?^=%&amp;:\\/~+#-]*[\\w@?^=%&\\/~+#-])?");
 
     private static boolean checkForIPPattern(String message) {
-        message = message.replaceAll(" ", "");
+        message = message.replace(" ", "");
         Matcher regexMatcher = ipPattern.matcher(message);
         while (regexMatcher.find()) {
             if (regexMatcher.group().length() != 0) {
-                String text = regexMatcher.group().trim().replaceAll("http://", "").replaceAll("https://", "").split("/")[0];
+                String text = regexMatcher.group().trim().replace("http://", "").replace("https://", "").split("/")[0];
 
                 if (text.split("\\.").length > 4) {
                     String[] domains = text.split("\\.");
@@ -61,12 +61,12 @@ public class SimpleAdManager implements AdManager {
     }
 
     private static boolean checkForWebPattern(String message) {
-        message = Config.ADS_REPLACE_COMMAS.getBoolean() ? message.replaceAll(",", ".") : message;
-        message = message.replaceAll(" ", "");
+        message = Config.ADS_REPLACE_COMMAS.getBoolean() ? message.replace(",", ".") : message;
+        message = message.replace(" ", "");
         Matcher regexMatcher = webpattern.matcher(message);
         while (regexMatcher.find()) {
             if (regexMatcher.group().length() != 0) {
-                String text = regexMatcher.group().trim().replaceAll("http://", "").replaceAll("https://", "").split("/")[0];
+                String text = regexMatcher.group().trim().replace("http://", "").replace("https://", "").split("/")[0];
 
                 if (text.split("\\.").length > 2) {
                     String[] domains = text.split("\\.");

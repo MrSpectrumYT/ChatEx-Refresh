@@ -22,52 +22,22 @@ package de.jeter.chatex;
 import de.jeter.chatex.plugins.PluginManager;
 import de.jeter.chatex.text.Fmt;
 import de.jeter.chatex.text.MessageGuard;
-import de.jeter.chatex.text.MiniParser;
-import de.jeter.chatex.text.Rendered;
 import de.jeter.chatex.utils.*;
-import net.md_5.bungee.api.chat.BaseComponent;
+import io.papermc.paper.event.player.AsyncChatEvent;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.WeakHashMap;
 
-/**
- * Chat handling.
- * <p>
- * Normal way: the event format / message are set (works with every other plugin).
- * Component way (system messages, click/hover): the event is cancelled at MONITOR and the line
- * is sent to the recipients as a server message. Doing it at MONITOR keeps mute / vanish plugins working.
- */
 public class ChatListener implements Listener {
 
-    /** Marks the place of the message while the format is rendered. */
-    private static final String SENTINEL = "\uE000";
-
-    private static final class Pending {
-        final String formatMM;
-        final String messageMM;
-        final String legacyFormat;
-        final String legacyMessage;
-
-        Pending(String formatMM, String messageMM, String legacyFormat, String legacyMessage) {
-            this.formatMM = formatMM;
-            this.messageMM = messageMM;
-            this.legacyFormat = legacyFormat;
-            this.legacyMessage = legacyMessage;
-        }
-    }
-
-    /** Weak keys: nothing can leak if an event never reaches MONITOR. */
-    private final Map<AsyncPlayerChatEvent, Pending> pending = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final PlainTextComponentSerializer PLAIN = PlainTextComponentSerializer.plainText();
 
     public void register(ChatEx plugin) {
         EventPriority priority;
@@ -77,27 +47,29 @@ public class ChatListener implements Listener {
             plugin.getLogger().warning("Unknown EventPriority '" + Config.PRIORITY.getString() + "', using LOWEST.");
             priority = EventPriority.LOWEST;
         }
-        plugin.getServer().getPluginManager().registerEvent(AsyncPlayerChatEvent.class, this, priority,
+
+        plugin.getServer().getPluginManager().registerEvent(
+                AsyncChatEvent.class, this, priority,
                 (listener, event) -> {
-                    if (event instanceof AsyncPlayerChatEvent) {
-                        handle((AsyncPlayerChatEvent) event);
+                    if (event instanceof AsyncChatEvent chat) {
+                        handle(chat);
                     }
                 }, plugin, true);
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
     }
 
-    private void handle(AsyncPlayerChatEvent event) {
+    public void clear() {
+    }
+
+    private void handle(AsyncChatEvent event) {
         Player player = event.getPlayer();
 
         if (!player.hasPermission("chatex.allowchat")) {
-            Map<String, String> values = new HashMap<>();
-            values.put("%perm%", "chatex.allowchat");
-            Locales.COMMAND_RESULT_NO_PERM.send(player, values);
+            Locales.COMMAND_RESULT_NO_PERM.send(player, Map.of("%perm%", "chatex.allowchat"));
             event.setCancelled(true);
             return;
         }
 
-        String message = event.getMessage();
+        String message = PLAIN.serialize(event.message());
 
         if (!ChatRules.check(player, message, Config.ANTISPAM_ENABLED.getBoolean(), true, true)) {
             event.setCancelled(true);
@@ -107,17 +79,19 @@ public class ChatListener implements Listener {
         boolean ranged = Config.RANGEMODE.getBoolean();
         String prefix = Config.RANGEPREFIX.getString();
         String rawFormat;
+        String cleanMessage = message;
+        boolean isGlobal = ranged && !prefix.isEmpty() && message.startsWith(prefix);
+        boolean noLocalListeners = false;
 
-        if (ranged && !prefix.isEmpty() && message.startsWith(prefix)) {
+        if (isGlobal) {
             if (!player.hasPermission("chatex.chat.global")) {
-                Map<String, String> values = new HashMap<>();
-                values.put("%perm%", "chatex.chat.global");
-                Locales.COMMAND_RESULT_NO_PERM.send(player, values);
+                Locales.COMMAND_RESULT_NO_PERM.send(player, Map.of("%perm%", "chatex.chat.global"));
                 event.setCancelled(true);
                 return;
             }
-            message = message.substring(prefix.length()).stripLeading();
-            if (message.isEmpty()) {
+            cleanMessage = message.substring(prefix.length()).stripLeading();
+            if (cleanMessage.isEmpty()) {
+                Locales.MESSAGES_EMPTY.send(player);
                 event.setCancelled(true);
                 return;
             }
@@ -126,23 +100,14 @@ public class ChatListener implements Listener {
             rawFormat = PluginManager.getInstance().getMessageFormat(player);
             if (ranged) {
                 List<Player> local = Utils.getLocalRecipients(player);
-                if (local.size() <= 1 && Config.SHOW_NO_RECEIVER_MSG.getBoolean()) {
-                    Locales.NO_LISTENING_PLAYERS.send(player);
-                    if (!Config.NO_PLAYERS_KEEP_MESSAGE.getBoolean()) {
-                        event.setCancelled(true);
-                        return;
-                    }
-                }
-                event.getRecipients().clear();
-                event.getRecipients().addAll(local);
+                noLocalListeners = local.size() <= 1 && Config.SHOW_NO_RECEIVER_MSG.getBoolean();
+                event.viewers().removeIf(a -> a instanceof Player p && !local.contains(p));
             }
         }
 
-        // 1. permissions of the player + legacy / MiniMessage -> MiniMessage
-        MessageGuard.Result checked = MessageGuard.process(message, player);
+        MessageGuard.Result checked = MessageGuard.process(cleanMessage, player);
         String[] personal = ColorManager.wrap(player);
         if (personal != null && checked.usedStyle() && Config.PERSONAL_COLOR_BLOCKS_CODES.getBoolean()) {
-            // a personal /color is set: no own colors or text modifiers in chat (hover, click, ... are still allowed by their permissions)
             Locales.PERSONAL_COLOR_ACTIVE.send(player);
             event.setCancelled(true);
             return;
@@ -154,70 +119,78 @@ public class ChatListener implements Listener {
             event.setCancelled(true);
             return;
         }
+        if (isBlank(Fmt.plain(checked.mm()))) {
+            Locales.MESSAGES_EMPTY.send(player);
+            event.setCancelled(true);
+            return;
+        }
+        if (noLocalListeners) {
+            Locales.NO_LISTENING_PLAYERS.send(player);
+            if (!Config.NO_PLAYERS_KEEP_MESSAGE.getBoolean()) {
+                event.setCancelled(true);
+                return;
+            }
+        }
+
         String messageMM = checked.mm();
-        if (personal != null) {
-            messageMM = personal[0] + messageMM + personal[1];
-        }
 
-        // 2. placeholders -> text, legacy codes -> MiniMessage
-        String formatMM = Fmt.toMM(Utils.replacePlayerPlaceholders(player, rawFormat));
-
-        // 3. render
-        Rendered formatRendered = MiniParser.parse(formatMM.replace("%message%", SENTINEL));
-        Rendered messageRendered = MiniParser.parse(messageMM);
-        String legacyFormat = formatRendered.toLegacy().replace("%", "%%").replace(SENTINEL, "%2$s");
-        String legacyMessage = messageRendered.toLegacy();
-
-        LogHelper.debug("Final format: " + legacyFormat);
-        event.setFormat(legacyFormat);
-        event.setMessage(legacyMessage);
-
-        if (Config.SYSTEM_MESSAGES.getBoolean() || formatRendered.needsComponents() || messageRendered.needsComponents()) {
-            pending.put(event, new Pending(formatMM, messageMM, legacyFormat, legacyMessage));
-        }
-
-        String plain = Fmt.plain(message);
+        String plain = Fmt.plain(cleanMessage);
+        List<Player> mentionRecipients = null;
         if (ranged) {
-            MentionManager.processMentionsWithRecipients(player, plain, event.getRecipients());
-        } else {
-            MentionManager.processMentions(player, plain);
+            mentionRecipients = event.viewers().stream()
+                    .filter(Player.class::isInstance)
+                    .map(Player.class::cast)
+                    .toList();
+        }
+        messageMM = MentionManager.applyFormat(player, messageMM, plain, mentionRecipients, isGlobal);
+
+        if (personal != null) {
+            messageMM = ColorManager.applyPersonal(messageMM, personal);
         }
 
-        ChatLogger.writeToFile(player, message);
+        String formatMM = Fmt.toMM(Utils.replacePlayerPlaceholders(player, rawFormat));
+        Component messageComponent = Fmt.component(messageMM);
+        Component formatComponent = Fmt.componentRaw(formatMM.replace("%message%", "<message>"));
+
+        Component rendered = formatComponent.replaceText(builder ->
+                builder.matchLiteral("<message>").replacement(messageComponent));
+
+        if (Config.SYSTEM_MESSAGES.getBoolean()) {
+            event.setCancelled(true);
+
+            for (Player viewer : event.viewers().stream()
+                    .filter(Player.class::isInstance)
+                    .map(Player.class::cast)
+                    .toList()) {
+                viewer.sendMessage(rendered);
+            }
+
+            Utils.sendConsole(rendered);
+
+            ChatLogger.writeToFile(player, cleanMessage);
+            return;
+        }
+
+        event.renderer((source, sourceDisplayName, msg, viewer) -> {
+            Component finalMsg = msg.equals(event.message()) ? messageComponent : msg;
+            return formatComponent.replaceText(builder ->
+                    builder.matchLiteral("<message>").replacement(finalMsg));
+        });
+
+        ChatLogger.writeToFile(player, cleanMessage);
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onMonitor(AsyncPlayerChatEvent event) {
-        Pending p = pending.remove(event);
-        if (p == null) return;
-
-        Player player = event.getPlayer();
-        String formatMM = p.formatMM;
-        String messageMM = p.messageMM;
-
-        // another plugin changed the format or the message after us: respect that
-        if (!event.getFormat().equals(p.legacyFormat)) {
-            String f = event.getFormat().replace("%%", "\u0001")
-                    .replace("%1$s", player.getDisplayName())
-                    .replace("%2$s", "%message%")
-                    .replace("\u0001", "%");
-            formatMM = Fmt.toMM(f);
+    private static boolean isBlank(String text) {
+        if (text == null) return true;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (Character.isWhitespace(c) || Character.isSpaceChar(c)) continue;
+            int type = Character.getType(c);
+            if (type == Character.FORMAT || type == Character.CONTROL) continue;
+            if (c == '\u3164' || c == '\u2800' || c == '\u115F' || c == '\u1160'
+                    || c == '\u17B4' || c == '\u17B5') continue;
+            return false;
         }
-        if (!event.getMessage().equals(p.legacyMessage)) {
-            messageMM = Fmt.toMM(event.getMessage().replace("\\", "\\\\").replace("<", "\\<"));
-        }
-
-        Rendered line = MiniParser.parse(formatMM.replace("%message%", messageMM));
-        BaseComponent[] components = line.toComponents();
-
-        for (Player recipient : event.getRecipients()) {
-            recipient.spigot().sendMessage(components);
-        }
-        Bukkit.getConsoleSender().sendMessage(line.plain());
-        event.setCancelled(true);
-    }
-
-    public void clear() {
-        pending.clear();
+        return true;
     }
 }

@@ -26,91 +26,159 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
-/** Chat / ad log. Thread safe (chat is async) and rotates the chat log at midnight. */
-public class ChatLogger {
+public final class ChatLogger {
 
     private static final Object LOCK = new Object();
-    private static BufferedWriter chatWriter = null;
-    private static String chatDay = "";
-    private static BufferedWriter adWriter = null;
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ISO_LOCAL_DATE;
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm:ss");
+    private static final DateTimeFormatter FULL = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+    private static BufferedWriter chatWriter;
+    private static BufferedWriter adWriter;
+    private static String chatDay;
+    private static ExecutorService executor;
+
+    private ChatLogger() {
+    }
 
     public static void load() {
         synchronized (LOCK) {
-            close();
+            shutdownExecutorUnlocked();
+            closeWritersUnlocked();
             try {
-                File logFolder = new File(ChatEx.getInstance().getDataFolder(), "logs");
-                if (Config.LOGCHAT.getBoolean() || Config.ADS_LOG.getBoolean()) {
-                    logFolder.mkdirs();
-                }
                 if (Config.ADS_LOG.getBoolean()) {
+                    File logFolder = new File(ChatEx.getInstance().getDataFolder(), "logs");
+                    logFolder.mkdirs();
                     adWriter = new BufferedWriter(new FileWriter(new File(logFolder, "ads.log"), true));
                 }
-                openChat();
+                openChatUnlocked();
             } catch (IOException ex) {
-                ex.printStackTrace();
+                ChatEx.getInstance().getLogger().warning("Could not open chat/ad log: " + ex.getMessage());
             }
+            executor = Executors.newSingleThreadExecutor(r -> {
+                Thread t = new Thread(r, "ChatEx-LogWriter");
+                t.setDaemon(true);
+                t.setPriority(Thread.MIN_PRIORITY);
+                return t;
+            });
         }
-    }
-
-    private static void openChat() throws IOException {
-        if (!Config.LOGCHAT.getBoolean()) return;
-        File logFolder = new File(ChatEx.getInstance().getDataFolder(), "logs");
-        logFolder.mkdirs();
-        chatDay = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
-        chatWriter = new BufferedWriter(new FileWriter(new File(logFolder, chatDay + ".log"), true));
     }
 
     public static void close() {
         synchronized (LOCK) {
-            try {
-                if (chatWriter != null) chatWriter.close();
-                if (adWriter != null) adWriter.close();
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            } finally {
-                chatWriter = null;
-                adWriter = null;
-            }
+            shutdownExecutorUnlocked();
+            closeWritersUnlocked();
         }
+    }
+
+    private static void shutdownExecutorUnlocked() {
+        if (executor != null) {
+            executor.shutdown();
+            try {
+                if (!executor.awaitTermination(3, TimeUnit.SECONDS)) {
+                    executor.shutdownNow();
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                executor.shutdownNow();
+            }
+            executor = null;
+        }
+    }
+
+    private static void closeWritersUnlocked() {
+        try {
+            if (chatWriter != null) chatWriter.close();
+        } catch (IOException ignored) {
+        } finally {
+            chatWriter = null;
+        }
+        try {
+            if (adWriter != null) adWriter.close();
+        } catch (IOException ignored) {
+        } finally {
+            adWriter = null;
+        }
+    }
+
+    private static void openChatUnlocked() throws IOException {
+        if (!Config.LOGCHAT.getBoolean()) return;
+        File logFolder = new File(ChatEx.getInstance().getDataFolder(), "logs");
+        logFolder.mkdirs();
+        chatDay = LocalDate.now().format(DAY);
+        chatWriter = new BufferedWriter(new FileWriter(new File(logFolder, chatDay + ".log"), true));
     }
 
     public static void writeToFile(Player player, String message) {
         if (!Config.LOGCHAT.getBoolean()) return;
-        synchronized (LOCK) {
-            try {
-                String today = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
-                if (chatWriter == null || !today.equals(chatDay)) {
-                    if (chatWriter != null) chatWriter.close();
-                    openChat();
-                }
-                if (chatWriter == null) return;
-                chatWriter.write(prefix(false) + player.getName() + " (uuid: " + player.getUniqueId() + "): " + message);
-                chatWriter.newLine();
-                chatWriter.flush();
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            }
-        }
+        ExecutorService ex = executor;
+        if (ex == null || ex.isShutdown()) return;
+        String name = player.getName();
+        String uuid = player.getUniqueId().toString();
+        ex.submit(() -> writeChatLine(name, uuid, message));
     }
 
     public static void writeToAdFile(Player player, String message) {
         if (!Config.ADS_LOG.getBoolean()) return;
+        ExecutorService ex = executor;
+        if (ex == null || ex.isShutdown()) return;
+        String name = player.getName();
+        String uuid = player.getUniqueId().toString();
+        ex.submit(() -> writeAdLine(name, uuid, message));
+    }
+
+    private static void writeChatLine(String name, String uuid, String message) {
         synchronized (LOCK) {
-            if (adWriter == null) return;
             try {
-                adWriter.write(prefix(true) + player.getName() + " (uuid: " + player.getUniqueId() + "): " + message);
-                adWriter.newLine();
-                adWriter.flush();
+                String today = LocalDate.now().format(DAY);
+                if (chatWriter == null || !today.equals(chatDay)) {
+                    if (chatWriter != null) {
+                        chatWriter.close();
+                        chatWriter = null;
+                    }
+                    openChatUnlocked();
+                }
+                if (chatWriter == null) return;
+                chatWriter.write('[');
+                chatWriter.write(LocalDateTime.now().format(TIME));
+                chatWriter.write("] ");
+                chatWriter.write(name);
+                chatWriter.write(" (uuid: ");
+                chatWriter.write(uuid);
+                chatWriter.write("): ");
+                chatWriter.write(message);
+                chatWriter.newLine();
+                chatWriter.flush();
             } catch (IOException ex) {
-                ex.printStackTrace();
+                ChatEx.getInstance().getLogger().warning("Chat log write failed: " + ex.getMessage());
             }
         }
     }
 
-    private static String prefix(boolean day) {
-        return new SimpleDateFormat(day ? "[yyyy-MM-dd HH:mm:ss] " : "[HH:mm:ss] ").format(new Date());
+    private static void writeAdLine(String name, String uuid, String message) {
+        synchronized (LOCK) {
+            if (adWriter == null) return;
+            try {
+                adWriter.write('[');
+                adWriter.write(LocalDateTime.now().format(FULL));
+                adWriter.write("] ");
+                adWriter.write(name);
+                adWriter.write(" (uuid: ");
+                adWriter.write(uuid);
+                adWriter.write("): ");
+                adWriter.write(message);
+                adWriter.newLine();
+                adWriter.flush();
+            } catch (IOException ex) {
+                ChatEx.getInstance().getLogger().warning("Ad log write failed: " + ex.getMessage());
+            }
+        }
     }
 }

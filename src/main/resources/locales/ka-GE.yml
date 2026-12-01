@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fრეკლამა დაუშვებელია!'
     BlockedWord: '&fეს სიტყვა დაუშვებელია!'
-    AdNotify: '&#9B2D30%player%&r &fცადა დაეწერა &#9B2D30%message%&r &fჩატში!'
+    AdNotify: '&#9B2D30%player%&r &fცადა დაეწერა &#9B2D30%message%&r&f!'
     NoOneListens: '&fახლოს არ არიან მოთამაშეები, რომლებიც მოგისმენენ! სცადეთ გლობალური რეჟიმი!'
+    EmptyMessage: '&fცარიელ შეტყობინებას ვერ გაგზავნით!'
   NoColorPermission: '&fთქვენ არ გაქვთ ლეგასი ფერების გამოყენების ნებართვა!'
   NoModifierPermission: '&fთქვენ არ გაქვთ ფორმატირების კოდების გამოყენების ნებართვა!'
   NoHexPermission: '&fთქვენ არ გაქვთ HEX ფერების გამოყენების ნებართვა!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fთქვენ გაქვთ პირადი ჩატის ფერი, ამიტომ ვერ გამოიყენებთ ფერებს ან ტექსტის ფორმატირებას ჩატში! გამოიყენეთ <hover:show_text:''<#9B2D30>დააჭირე ჩატის ფერის გასუფთავებას''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r მის მოსაშორებლად.'
     Usage: |-
-      &f&fფერადი ჩატის გამოყენება:
+      &f
+      &fფერადი ჩატის გამოყენება:
       &f● <hover:show_text:'&#F34723შემოგვთავაზე ლეგასი ფერის მაგალითი'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— დააყენე ლეგასი ფერი.
       &f● <hover:show_text:'&#F34723შემოგვთავაზე №1 HEX ფერის მაგალითი'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— დააყენე HEX ფერი.
       &f● <hover:show_text:'&#F34723შემოგვთავაზე №2 HEX ფერის მაგალითი'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— დააყენე HEX ფერი.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fთქვენ არ გაქვთ MiniMessage obfuscated ტეგის გამოყენების ნებართვა!'
     NoGradient: '&fთქვენ არ გაქვთ MiniMessage gradient ტეგის გამოყენების ნებართვა!'
     NoRainbow: '&fთქვენ არ გაქვთ MiniMessage rainbow ტეგის გამოყენების ნებართვა!'
+    NoTransition: '&fთქვენ არ გაქვთ MiniMessage transition ტეგის გამოყენების ნებართვა!'
+    NoShadow: '&fთქვენ არ გაქვთ MiniMessage shadow ტეგის გამოყენების ნებართვა!'
     NoUrl: '&fთქვენ არ გაქვთ ჩატში დაწკაპუნებადი ბმულების გამოყენების ნებართვა!'
     NoSuggest: '&fთქვენ არ გაქვთ ჩატში suggest-command ტეგის გამოყენების ნებართვა!'
     NoCommand: '&fთქვენ არ გაქვთ ჩატში run-command ტეგის გამოყენების ნებართვა!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fთქვენ არ გაქვთ ჩატში font ტეგის გამოყენების ნებართვა!'
     NoLang: '&fთქვენ არ გაქვთ ჩატში translatable ტეგის გამოყენების ნებართვა!'
     NoNewline: '&fთქვენ არ გაქვთ ჩატში newline ტეგის გამოყენების ნებართვა!'
+    NoPride: '&fMiniMessage-ის pride თეგის გამოყენების უფლება არ გაქვთ!'
+    NoSprite: '&fMiniMessage-ის sprite თეგის გამოყენების უფლება არ გაქვთ!'
+    NoHead: '&fMiniMessage-ის head თეგის გამოყენების უფლება არ გაქვთ!'
+    NoNbt: '&fMiniMessage-ის NBT/data თეგის გამოყენების უფლება არ გაქვთ!'
+    NoSelector: '&fMiniMessage-ის selector თეგის გამოყენების უფლება არ გაქვთ!'
+    NoScore: '&fMiniMessage-ის score თეგის გამოყენების უფლება არ გაქვთ!'
+    NoTag: '&fამ თეგის გამოყენების უფლება არ გაქვთ!'
   CommandResult:
     NoPermission: '&fთქვენ არ გაქვთ ამის ნებართვა! ნებართვა: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fარასწორი გამოყენება! გთხოვთ ჩაწეროთ <hover:show_text:''&#F34723დააჭირე /%cmd% help-ის გასაშვებად''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'

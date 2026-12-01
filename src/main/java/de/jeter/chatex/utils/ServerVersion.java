@@ -23,19 +23,16 @@ import org.bukkit.Bukkit;
 
 import java.util.logging.Logger;
 
-/**
- * Version gate. ChatEx-Refresh runs on Minecraft 1.16.5+ (Spigot, Paper, Folia, Purpur, ...).
- * Nothing in here touches any plugin class, so it is safe to call on very old servers.
- */
 public final class ServerVersion {
 
-    public static final int MIN_MINOR = 16;
-    public static final int MIN_PATCH = 5;
+    public static final int MIN_MINOR = 18;
+    public static final int MIN_PATCH = 2;
 
     private static int major = 1;
     private static int minor = 0;
     private static int patch = 0;
     private static boolean parsed;
+    private static boolean paper;
 
     private ServerVersion() {
     }
@@ -44,7 +41,6 @@ public final class ServerVersion {
         if (parsed) return;
         parsed = true;
         try {
-            // "1.20.1-R0.1-SNAPSHOT" or the year based "26.1-R0.1-SNAPSHOT"
             String v = Bukkit.getBukkitVersion();
             int dash = v.indexOf('-');
             if (dash > 0) v = v.substring(0, dash);
@@ -53,16 +49,76 @@ public final class ServerVersion {
             minor = parts.length > 1 ? Integer.parseInt(parts[1].trim()) : 0;
             patch = parts.length > 2 ? Integer.parseInt(parts[2].trim()) : 0;
         } catch (RuntimeException ex) {
-            // unknown format: assume it is a new server
             major = 99;
             minor = 0;
         }
+        paper = detectPaper();
+    }
+
+    private static boolean detectPaper() {
+        try {
+            Class.forName("io.papermc.paper.configuration.Configuration");
+            return true;
+        } catch (ClassNotFoundException ignored) {
+        }
+        try {
+            Class.forName("com.destroystokyo.paper.PaperConfig");
+            return true;
+        } catch (ClassNotFoundException ignored) {
+        }
+        try {
+            Class.forName("io.papermc.paper.event.player.AsyncChatEvent");
+            return true;
+        } catch (ClassNotFoundException ignored) {
+        }
+        String name = Bukkit.getName();
+        return name != null && (name.equalsIgnoreCase("Paper")
+                || name.contains("Paper")
+                || name.contains("Purpur")
+                || name.contains("Folia")
+                || name.contains("Pufferfish"));
+    }
+
+    private static boolean atLeast(int reqMinor, int reqPatch) {
+        parse();
+        if (major > 1) return true;
+        return minor > reqMinor || (minor == reqMinor && patch >= reqPatch);
     }
 
     public static boolean isSupported() {
         parse();
-        if (major > 1) return true;
-        return minor > MIN_MINOR || (minor == MIN_MINOR && patch >= MIN_PATCH);
+        if (!paper) return false;
+        return atLeast(MIN_MINOR, MIN_PATCH);
+    }
+
+    public static boolean isPaper() {
+        parse();
+        return paper;
+    }
+
+    public static boolean isFolia() {
+        try {
+            Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
+    public static boolean supportsLangFallback() {
+        return atLeast(19, 4);
+    }
+
+    public static boolean supportsShadow() {
+        return atLeast(21, 4);
+    }
+
+    public static boolean supportsDialogs() {
+        return atLeast(21, 7);
+    }
+
+    public static boolean supportsObjects() {
+        return atLeast(21, 9);
     }
 
     public static String getVersion() {
@@ -78,12 +134,17 @@ public final class ServerVersion {
         log.severe(line);
         log.severe(" " + pluginName + " cannot start on this server!");
         log.severe(" ");
-        log.severe(" Detected version : " + getVersion());
-        log.severe(" Required version : Minecraft 1.16.5 or newer");
-        log.severe(" Supported servers: Spigot and Paper or Paper forks");
+        log.severe(" Detected version: " + getVersion());
+        log.severe(" Server brand: " + Bukkit.getName());
+        log.severe(" Required Folia/Paper or Paper forks, Minecraft 1.18.2+");
         log.severe(" ");
-        log.severe(" " + pluginName + " requires Java 17+ and Minecraft 1.16.5+.");
-        log.severe(" Please update your server!");
+        if (!isPaper()) {
+            log.severe(" Spigot is not supported!");
+            log.severe(" Please switch to Paper: https://papermc.io");
+        } else {
+            log.severe(" Minecraft version is too old!");
+            log.severe(" Minimum required — 1.18.2");
+        }
         log.severe(" ");
         log.severe(" Plugin will be disabled!");
         log.severe(line);

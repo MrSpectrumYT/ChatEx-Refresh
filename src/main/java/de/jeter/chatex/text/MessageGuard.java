@@ -22,36 +22,27 @@ package de.jeter.chatex.text;
 import de.jeter.chatex.utils.Locales;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
-import java.util.EnumMap;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
+import java.util.EnumSet;
+import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/**
- * Checks a text written by a player against the chat permissions and converts it to MiniMessage.
- * <p>
- * Everything that is recognised (legacy codes, hex, MiniMessage tags) needs its permission.
- * Text that is not a known code/tag is kept as plain text, so "&lt;3" or "a &lt; b" are fine.
- */
 public final class MessageGuard {
 
-    /** Every kind of formatting a player can be denied. */
     public enum Check {
-        // legacy syntax: &c &l &#RRGGBB &x&f... &k
         L_COLOR("chatex.chat.colorlegacy", Locales.NO_COLOR_PERMISSION),
         L_MODIFIER("chatex.chat.colormodifier", Locales.NO_MODIFIER_PERMISSION),
         L_HEX("chatex.chat.colorhex", Locales.NO_HEX_PERMISSION),
         L_MAGIC("chatex.chat.colormagic", Locales.MAGIC_BLOCKED),
-        // MiniMessage syntax
         M_COLOR("chatex.chat.minimessagelegacy", Locales.MM_NO_COLOR),
         M_MODIFIER("chatex.chat.minimessagemodifier", Locales.MM_NO_MODIFIER),
         M_HEX("chatex.chat.minimessagehex", Locales.MM_NO_HEX),
         M_MAGIC("chatex.chat.minimessagemagic", Locales.MM_NO_MAGIC),
         M_GRADIENT("chatex.chat.minimessagegradient", Locales.MM_NO_GRADIENT),
         M_RAINBOW("chatex.chat.minimessagerainbow", Locales.MM_NO_RAINBOW),
+        M_TRANSITION("chatex.chat.minimessagetransition", Locales.MM_NO_TRANSITION),
+        M_SHADOW("chatex.chat.minimessageshadow", Locales.MM_NO_SHADOW),
         M_URL("chatex.chat.minimessageurl", Locales.MM_NO_URL),
         M_SUGGEST("chatex.chat.minimessagesuggest", Locales.MM_NO_SUGGEST),
         M_COMMAND("chatex.chat.minimessagecommand", Locales.MM_NO_COMMAND),
@@ -61,7 +52,14 @@ public final class MessageGuard {
         M_KEYBIND("chatex.chat.minimessagekeybind", Locales.MM_NO_KEYBIND),
         M_FONT("chatex.chat.minimessagefont", Locales.MM_NO_FONT),
         M_LANG("chatex.chat.minimessagelang", Locales.MM_NO_LANG),
-        M_NEWLINE("chatex.chat.minimessagenewline", Locales.MM_NO_NEWLINE);
+        M_NEWLINE("chatex.chat.minimessagenewline", Locales.MM_NO_NEWLINE),
+        M_PRIDE("chatex.chat.minimessagepride", Locales.MM_NO_PRIDE),
+        M_SPRITE("chatex.chat.minimessagesprite", Locales.MM_NO_SPRITE),
+        M_HEAD("chatex.chat.minimessagehead", Locales.MM_NO_HEAD),
+        M_NBT("chatex.chat.minimessagenbt", Locales.MM_NO_NBT),
+        M_SELECTOR("chatex.chat.minimessageselector", Locales.MM_NO_SELECTOR),
+        M_SCORE("chatex.chat.minimessagescore", Locales.MM_NO_SCORE),
+        M_UNKNOWN("chatex.chat.minimessage", Locales.MM_NO_TAG);
 
         private final String permission;
         private final Locales message;
@@ -71,260 +69,319 @@ public final class MessageGuard {
             this.message = message;
         }
 
-        public String permission() {
-            return permission;
-        }
-
-        public Locales message() {
-            return message;
-        }
+        public String permission() { return permission; }
+        public Locales message() { return message; }
     }
 
     public static final class Result {
         private final String mm;
         private final Set<Check> denied;
-        private final boolean changed;
         private final boolean usedStyle;
 
-        Result(String mm, Set<Check> denied, boolean changed, boolean usedStyle) {
+        Result(String mm, Set<Check> denied, boolean usedStyle) {
             this.mm = mm;
             this.denied = denied;
-            this.changed = changed;
             this.usedStyle = usedStyle;
         }
 
-        /**
-         * True if the text contained a color or a text modifier (legacy codes, hex, &lt;red&gt;, &lt;bold&gt;,
-         * &lt;gradient&gt;, &lt;rainbow&gt;, &lt;obfuscated&gt;, &lt;reset&gt;). Hover, click, newline... do not count.
-         */
-        public boolean usedStyle() {
-            return usedStyle;
-        }
-
-        /** The checked message as MiniMessage. Plain text is escaped. Only valid if nothing was denied. */
-        public String mm() {
-            return mm;
-        }
-
-        public Set<Check> denied() {
-            return denied;
-        }
-
-        /** True if the text contained any code or tag. */
-        public boolean changed() {
-            return changed;
-        }
+        public String mm() { return mm; }
+        public Set<Check> denied() { return denied; }
+        public boolean usedStyle() { return usedStyle; }
     }
 
-    private static final int MAX_DEPTH = 3;
+    private static final char SECTION = '\u00A7';
+    private static final Pattern BUNGEE_HEX = Pattern.compile("[&\u00A7][xX](?:[&\u00A7][0-9a-fA-F]){6}");
+    private static final Pattern AMP_HEX = Pattern.compile("[&\u00A7]#([0-9a-fA-F]{6})");
+    private static final Pattern BARE_HEX = Pattern.compile("#([0-9a-fA-F]{6})");
+    private static final Pattern CODE = Pattern.compile("[&\u00A7]([0-9a-fA-FklmnorKLMNOR])");
+
+    private static final Set<String> COLOR_NAMES = Set.of(
+            "black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", "gold", "gray",
+            "dark_gray", "blue", "green", "aqua", "red", "light_purple", "yellow", "white",
+            "grey", "dark_grey"
+    );
+
+    private static final Set<String> MODIFIER_NAMES = Set.of(
+            "bold", "b", "italic", "i", "em", "underlined", "u", "strikethrough", "st", "reset"
+    );
 
     private MessageGuard() {
     }
 
-    public static Result process(String raw, Player player) {
-        Set<Check> denied = new LinkedHashSet<>();
-        boolean[] changed = new boolean[2];
-        StringBuilder out = new StringBuilder(raw.length() + 16);
-        scan(raw, player, 0, out, denied, changed, new EnumMap<>(Check.class));
-        return new Result(out.toString(), denied, changed[0], changed[1]);
-    }
+    public static Result process(String input, Player player) {
+        if (input == null) input = "";
+        input = Fmt.stripUnsupportedTags(input);
+        Set<Check> denied = EnumSet.noneOf(Check.class);
+        boolean usedStyle = false;
+        StringBuilder out = new StringBuilder(input.length() + 16);
 
-    private static boolean allowed(Player p, Check c, Map<Check, Boolean> cache) {
-        Boolean b = cache.get(c);
-        if (b == null) {
-            b = p.hasPermission(c.permission);
-            cache.put(c, b);
-        }
-        return b;
-    }
+        Matcher bungee = BUNGEE_HEX.matcher(input);
+        Matcher ampHex = AMP_HEX.matcher(input);
+        Matcher bare = BARE_HEX.matcher(input);
+        Matcher code = CODE.matcher(input);
 
-    private static void need(Player p, Check c, Set<Check> denied, Map<Check, Boolean> cache) {
-        if (!allowed(p, c, cache)) denied.add(c);
-    }
-
-    private static String quote(String s) {
-        return "'" + s.replace("\\", "\\\\").replace("'", "\\'") + "'";
-    }
-
-    private static boolean autoClosed(MiniParser.Kind k) {
-        return k == MiniParser.Kind.GRADIENT || k == MiniParser.Kind.RAINBOW || k == MiniParser.Kind.CLICK
-                || k == MiniParser.Kind.HOVER || k == MiniParser.Kind.INSERTION || k == MiniParser.Kind.FONT;
-    }
-
-    private static String closerFor(MiniParser.Tag t) {
-        switch (t.kind) {
-            case COLOR:
-                return "</color>";
-            case DECO:
-                return decoCloser(t.deco);
-            default:
-                return "</" + t.kind.name().toLowerCase() + ">";
-        }
-    }
-
-    private static Check checkFor(MiniParser.Tag t) {
-        switch (t.kind) {
-            case COLOR:
-                return t.hex ? Check.M_HEX : Check.M_COLOR;
-            case DECO:
-                return t.deco == MiniParser.OBFUSCATED ? Check.M_MAGIC : Check.M_MODIFIER;
-            case RESET:
-                return Check.M_MODIFIER;
-            case GRADIENT:
-                return Check.M_GRADIENT;
-            case RAINBOW:
-                return Check.M_RAINBOW;
-            case CLICK:
-                switch (t.action) {
-                    case "open_url":
-                        return Check.M_URL;
-                    case "run_command":
-                        return Check.M_COMMAND;
-                    case "suggest_command":
-                        return Check.M_SUGGEST;
-                    default:
-                        return Check.M_COPY;
-                }
-            case HOVER:
-                return Check.M_HOVER;
-            case INSERTION:
-                return Check.M_INSERTION;
-            case FONT:
-                return Check.M_FONT;
-            case NEWLINE:
-                return Check.M_NEWLINE;
-            case KEYBIND:
-                return Check.M_KEYBIND;
-            case LANG:
-                return Check.M_LANG;
-            default:
-                return Check.M_MODIFIER;
-        }
-    }
-
-    private static void scan(String raw, Player p, int depth, StringBuilder out, Set<Check> denied,
-                             boolean[] changed, Map<Check, Boolean> cache) {
-        int n = raw.length();
-        Matcher bungee = Fmt.BUNGEE_HEX.matcher(raw);
-        Matcher ampHex = Fmt.AMP_HEX.matcher(raw);
-        Matcher bare = Fmt.BARE_HEX.matcher(raw);
-        Matcher code = Fmt.CODE.matcher(raw);
-        List<MiniParser.Tag> open = new ArrayList<>();
-
+        int n = input.length();
         int i = 0;
         while (i < n) {
-            char c = raw.charAt(i);
+            char c = input.charAt(i);
 
-            if (c == '&' || c == '\u00A7') {
-                if (bungee.region(i, n).lookingAt()) {
-                    changed[0] = true;
-                    if (depth == 0) changed[1] = true; // colors inside a hover tooltip do not count
-                    need(p, Check.L_HEX, denied, cache);
-                    out.append(Fmt.hexToMM(Fmt.bungeeHexDigits(bungee.group())));
-                    i = bungee.end();
-                    continue;
-                }
-                if (ampHex.region(i, n).lookingAt()) {
-                    changed[0] = true;
-                    if (depth == 0) changed[1] = true; // colors inside a hover tooltip do not count
-                    need(p, Check.L_HEX, denied, cache);
-                    out.append(Fmt.hexToMM(ampHex.group(1)));
-                    i = ampHex.end();
-                    continue;
-                }
-                if (code.region(i, n).lookingAt()) {
-                    changed[0] = true;
-                    if (depth == 0) changed[1] = true; // colors inside a hover tooltip do not count
-                    char k = Character.toLowerCase(code.group(1).charAt(0));
-                    if (k == 'k') need(p, Check.L_MAGIC, denied, cache);
-                    else if (k == 'r' || (k >= 'l' && k <= 'o')) need(p, Check.L_MODIFIER, denied, cache);
-                    else need(p, Check.L_COLOR, denied, cache);
-                    out.append(Fmt.codeToMM(k));
-                    i = code.end();
-                    continue;
-                }
-            } else if (c == '#') {
-                if (bare.region(i, n).lookingAt()) {
-                    changed[0] = true;
-                    if (depth == 0) changed[1] = true; // colors inside a hover tooltip do not count
-                    need(p, Check.L_HEX, denied, cache);
-                    out.append(Fmt.hexToMM(bare.group(1)));
-                    i = bare.end();
-                    continue;
-                }
-            } else if (c == '<') {
-                MiniParser.Tag t = MiniParser.scanTag(raw, i);
-                if (t != null) {
-                    changed[0] = true;
-                    int tagStart = i;
-                    i = t.end;
-                    if (t.closing) {
-                        // only closing tags that match a tag opened in this very message are kept,
-                        // so a player can never close the tags of the format
-                        for (int k = open.size() - 1; k >= 0; k--) {
-                            if (MiniParser.closes(t, open.get(k))) {
-                                while (open.size() > k) open.remove(open.size() - 1);
-                                out.append(closerFor(t));
-                                break;
-                            }
-                        }
+            if (c == '\\') {
+                if (i + 1 < n) {
+                    char next = input.charAt(i + 1);
+                    if (next == '<' || next == '\\' || next == '&' || next == SECTION || next == '#') {
+                        out.append('\\').append(next);
+                        i += 2;
                         continue;
                     }
-                    need(p, checkFor(t), denied, cache);
-                    if (t.kind == MiniParser.Kind.COLOR || t.kind == MiniParser.Kind.DECO
-                            || t.kind == MiniParser.Kind.RESET || t.kind == MiniParser.Kind.GRADIENT
-                            || t.kind == MiniParser.Kind.RAINBOW) {
-                        if (depth == 0) changed[1] = true; // colors inside a hover tooltip do not count
-                    }
-                    if (t.kind == MiniParser.Kind.RESET) {
-                        open.clear();
-                        out.append("<reset>");
-                    } else if (t.kind == MiniParser.Kind.HOVER) {
-                        StringBuilder inner = new StringBuilder();
-                        if (depth < MAX_DEPTH) {
-                            scan(t.value, p, depth + 1, inner, denied, changed, cache);
-                        }
-                        out.append("<hover:show_text:").append(quote(inner.toString())).append('>');
-                        open.add(t);
-                    } else {
-                        out.append(raw, tagStart, i);
-                        if (t.kind != MiniParser.Kind.NEWLINE && t.kind != MiniParser.Kind.KEYBIND
-                                && t.kind != MiniParser.Kind.LANG) {
-                            open.add(t);
-                        }
-                    }
-                    continue;
                 }
-                out.append("\\<");
-                i++;
-                continue;
-            } else if (c == '\\') {
                 out.append("\\\\");
                 i++;
                 continue;
             }
+
+            if (c == '<') {
+                TagInfo tag = parseTag(input, i);
+                if (tag != null) {
+                    Check check = tagToCheck(tag);
+                    if (check != null) {
+                        if (isStyle(check)) usedStyle = true;
+                        if (!player.hasPermission(check.permission())) {
+                            denied.add(check);
+                        }
+                    } else if (!tag.closing && !isKnownTag(tag.name)) {
+                        if (!player.hasPermission(Check.M_UNKNOWN.permission())) {
+                            denied.add(Check.M_UNKNOWN);
+                        }
+                    }
+
+                    if (isStructuralColorTag(tag.name)) {
+                        out.append(input, i, tag.end);
+                    } else {
+                        int colon = indexOfUnquoted(input, ':', i + 1, tag.end - 1);
+                        if (colon > i) {
+                            out.append(input, i, colon + 1);
+                            Result nested = process(input.substring(colon + 1, tag.end - 1), player);
+                            out.append(nested.mm());
+                            denied.addAll(nested.denied());
+                            if (nested.usedStyle()) usedStyle = true;
+                            out.append('>');
+                        } else {
+                            out.append(input, i, tag.end);
+                        }
+                    }
+                    i = tag.end;
+                    continue;
+                }
+            }
+
+            if (c == '&' || c == SECTION) {
+                if (bungee.region(i, n).lookingAt()) {
+                    usedStyle = true;
+                    if (!player.hasPermission(Check.L_HEX.permission())) {
+                        denied.add(Check.L_HEX);
+                    } else {
+                        out.append(Fmt.hexToMM(Fmt.bungeeHexDigits(bungee.group())));
+                    }
+                    i = bungee.end();
+                    continue;
+                }
+                if (ampHex.region(i, n).lookingAt()) {
+                    usedStyle = true;
+                    if (!player.hasPermission(Check.L_HEX.permission())) {
+                        denied.add(Check.L_HEX);
+                    } else {
+                        out.append(Fmt.hexToMM(ampHex.group(1)));
+                    }
+                    i = ampHex.end();
+                    continue;
+                }
+                if (code.region(i, n).lookingAt()) {
+                    char ch = Character.toLowerCase(code.group(1).charAt(0));
+                    Check check;
+                    if (ch == 'k') {
+                        check = Check.L_MAGIC;
+                        usedStyle = true;
+                    } else if (ch >= '0' && ch <= '9' || ch >= 'a' && ch <= 'f') {
+                        check = Check.L_COLOR;
+                        usedStyle = true;
+                    } else {
+                        check = Check.L_MODIFIER;
+                        usedStyle = true;
+                    }
+                    if (!player.hasPermission(check.permission())) {
+                        denied.add(check);
+                    } else {
+                        out.append(Fmt.codeToMM(ch));
+                    }
+                    i = code.end();
+                    continue;
+                }
+            }
+
+            if (c == '#') {
+                if (bare.region(i, n).lookingAt()) {
+                    usedStyle = true;
+                    if (!player.hasPermission(Check.L_HEX.permission())) {
+                        denied.add(Check.L_HEX);
+                    } else {
+                        out.append(Fmt.hexToMM(bare.group(1)));
+                    }
+                    i = bare.end();
+                    continue;
+                }
+            }
+
             out.append(c);
             i++;
         }
 
-        for (int k = open.size() - 1; k >= 0; k--) {
-            MiniParser.Tag t = open.get(k);
-            if (autoClosed(t.kind)) out.append(closerFor(t));
+        return new Result(out.toString(), denied.isEmpty() ? Set.of() : Set.copyOf(denied), usedStyle);
+    }
+
+    private static boolean isKnownTag(String name) {
+        return COLOR_NAMES.contains(name) || MODIFIER_NAMES.contains(name) || isStructuralColorTag(name)
+                || name.equals("obfuscated") || name.equals("obf") || name.equals("click")
+                || name.equals("hover") || name.equals("insert") || name.equals("key")
+                || name.equals("keybind") || name.equals("font") || name.equals("lang")
+                || name.equals("tr") || name.equals("translate") || name.equals("lang_or")
+                || name.equals("tr_or") || name.equals("translate_or") || name.equals("newline")
+                || name.equals("br") || name.equals("pride") || name.equals("sprite")
+                || name.equals("head") || name.equals("nbt") || name.equals("data")
+                || name.equals("selector") || name.equals("sel") || name.equals("score")
+                || name.startsWith("#");
+    }
+
+    private static boolean isStructuralColorTag(String name) {
+        return name.equals("color") || name.equals("colour") || name.equals("c")
+                || name.equals("gradient") || name.equals("transition")
+                || name.equals("shadow") || name.equals("rainbow");
+    }
+
+    private static boolean isStyle(Check c) {
+        return c == Check.L_COLOR || c == Check.L_MODIFIER || c == Check.L_HEX || c == Check.L_MAGIC
+                || c == Check.M_COLOR || c == Check.M_MODIFIER || c == Check.M_HEX || c == Check.M_MAGIC
+                || c == Check.M_GRADIENT || c == Check.M_RAINBOW || c == Check.M_SHADOW
+                || c == Check.M_TRANSITION || c == Check.M_PRIDE;
+    }
+
+    private static int indexOfUnquoted(String s, char target, int from, int to) {
+        boolean inQuote = false;
+        for (int i = from; i < to; i++) {
+            char c = s.charAt(i);
+            if (c == '\'') {
+                inQuote = !inQuote;
+            } else if (c == target && !inQuote) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static final class TagInfo {
+        final int end;
+        final String name;
+        final String arg;
+        final boolean closing;
+        final boolean negated;
+
+        TagInfo(int end, String name, String arg, boolean closing, boolean negated) {
+            this.end = end;
+            this.name = name;
+            this.arg = arg;
+            this.closing = closing;
+            this.negated = negated;
         }
     }
 
-    private static String decoCloser(int deco) {
-        switch (deco) {
-            case MiniParser.BOLD:
-                return "</bold>";
-            case MiniParser.ITALIC:
-                return "</italic>";
-            case MiniParser.UNDERLINED:
-                return "</underlined>";
-            case MiniParser.STRIKE:
-                return "</strikethrough>";
-            default:
-                return "</obfuscated>";
+    private static TagInfo parseTag(String s, int start) {
+        int n = s.length();
+        if (start + 1 >= n || s.charAt(start) != '<') return null;
+        int i = start + 1;
+        boolean closing = false;
+        boolean negated = false;
+        if (i < n && s.charAt(i) == '/') {
+            closing = true;
+            i++;
         }
+        if (i < n && s.charAt(i) == '!') {
+            negated = true;
+            i++;
+        }
+        int nameStart = i;
+        while (i < n) {
+            char c = s.charAt(i);
+            if (c == ':' || c == '>' || c == ' ' || c == '\t' || c == '/') break;
+            if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+                    || c == '_' || c == '-' || c == '#')) {
+                return null;
+            }
+            i++;
+        }
+        if (i == nameStart) return null;
+        String name = s.substring(nameStart, i).toLowerCase(Locale.ROOT);
+        String arg = null;
+        if (i < n && s.charAt(i) == ':') {
+            i++;
+            int argStart = i;
+            boolean inQuote = false;
+            while (i < n) {
+                char c = s.charAt(i);
+                if (c == '\'') inQuote = !inQuote;
+                if (c == '>' && !inQuote) break;
+                i++;
+            }
+            arg = s.substring(argStart, i);
+        }
+        if (arg == null) {
+            while (i < n && (s.charAt(i) == ' ' || s.charAt(i) == '\t')) i++;
+            if (i < n && s.charAt(i) == '/') {
+                i++;
+                while (i < n && (s.charAt(i) == ' ' || s.charAt(i) == '\t')) i++;
+            }
+        }
+        if (i >= n || s.charAt(i) != '>') return null;
+        return new TagInfo(i + 1, name, arg, closing, negated);
+    }
+    
+    private static Check tagToCheck(TagInfo tag) {
+        String name = tag.name;
+        if (name.startsWith("#")) return Check.M_HEX;
+
+        if (name.equals("color") || name.equals("colour") || name.equals("c")) {
+            if (tag.arg != null && tag.arg.startsWith("#")) return Check.M_HEX;
+            return Check.M_COLOR;
+        }
+        if (COLOR_NAMES.contains(name)) return Check.M_COLOR;
+        if (MODIFIER_NAMES.contains(name)) return Check.M_MODIFIER;
+        if (name.equals("obfuscated") || name.equals("obf")) return Check.M_MAGIC;
+        if (name.equals("gradient")) return Check.M_GRADIENT;
+        if (name.equals("rainbow")) return Check.M_RAINBOW;
+        if (name.equals("transition")) return Check.M_TRANSITION;
+        if (name.equals("shadow")) return Check.M_SHADOW;
+        if (name.equals("click")) {
+            if (tag.arg == null) return Check.M_URL;
+            String a = tag.arg.toLowerCase(Locale.ROOT).replace("'", "").replace("\"", "").trim();
+            if (a.startsWith("open_url") || a.startsWith("open_file")
+                    || a.startsWith("change_page") || a.startsWith("show_dialog")) return Check.M_URL;
+            if (a.startsWith("suggest_command")) return Check.M_SUGGEST;
+            if (a.startsWith("run_command")) return Check.M_COMMAND;
+            if (a.startsWith("copy_to_clipboard")) return Check.M_COPY;
+            return Check.M_URL;
+        }
+        if (name.equals("hover")) return Check.M_HOVER;
+        if (name.equals("insert")) return Check.M_INSERTION;
+        if (name.equals("key") || name.equals("keybind")) return Check.M_KEYBIND;
+        if (name.equals("font")) return Check.M_FONT;
+        if (name.equals("lang") || name.equals("tr") || name.equals("translate")
+                || name.equals("lang_or") || name.equals("tr_or") || name.equals("translate_or")) return Check.M_LANG;
+        if (name.equals("newline") || name.equals("br")) return Check.M_NEWLINE;
+        if (name.equals("pride")) return Check.M_PRIDE;
+        if (name.equals("sprite")) return Check.M_SPRITE;
+        if (name.equals("head")) return Check.M_HEAD;
+        if (name.equals("nbt") || name.equals("data")) return Check.M_NBT;
+        if (name.equals("selector") || name.equals("sel")) return Check.M_SELECTOR;
+        if (name.equals("score")) return Check.M_SCORE;
+
+        return Check.M_UNKNOWN;
     }
 }

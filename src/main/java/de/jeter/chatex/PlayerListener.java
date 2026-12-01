@@ -21,6 +21,7 @@ package de.jeter.chatex;
 
 import de.jeter.chatex.utils.*;
 import de.jeter.chatex.utils.adManager.SmartAdManager;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -32,37 +33,41 @@ public class PlayerListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+
         if (Config.CHANGE_JOIN_AND_QUIT.getBoolean()) {
-            Locales msg = event.getPlayer().hasPlayedBefore() ? Locales.PLAYER_JOIN : Locales.PLAYER_JOIN_FIRST_TIME;
-            event.setJoinMessage(msg.getString(event.getPlayer()));
+            Locales msg = player.hasPlayedBefore() ? Locales.PLAYER_JOIN : Locales.PLAYER_JOIN_FIRST_TIME;
+            event.joinMessage(msg.getComponent(player));
         }
 
         if (Config.CHANGE_TABLIST_NAME.getBoolean()) {
-            event.getPlayer().setPlayerListName(Utils.tablistName(event.getPlayer()));
+            player.playerListName(Utils.tablistNameComponent(player));
         }
 
         if (Config.CHECK_UPDATE.getBoolean() && ChatEx.getInstance().getUpdateChecker() != null) {
-            ChatEx.getInstance().getUpdateChecker().notifyPlayer(event.getPlayer());
+            ChatEx.getInstance().getUpdateChecker().notifyPlayer(player);
         }
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onQuit(PlayerQuitEvent event) {
-        AntiSpamManager.getInstance().remove(event.getPlayer());
-        SmartAdManager.removePlayer(event.getPlayer());
+        Player player = event.getPlayer();
+        AntiSpamManager.getInstance().remove(player);
+        SmartAdManager.removePlayer(player);
 
         if (Config.CHANGE_JOIN_AND_QUIT.getBoolean()) {
-            event.setQuitMessage(Locales.PLAYER_QUIT.getString(event.getPlayer()));
+            event.quitMessage(Locales.PLAYER_QUIT.getComponent(player));
         }
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onKick(PlayerKickEvent event) {
-        AntiSpamManager.getInstance().remove(event.getPlayer());
-        SmartAdManager.removePlayer(event.getPlayer());
+        Player player = event.getPlayer();
+        AntiSpamManager.getInstance().remove(player);
+        SmartAdManager.removePlayer(player);
 
         if (Config.CHANGE_JOIN_AND_QUIT.getBoolean()) {
-            event.setLeaveMessage(Locales.PLAYER_KICK.getString(event.getPlayer()));
+            event.leaveMessage(Locales.PLAYER_KICK.getComponent(player));
         }
     }
 }

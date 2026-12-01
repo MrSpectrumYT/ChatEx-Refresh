@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fΗ διαφήμιση δεν επιτρέπεται!'
     BlockedWord: '&fΑυτή η λέξη δεν επιτρέπεται!'
-    AdNotify: '&#9B2D30%player%&r &fπροσπάθησε να γράψει &#9B2D30%message%&r &fστο chat!'
+    AdNotify: '&#9B2D30%player%&r &fπροσπάθησε να γράψει &#9B2D30%message%&r&f!'
     NoOneListens: '&fΔεν υπάρχουν παίκτες κοντά σας για να σας ακούσουν! Δοκιμάστε τη γενική λειτουργία!'
+    EmptyMessage: '&fΔεν μπορείτε να στείλετε κενό μήνυμα!'
   NoColorPermission: '&fΔεν έχετε άδεια να χρησιμοποιήσετε legacy χρώματα!'
   NoModifierPermission: '&fΔεν έχετε άδεια να χρησιμοποιήσετε κωδικούς μορφοποίησης!'
   NoHexPermission: '&fΔεν έχετε άδεια να χρησιμοποιήσετε HEX χρώματα!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fΈχετε προσωπικό χρώμα chat, επομένως δεν μπορείτε να χρησιμοποιήσετε χρώματα ή μορφοποίηση κειμένου στο chat! Χρησιμοποιήστε <hover:show_text:''<#9B2D30>Κάντε κλικ για επαναφορά του χρώματος chat''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r για να το αφαιρέσετε.'
     Usage: |-
-      &f&fΧρήση για χρωματιστό chat:
+      &f
+      &fΧρήση για χρωματιστό chat:
       &f● <hover:show_text:'&#F34723Προτείνετε ένα παράδειγμα legacy χρώματος'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— ορίστε ένα legacy χρώμα.
       &f● <hover:show_text:'&#F34723Προτείνετε ένα παράδειγμα №1 HEX χρώματος'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— ορίστε ένα HEX χρώμα.
       &f● <hover:show_text:'&#F34723Προτείνετε ένα παράδειγμα №2 HEX χρώματος'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— ορίστε ένα HEX χρώμα.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα obfuscated του MiniMessage!'
     NoGradient: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα gradient του MiniMessage!'
     NoRainbow: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα rainbow του MiniMessage!'
+    NoTransition: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα μετάβασης του MiniMessage!'
+    NoShadow: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα σκιάς του MiniMessage!'
     NoUrl: '&fΔεν έχετε άδεια να χρησιμοποιήσετε συνδέσμους στο chat!'
     NoSuggest: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα suggest-command στο chat!'
     NoCommand: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα run-command στο chat!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα font στο chat!'
     NoLang: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα translatable στο chat!'
     NoNewline: '&fΔεν έχετε άδεια να χρησιμοποιήσετε την ετικέτα newline στο chat!'
+    NoPride: '&fΔεν έχετε άδεια να χρησιμοποιείτε το MiniMessage pride tag!'
+    NoSprite: '&fΔεν έχετε άδεια να χρησιμοποιείτε το MiniMessage sprite tag!'
+    NoHead: '&fΔεν έχετε άδεια να χρησιμοποιείτε το MiniMessage head tag!'
+    NoNbt: '&fΔεν έχετε άδεια να χρησιμοποιείτε το MiniMessage NBT/data tag!'
+    NoSelector: '&fΔεν έχετε άδεια να χρησιμοποιείτε το MiniMessage selector tag!'
+    NoScore: '&fΔεν έχετε άδεια να χρησιμοποιείτε το MiniMessage score tag!'
+    NoTag: '&fΔεν έχετε άδεια να χρησιμοποιείτε αυτό το tag!'
   CommandResult:
     NoPermission: '&fΔεν έχετε άδεια για αυτό! Άδεια: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fΛανθασμένη χρήση! Παρακαλώ πληκτρολογήστε <hover:show_text:''&#F34723Κάντε κλικ για εκτέλεση /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'

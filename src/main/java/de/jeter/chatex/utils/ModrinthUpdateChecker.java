@@ -101,11 +101,6 @@ public class ModrinthUpdateChecker {
         });
     }
 
-    /**
-     * True if {@code latest} is a newer version than {@code current}. Numbers are compared,
-     * and a pre-release (5.0.0.b1, 5.0.0-B1) is older than the release 5.0.0.
-     * A test build is never told to "update" to an older release.
-     */
     static boolean isNewer(String latest, String current) {
         int[] a = numbers(latest);
         int[] b = numbers(current);
@@ -125,7 +120,6 @@ public class ModrinthUpdateChecker {
         return l.contains("b") || l.contains("alpha") || l.contains("rc") || l.contains("snapshot") || l.contains("dev");
     }
 
-    /** The leading numbers of a version, up to the first pre-release marker. */
     private static int[] numbers(String v) {
         String base = v.toLowerCase().split("[-+_]|\\.?(alpha|beta|b|rc|snapshot|dev)\\d*")[0];
         String[] parts = base.split("\\.");

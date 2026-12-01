@@ -22,18 +22,14 @@ package de.jeter.chatex.utils;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-public class ColorCommand implements CommandExecutor, TabCompleter {
+public class ColorCommand implements CommandExecutor {
 
     private static final List<String> LEGACY_COLORS = Arrays.asList(
             "&0", "&1", "&2", "&3", "&4", "&5", "&6", "&7",
@@ -52,9 +48,6 @@ public class ColorCommand implements CommandExecutor, TabCompleter {
     private static final String PERM_MAGIC = "chatex.chat.colormagic";
     private static final String PERM_HEX = "chatex.chat.colorhex";
     private static final String PERM_GRADIENT = "chatex.chat.colorgradient";
-
-    private static final Pattern HEX_PATTERN = Pattern.compile("^(&?#)([0-9a-fA-F]*)(.*)$");
-    private static final Pattern LEGACY_PATTERN = Pattern.compile("^(&[0-9a-fA-F])(.*)$");
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
@@ -222,137 +215,5 @@ public class ColorCommand implements CommandExecutor, TabCompleter {
         }
 
         return null;
-    }
-
-    @Override
-    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
-        List<String> suggestions = new ArrayList<>();
-
-        if (!(sender instanceof Player player) || !player.hasPermission(PERM_BASE) || args.length > 1) {
-            return suggestions;
-        }
-
-        String input = args.length == 0 ? "" : args[0];
-
-        List<String> allowedModifiers = new ArrayList<>();
-        if (player.hasPermission(PERM_MODIFIER)) {
-            allowedModifiers.addAll(LEGACY_FORMATS);
-        }
-        if (player.hasPermission(PERM_MAGIC)) {
-            allowedModifiers.add(MAGIC_FORMAT);
-        }
-
-        if (input.isEmpty()) {
-            if (player.hasPermission(PERM_LEGACY)) suggestions.addAll(LEGACY_COLORS);
-            suggestions.addAll(allowedModifiers);
-            if (player.hasPermission(PERM_HEX)) {
-                suggestions.add("#");
-                suggestions.add("&#");
-            }
-            suggestions.add("reset");
-            return suggestions;
-        }
-
-        if (input.contains(",")) {
-            int lastCommaIndex = input.lastIndexOf(',');
-            String prefix = input.substring(0, lastCommaIndex + 1);
-            String lastPart = input.substring(lastCommaIndex + 1);
-
-            if (lastPart.isEmpty()) {
-                if (player.hasPermission(PERM_HEX)) {
-                    suggestions.add(prefix + "#");
-                    suggestions.add(prefix + "&#");
-                }
-                return suggestions;
-            }
-
-            Matcher hexMatcher = HEX_PATTERN.matcher(lastPart);
-            if (hexMatcher.matches()) {
-                String hexBody = hexMatcher.group(2);
-                String currentMods = hexMatcher.group(3);
-
-                if (hexBody.length() < 6) {
-                    return filterByPrefix(suggestions, input);
-                } else if (hexBody.length() == 6) {
-                    if (currentMods.isEmpty()) {
-                        if (player.hasPermission(PERM_GRADIENT)) {
-                            suggestions.add(input + ",");
-                        }
-                        for (String mod : allowedModifiers) {
-                            suggestions.add(input + mod);
-                        }
-                    } else {
-                        handleModifiersCompletion(input, currentMods, allowedModifiers, suggestions);
-                    }
-                }
-            }
-            return filterByPrefix(suggestions, input);
-        }
-
-        Matcher hexMatcher = HEX_PATTERN.matcher(input);
-        if (hexMatcher.matches()) {
-            String hexBody = hexMatcher.group(2);
-            String currentMods = hexMatcher.group(3);
-
-            if (hexBody.length() < 6) {
-                return filterByPrefix(suggestions, input);
-            } else if (hexBody.length() == 6) {
-                if (currentMods.isEmpty()) {
-                    if (player.hasPermission(PERM_GRADIENT)) {
-                        suggestions.add(input + ",");
-                    }
-                    for (String mod : allowedModifiers) {
-                        suggestions.add(input + mod);
-                    }
-                } else {
-                    handleModifiersCompletion(input, currentMods, allowedModifiers, suggestions);
-                }
-            }
-            return filterByPrefix(suggestions, input);
-        }
-
-        Matcher legacyMatcher = LEGACY_PATTERN.matcher(input);
-        if (legacyMatcher.matches()) {
-            String currentMods = legacyMatcher.group(2);
-            handleModifiersCompletion(input, currentMods, allowedModifiers, suggestions);
-            return filterByPrefix(suggestions, input);
-        }
-
-        suggestions.add("reset");
-        if (player.hasPermission(PERM_LEGACY)) suggestions.addAll(LEGACY_COLORS);
-        suggestions.addAll(allowedModifiers);
-        if (player.hasPermission(PERM_HEX)) {
-            suggestions.add("#");
-            suggestions.add("&#");
-        }
-
-        return filterByPrefix(suggestions, input);
-    }
-
-    private void handleModifiersCompletion(String fullInput, String currentMods, List<String> allowedModifiers, List<String> suggestions) {
-        if (fullInput.endsWith("&")) {
-            for (String mod : allowedModifiers) {
-                if (!currentMods.contains(mod)) {
-                    suggestions.add(fullInput + mod.substring(1));
-                }
-            }
-            return;
-        }
-
-        for (String mod : allowedModifiers) {
-            if (!currentMods.contains(mod)) {
-                suggestions.add(fullInput + mod);
-            }
-        }
-    }
-
-    private List<String> filterByPrefix(List<String> list, String prefix) {
-        List<String> filtered = new ArrayList<>();
-        for (String s : list) {
-            if (s.toLowerCase().startsWith(prefix.toLowerCase())) {
-                filtered.add(s);
-            }
-        }
-        return filtered;
     }
 }

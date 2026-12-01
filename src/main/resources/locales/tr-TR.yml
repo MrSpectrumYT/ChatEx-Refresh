@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fReklama izin verilmez!'
     BlockedWord: '&fBu kelimeye izin verilmez!'
-    AdNotify: '&#9B2D30%player%&r &fsohbete &#9B2D30%message%&r &fyazmaya çalıştı!'
+    AdNotify: '&#9B2D30%player%&r &fyazmaya çalıştı: &#9B2D30%message%&r&f!'
     NoOneListens: '&fYakınlarda sizi duyabilecek oyuncu yok! Global modu deneyin!'
+    EmptyMessage: '&fBoş bir mesaj gönderemezsiniz!'
   NoColorPermission: '&fLegacy renkleri kullanma izniniz yok!'
   NoModifierPermission: '&fBiçimlendirme kodlarını kullanma izniniz yok!'
   NoHexPermission: '&fHEX renklerini kullanma izniniz yok!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fKişisel bir sohbet renginiz var, bu yüzden sohbette renk veya metin biçimlendirme kullanamazsınız! Kaldırmak için <hover:show_text:''<#9B2D30>Sohbet renginizi sıfırlamak için tıklayın''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r kullanın.'
     Usage: |-
-      &f&fRenkli sohbet kullanımı:
+      &f
+      &fRenkli sohbet kullanımı:
       &f● <hover:show_text:'&#F34723Örnek bir legacy renk öner'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— legacy renk ayarla.
       &f● <hover:show_text:'&#F34723Örnek №1 HEX renk öner'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX renk ayarla.
       &f● <hover:show_text:'&#F34723Örnek №2 HEX renk öner'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX renk ayarla.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fMiniMessage obfuscated etiketini kullanma izniniz yok!'
     NoGradient: '&fMiniMessage gradient etiketini kullanma izniniz yok!'
     NoRainbow: '&fMiniMessage rainbow etiketini kullanma izniniz yok!'
+    NoTransition: '&fMiniMessage transition etiketini kullanma izniniz yok!'
+    NoShadow: '&fMiniMessage shadow etiketini kullanma izniniz yok!'
     NoUrl: '&fSohbette tıklanabilir bağlantıları kullanma izniniz yok!'
     NoSuggest: '&fSohbette suggest-command etiketini kullanma izniniz yok!'
     NoCommand: '&fSohbette run-command etiketini kullanma izniniz yok!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fSohbette font etiketini kullanma izniniz yok!'
     NoLang: '&fSohbette translatable etiketini kullanma izniniz yok!'
     NoNewline: '&fSohbette newline etiketini kullanma izniniz yok!'
+    NoPride: '&fMiniMessage pride etiketini kullanma izniniz yok!'
+    NoSprite: '&fMiniMessage sprite etiketini kullanma izniniz yok!'
+    NoHead: '&fMiniMessage head etiketini kullanma izniniz yok!'
+    NoNbt: '&fMiniMessage NBT/data etiketini kullanma izniniz yok!'
+    NoSelector: '&fMiniMessage selector etiketini kullanma izniniz yok!'
+    NoScore: '&fMiniMessage score etiketini kullanma izniniz yok!'
+    NoTag: '&fBu etiketi kullanma izniniz yok!'
   CommandResult:
     NoPermission: '&fBunun için izniniz yok! İzin: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fYanlış kullanım! Lütfen <hover:show_text:''&#F34723/%cmd% help çalıştırmak için tıkla''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f yazın!'

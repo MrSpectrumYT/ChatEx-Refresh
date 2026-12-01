@@ -25,13 +25,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.logging.Logger;
 
-/** Reports whether config.yml, the selected locale and the database (userdata.yml) could be read. */
 public final class Integrity {
 
     private Integrity() {
     }
 
-    /** First line of an error, short enough for a chat/console line. */
     public static String shortError(Throwable t) {
         String m = t.getMessage();
         if (m == null || m.isEmpty()) m = t.getClass().getSimpleName();
@@ -68,7 +66,6 @@ public final class Integrity {
         return p;
     }
 
-    /** Console report (3 lines). */
     public static void report(Logger log) {
         Locales[] m = messages();
         Map<String, String>[] p = params();
@@ -79,7 +76,6 @@ public final class Integrity {
         }
     }
 
-    /** Report to a command sender (only the files that failed). */
     public static void reportFailures(CommandSender to) {
         Locales[] m = messages();
         Map<String, String>[] p = params();

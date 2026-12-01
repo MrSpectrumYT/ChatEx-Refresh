@@ -41,15 +41,15 @@ public class SmartAdManager implements AdManager {
     );
 
     private static boolean checkForIP(String message) {
-        message = message.replaceAll(" ", "");
+        message = message.replace(" ", "");
         Matcher matcher = IP_PATTERN.matcher(message);
         
         while (matcher.find()) {
             if (matcher.group().length() == 0) continue;
             
             String text = matcher.group().trim()
-                .replaceAll("http://", "")
-                .replaceAll("https://", "")
+                .replace("http://", "")
+                .replace("https://", "")
                 .split("/")[0];
 
             if (IP_PATTERN.matcher(text).find() && !Utils.checkForBypassString(text)) {
@@ -66,7 +66,7 @@ public class SmartAdManager implements AdManager {
 
         double messageLength = message.length();
         String processed = Config.ADS_REPLACE_COMMAS.getBoolean() 
-            ? message.replaceAll(",", ".") 
+            ? message.replace(",", ".") 
             : message;
         
         String urlCompactor = "[\\(\\)\\]\\[]|([\\s:\\/](?=.{0," + Config.ADS_MAX_LENGTH.getInt() + "}[\\.]))|((?<=[\\.].{0,4})\\s*)";

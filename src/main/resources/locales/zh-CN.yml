@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&f不允许发送广告！'
     BlockedWord: '&f不允许使用此词语！'
-    AdNotify: '&#9B2D30%player%&r &f试图在聊天中发送 &#9B2D30%message%&r &f！'
+    AdNotify: '&#9B2D30%player%&r &f试图发送 &#9B2D30%message%&r&f！'
     NoOneListens: '&f附近没有玩家能听到你说话！请尝试使用全局模式！'
+    EmptyMessage: '&f您无法发送空消息！'
   NoColorPermission: '&f你没有使用传统颜色的权限！'
   NoModifierPermission: '&f你没有使用格式代码的权限！'
   NoHexPermission: '&f你没有使用HEX颜色的权限！'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&f你拥有个人聊天颜色，因此无法在聊天中使用颜色或文本格式！请使用 <hover:show_text:''<#9B2D30>点击重置你的聊天颜色''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r 来移除它。'
     Usage: |-
-      &f&f彩色聊天用法：
+      &f
+      &f彩色聊天用法：
       &f● <hover:show_text:'&#F34723建议一个传统颜色示例'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— 设置传统颜色。
       &f● <hover:show_text:'&#F34723建议一个HEX颜色示例 №1'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— 设置HEX颜色。
       &f● <hover:show_text:'&#F34723建议一个HEX颜色示例 №2'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— 设置HEX颜色。
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&f你没有使用MiniMessage obfuscated标签的权限！'
     NoGradient: '&f你没有使用MiniMessage gradient标签的权限！'
     NoRainbow: '&f你没有使用MiniMessage rainbow标签的权限！'
+    NoTransition: '&f你没有使用MiniMessage transition标签的权限！'
+    NoShadow: '&f你没有使用MiniMessage shadow标签的权限！'
     NoUrl: '&f你没有在聊天中使用可点击链接的权限！'
     NoSuggest: '&f你没有在聊天中使用 suggest-command 标签的权限！'
     NoCommand: '&f你没有在聊天中使用 run-command 标签的权限！'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&f你没有在聊天中使用 font 标签的权限！'
     NoLang: '&f你没有在聊天中使用 translatable 标签的权限！'
     NoNewline: '&f你没有在聊天中使用 newline 标签的权限！'
+    NoPride: '&f您没有权限使用 MiniMessage pride 标签！'
+    NoSprite: '&f您没有权限使用 MiniMessage sprite 标签！'
+    NoHead: '&f您没有权限使用 MiniMessage head 标签！'
+    NoNbt: '&f您没有权限使用 MiniMessage NBT/data 标签！'
+    NoSelector: '&f您没有权限使用 MiniMessage selector 标签！'
+    NoScore: '&f您没有权限使用 MiniMessage score 标签！'
+    NoTag: '&f您没有权限使用此标签！'
   CommandResult:
     NoPermission: '&f你没有此权限！权限：&#9B2D30%perm%&r&f。'
     WrongUsage: '&f用法错误！请输入 <hover:show_text:''&#F34723点击运行 /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f！'

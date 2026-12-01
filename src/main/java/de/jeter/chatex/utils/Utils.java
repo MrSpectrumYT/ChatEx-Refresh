@@ -21,8 +21,8 @@ package de.jeter.chatex.utils;
 
 import de.jeter.chatex.plugins.PluginManager;
 import de.jeter.chatex.text.Fmt;
-import de.jeter.chatex.text.MiniParser;
 import me.clip.placeholderapi.PlaceholderAPI;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -38,37 +38,31 @@ public class Utils {
 
     private static final Pattern TRAILING_MODIFIERS = Pattern.compile("(&[lmnok])+$", Pattern.CASE_INSENSITIVE);
 
-    /** Players that can hear {@code sender} (same world, inside the chat range). Includes the sender. */
     public static List<Player> getLocalRecipients(Player sender) {
-        List<Player> recipients = new ArrayList<>();
         int range = Config.RANGE.getInt();
         World world = sender.getWorld();
+        List<Player> recipients = new ArrayList<>();
 
         if (range <= 0) {
             recipients.addAll(world.getPlayers());
             return recipients;
         }
 
-        double squaredDistance = (double) range * range;
-        Location senderLoc = sender.getLocation();
-
-        for (Player recipient : world.getPlayers()) {
-            if (recipient == sender) {
-                recipients.add(recipient);
+        double squared = (double) range * range;
+        Location origin = sender.getLocation();
+        for (Player other : world.getPlayers()) {
+            if (other == sender) {
+                recipients.add(other);
                 continue;
             }
-            Location loc = recipient.getLocation();
-            if (loc.getWorld() == senderLoc.getWorld() && senderLoc.distanceSquared(loc) <= squaredDistance) {
-                recipients.add(recipient);
+            Location loc = other.getLocation();
+            if (loc.getWorld() == origin.getWorld() && origin.distanceSquared(loc) <= squared) {
+                recipients.add(other);
             }
         }
         return recipients;
     }
 
-    /**
-     * Replaces the placeholders of ChatEx and PlaceholderAPI. The result is raw text:
-     * colors are not converted here (see {@link Fmt}).
-     */
     public static String replacePlayerPlaceholders(Player player, String format) {
         if (player == null || format == null) return format;
 
@@ -88,9 +82,12 @@ public class Utils {
         return result;
     }
 
-    /** The tablist name of a player as section sign string. */
     public static String tablistName(Player player) {
         return Fmt.legacy(replacePlayerPlaceholders(player, Config.TABLIST_FORMAT.getString()));
+    }
+
+    public static Component tablistNameComponent(Player player) {
+        return Fmt.component(replacePlayerPlaceholders(player, Config.TABLIST_FORMAT.getString()));
     }
 
     public static boolean checkForBypassString(String message) {
@@ -106,12 +103,11 @@ public class Utils {
     public static void notifyOps(String message) {
         for (Player player : Bukkit.getOnlinePlayers()) {
             if (player.hasPermission("chatex.notifyad")) {
-                player.sendMessage(message);
+                Fmt.send(player, message);
             }
         }
     }
 
-    /** Splits "#FF0000&amp;l&amp;o" into the color part and the trailing modifiers. */
     public static String[] splitColorAndModifiers(String part) {
         if (part == null || part.isEmpty()) return new String[]{part, ""};
         Matcher m = TRAILING_MODIFIERS.matcher(part);
@@ -122,10 +118,26 @@ public class Utils {
         return new String[]{part, ""};
     }
 
-    /** "&amp;c" -> "#FF5555", otherwise null. */
+    private static final String[] LEGACY_HEX = {
+            "#000000", "#0000AA", "#00AA00", "#00AAAA", "#AA0000", "#AA00AA", "#FFAA00", "#AAAAAA",
+            "#555555", "#5555FF", "#55FF55", "#55FFFF", "#FF5555", "#FF55FF", "#FFFF55", "#FFFFFF"
+    };
+
     public static String legacyToHex(String token) {
         if (token == null || token.length() < 2 || token.charAt(0) != '&') return null;
         int idx = Character.digit(token.charAt(1), 16);
-        return idx >= 0 ? MiniParser.LEGACY_HEX[idx] : null;
+        return idx >= 0 ? LEGACY_HEX[idx] : null;
+    }
+    
+    public static void sendConsole(Component component) {
+        if (component == null) return;
+        try {
+            Class<?> ansiClass = Class.forName("net.kyori.adventure.text.serializer.ansi.ANSIComponentSerializer");
+            Object ansiSerializer = ansiClass.getMethod("ansi").invoke(null);
+            String ansiText = (String) ansiClass.getMethod("serialize", Component.class).invoke(ansiSerializer, component);
+            Bukkit.getConsoleSender().sendMessage(ansiText);
+        } catch (Exception e) {
+            Bukkit.getConsoleSender().sendMessage(Fmt.toLegacySafe(component));
+        }
     }
 }

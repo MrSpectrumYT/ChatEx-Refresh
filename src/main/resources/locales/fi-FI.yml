@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fMainostaminen ei ole sallittua!'
     BlockedWord: '&fTämä sana ei ole sallittu!'
-    AdNotify: '&#9B2D30%player%&r &fyritti kirjoittaa &#9B2D30%message%&r &fchattiin!'
+    AdNotify: '&#9B2D30%player%&r &fyritti kirjoittaa &#9B2D30%message%&r&f!'
     NoOneListens: '&fLähelläsi ei ole pelaajia, jotka kuulisivat sinua! Kokeile yleistä tilaa!'
+    EmptyMessage: '&fEt voi lähettää tyhjää viestiä!'
   NoColorPermission: '&fSinulla ei ole oikeutta käyttää legacy-värejä!'
   NoModifierPermission: '&fSinulla ei ole oikeutta käyttää muotoilukoodeja!'
   NoHexPermission: '&fSinulla ei ole oikeutta käyttää HEX-värejä!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fSinulla on henkilökohtainen chat-väri, joten et voi käyttää värejä tai tekstimuotoilua chatissa! Käytä <hover:show_text:''<#9B2D30>Klikkaa nollataksesi chat-värisi''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r poistaaksesi sen.'
     Usage: |-
-      &f&fVärillisen chatin käyttö:
+      &f
+      &fVärillisen chatin käyttö:
       &f● <hover:show_text:'&#F34723Ehdota esimerkkiä legacy-väristä'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— aseta legacy-väri.
       &f● <hover:show_text:'&#F34723Ehdota esimerkkiä №1 HEX-väristä'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— aseta HEX-väri.
       &f● <hover:show_text:'&#F34723Ehdota esimerkkiä №2 HEX-väristä'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— aseta HEX-väri.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fSinulla ei ole oikeutta käyttää MiniMessage obfuscated -tagia!'
     NoGradient: '&fSinulla ei ole oikeutta käyttää MiniMessage gradient-tagia!'
     NoRainbow: '&fSinulla ei ole oikeutta käyttää MiniMessage rainbow-tagia!'
+    NoTransition: '&fSinulla ei ole oikeutta käyttää MiniMessage-siirtymätagia!'
+    NoShadow: '&fSinulla ei ole oikeutta käyttää MiniMessage-varjotagia!'
     NoUrl: '&fSinulla ei ole oikeutta käyttää klikattavia linkkejä chatissa!'
     NoSuggest: '&fSinulla ei ole oikeutta käyttää suggest-command-tagia chatissa!'
     NoCommand: '&fSinulla ei ole oikeutta käyttää run-command-tagia chatissa!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fSinulla ei ole oikeutta käyttää font-tagia chatissa!'
     NoLang: '&fSinulla ei ole oikeutta käyttää translatable-tagia chatissa!'
     NoNewline: '&fSinulla ei ole oikeutta käyttää newline-tagia chatissa!'
+    NoPride: '&fSinulla ei ole oikeutta käyttää MiniMessagen pride-tägiä!'
+    NoSprite: '&fSinulla ei ole oikeutta käyttää MiniMessagen sprite-tägiä!'
+    NoHead: '&fSinulla ei ole oikeutta käyttää MiniMessagen head-tägiä!'
+    NoNbt: '&fSinulla ei ole oikeutta käyttää MiniMessagen NBT/data-tägiä!'
+    NoSelector: '&fSinulla ei ole oikeutta käyttää MiniMessagen selector-tägiä!'
+    NoScore: '&fSinulla ei ole oikeutta käyttää MiniMessagen score-tägiä!'
+    NoTag: '&fSinulla ei ole oikeutta käyttää tätä tägiä!'
   CommandResult:
     NoPermission: '&fSinulla ei ole oikeutta tähän! Oikeus: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fVäärä käyttö! Kirjoita <hover:show_text:''&#F34723Klikkaa suorittaaksesi /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'

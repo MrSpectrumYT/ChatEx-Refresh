@@ -29,7 +29,6 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/** The anti-spam / ad blocker / blocked words rules. Used by the chat and by the filtered commands. */
 public final class ChatRules {
 
     private static final AdManager SIMPLE = new SimpleAdManager();
@@ -42,9 +41,6 @@ public final class ChatRules {
         return Config.ADS_SMART_MANAGER.getBoolean() ? SMART : SIMPLE;
     }
 
-    /**
-     * @return true if the text is allowed. Otherwise the player already got the message.
-     */
     public static boolean check(Player player, String message, boolean spam, boolean ads, boolean words) {
         if (spam) {
             AntiSpamManager spamManager = AntiSpamManager.getInstance();
@@ -57,9 +53,6 @@ public final class ChatRules {
             spamManager.update(player);
         }
 
-        // Everything the player typed is checked: the visible text (colors must not hide an ad,
-        // "exa&cmple.com") AND the raw string, which also contains the values of tags like
-        // <click:open_url:...> and <hover:show_text:'...'>.
         String plain = Fmt.plain(message);
 
         if (ads) {

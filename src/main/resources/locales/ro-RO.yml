@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fReclama nu este permisă!'
     BlockedWord: '&fAcest cuvânt nu este permis!'
-    AdNotify: '&#9B2D30%player%&r &fa încercat să scrie &#9B2D30%message%&r &fîn chat!'
+    AdNotify: '&#9B2D30%player%&r &fa încercat să scrie &#9B2D30%message%&r&f!'
     NoOneListens: '&fNu sunt jucători în apropiere care să te audă! Încearcă modul global!'
+    EmptyMessage: '&fNu poți trimite un mesaj gol!'
   NoColorPermission: '&fNu ai permisiunea de a folosi culori legacy!'
   NoModifierPermission: '&fNu ai permisiunea de a folosi coduri de formatare!'
   NoHexPermission: '&fNu ai permisiunea de a folosi culori HEX!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fAi o culoare personală de chat, așa că nu poți folosi culori sau formatarea textului în chat! Folosește <hover:show_text:''<#9B2D30>Click pentru a reseta culoarea chatului''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r pentru a o elimina.'
     Usage: |-
-      &f&fUtilizare pentru chat colorat:
+      &f
+      &fUtilizare pentru chat colorat:
       &f● <hover:show_text:'&#F34723Sugerează un exemplu de culoare legacy'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— setează o culoare legacy.
       &f● <hover:show_text:'&#F34723Sugerează un exemplu №1 de culoare HEX'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— setează o culoare HEX.
       &f● <hover:show_text:'&#F34723Sugerează un exemplu №2 de culoare HEX'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— setează o culoare HEX.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fNu ai permisiunea de a folosi tag-ul obfuscated MiniMessage!'
     NoGradient: '&fNu ai permisiunea de a folosi tag-ul gradient MiniMessage!'
     NoRainbow: '&fNu ai permisiunea de a folosi tag-ul rainbow MiniMessage!'
+    NoTransition: '&fNu ai permisiunea de a folosi tag-ul transition MiniMessage!'
+    NoShadow: '&fNu ai permisiunea de a folosi tag-ul shadow MiniMessage!'
     NoUrl: '&fNu ai permisiunea de a folosi link-uri clicabile în chat!'
     NoSuggest: '&fNu ai permisiunea de a folosi tag-ul suggest-command în chat!'
     NoCommand: '&fNu ai permisiunea de a folosi tag-ul run-command în chat!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fNu ai permisiunea de a folosi tag-ul font în chat!'
     NoLang: '&fNu ai permisiunea de a folosi tag-ul translatable în chat!'
     NoNewline: '&fNu ai permisiunea de a folosi tag-ul newline în chat!'
+    NoPride: '&fNu ai permisiunea de a folosi tagul pride MiniMessage!'
+    NoSprite: '&fNu ai permisiunea de a folosi tagul sprite MiniMessage!'
+    NoHead: '&fNu ai permisiunea de a folosi tagul head MiniMessage!'
+    NoNbt: '&fNu ai permisiunea de a folosi tagul NBT/data MiniMessage!'
+    NoSelector: '&fNu ai permisiunea de a folosi tagul selector MiniMessage!'
+    NoScore: '&fNu ai permisiunea de a folosi tagul score MiniMessage!'
+    NoTag: '&fNu ai permisiunea de a folosi acest tag!'
   CommandResult:
     NoPermission: '&fNu ai permisiunea pentru asta! Permisiune: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fUtilizare greșită! Te rugăm să scrii <hover:show_text:''&#F34723Click pentru a rula /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'

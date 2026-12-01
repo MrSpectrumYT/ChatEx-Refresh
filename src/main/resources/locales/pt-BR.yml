@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fPropaganda não é permitida!'
     BlockedWord: '&fEsta palavra não é permitida!'
-    AdNotify: '&#9B2D30%player%&r &ftentou escrever &#9B2D30%message%&r &fno chat!'
+    AdNotify: '&#9B2D30%player%&r &ftentou escrever &#9B2D30%message%&r&f!'
     NoOneListens: '&fNão há jogadores perto de você para ouvi-lo! Tente o modo global!'
+    EmptyMessage: '&fVocê não pode enviar uma mensagem vazia!'
   NoColorPermission: '&fVocê não tem permissão para usar cores legacy!'
   NoModifierPermission: '&fVocê não tem permissão para usar códigos de formatação!'
   NoHexPermission: '&fVocê não tem permissão para usar cores HEX!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fVocê tem uma cor de chat pessoal, então não pode usar cores ou formatação de texto no chat! Use <hover:show_text:''<#9B2D30>Clique para redefinir sua cor de chat''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r para removê-la.'
     Usage: |-
-      &f&fUso para chat colorido:
+      &f
+      &fUso para chat colorido:
       &f● <hover:show_text:'&#F34723Sugerir um exemplo de cor legacy'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— definir uma cor legacy.
       &f● <hover:show_text:'&#F34723Sugerir um exemplo №1 de cor HEX'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— definir uma cor HEX.
       &f● <hover:show_text:'&#F34723Sugerir um exemplo №2 de cor HEX'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— definir uma cor HEX.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fVocê não tem permissão para usar a tag obfuscated do MiniMessage!'
     NoGradient: '&fVocê não tem permissão para usar a tag gradient do MiniMessage!'
     NoRainbow: '&fVocê não tem permissão para usar a tag rainbow do MiniMessage!'
+    NoTransition: '&fVocê não tem permissão para usar a tag transition do MiniMessage!'
+    NoShadow: '&fVocê não tem permissão para usar a tag shadow do MiniMessage!'
     NoUrl: '&fVocê não tem permissão para usar links clicáveis no chat!'
     NoSuggest: '&fVocê não tem permissão para usar a tag suggest-command no chat!'
     NoCommand: '&fVocê não tem permissão para usar a tag run-command no chat!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fVocê não tem permissão para usar a tag font no chat!'
     NoLang: '&fVocê não tem permissão para usar a tag translatable no chat!'
     NoNewline: '&fVocê não tem permissão para usar a tag newline no chat!'
+    NoPride: '&fVocê não tem permissão para usar a tag pride do MiniMessage!'
+    NoSprite: '&fVocê não tem permissão para usar a tag sprite do MiniMessage!'
+    NoHead: '&fVocê não tem permissão para usar a tag head do MiniMessage!'
+    NoNbt: '&fVocê não tem permissão para usar a tag NBT/data do MiniMessage!'
+    NoSelector: '&fVocê não tem permissão para usar a tag selector do MiniMessage!'
+    NoScore: '&fVocê não tem permissão para usar a tag score do MiniMessage!'
+    NoTag: '&fVocê não tem permissão para usar esta tag!'
   CommandResult:
     NoPermission: '&fVocê não tem permissão para isso! Permissão: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fUso incorreto! Por favor digite <hover:show_text:''&#F34723Clique para executar /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'

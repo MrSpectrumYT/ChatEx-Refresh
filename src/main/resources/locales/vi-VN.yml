@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fQuảng cáo không được phép!'
     BlockedWord: '&fTừ này không được phép!'
-    AdNotify: '&#9B2D30%player%&r &fđã cố viết &#9B2D30%message%&r &ftrong chat!'
+    AdNotify: '&#9B2D30%player%&r &fđã cố viết &#9B2D30%message%&r&f!'
     NoOneListens: '&fKhông có người chơi nào ở gần để nghe bạn! Hãy thử chế độ toàn cầu!'
+    EmptyMessage: '&fBạn không thể gửi tin nhắn trống!'
   NoColorPermission: '&fBạn không có quyền sử dụng màu legacy!'
   NoModifierPermission: '&fBạn không có quyền sử dụng mã định dạng!'
   NoHexPermission: '&fBạn không có quyền sử dụng màu HEX!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fBạn có màu chat cá nhân, vì vậy bạn không thể sử dụng màu sắc hoặc định dạng văn bản trong chat! Hãy dùng <hover:show_text:''<#9B2D30>Nhấp để đặt lại màu chat của bạn''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r để xóa nó.'
     Usage: |-
-      &f&fCách sử dụng chat màu:
+      &f
+      &fCách sử dụng chat màu:
       &f● <hover:show_text:'&#F34723Gợi ý ví dụ màu legacy'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— đặt màu legacy.
       &f● <hover:show_text:'&#F34723Gợi ý ví dụ màu HEX №1'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— đặt màu HEX.
       &f● <hover:show_text:'&#F34723Gợi ý ví dụ màu HEX №2'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— đặt màu HEX.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fBạn không có quyền sử dụng thẻ obfuscated của MiniMessage!'
     NoGradient: '&fBạn không có quyền sử dụng thẻ gradient của MiniMessage!'
     NoRainbow: '&fBạn không có quyền sử dụng thẻ rainbow của MiniMessage!'
+    NoTransition: '&fBạn không có quyền sử dụng thẻ transition của MiniMessage!'
+    NoShadow: '&fBạn không có quyền sử dụng thẻ shadow của MiniMessage!'
     NoUrl: '&fBạn không có quyền sử dụng liên kết có thể nhấp trong chat!'
     NoSuggest: '&fBạn không có quyền sử dụng thẻ suggest-command trong chat!'
     NoCommand: '&fBạn không có quyền sử dụng thẻ run-command trong chat!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fBạn không có quyền sử dụng thẻ font trong chat!'
     NoLang: '&fBạn không có quyền sử dụng thẻ translatable trong chat!'
     NoNewline: '&fBạn không có quyền sử dụng thẻ newline trong chat!'
+    NoPride: '&fBạn không có quyền sử dụng thẻ pride của MiniMessage!'
+    NoSprite: '&fBạn không có quyền sử dụng thẻ sprite của MiniMessage!'
+    NoHead: '&fBạn không có quyền sử dụng thẻ head của MiniMessage!'
+    NoNbt: '&fBạn không có quyền sử dụng thẻ NBT/data của MiniMessage!'
+    NoSelector: '&fBạn không có quyền sử dụng thẻ selector của MiniMessage!'
+    NoScore: '&fBạn không có quyền sử dụng thẻ score của MiniMessage!'
+    NoTag: '&fBạn không có quyền sử dụng thẻ này!'
   CommandResult:
     NoPermission: '&fBạn không có quyền cho việc này! Quyền: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fSử dụng sai! Vui lòng nhập <hover:show_text:''&#F34723Nhấp để chạy /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'

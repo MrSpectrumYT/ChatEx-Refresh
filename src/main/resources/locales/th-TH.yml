@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fไม่อนุญาตให้โฆษณา!'
     BlockedWord: '&fไม่อนุญาตให้ใช้คำนี้!'
-    AdNotify: '&#9B2D30%player%&r &fพยายามเขียน &#9B2D30%message%&r &fในแชท!'
+    AdNotify: '&#9B2D30%player%&r &fพยายามเขียน &#9B2D30%message%&r&f!'
     NoOneListens: '&fไม่มีผู้เล่นอยู่ใกล้คุณที่จะได้ยิน! ลองใช้โหมดทั่วโลก!'
+    EmptyMessage: '&fคุณไม่สามารถส่งข้อความว่างได้!'
   NoColorPermission: '&fคุณไม่มีสิทธิ์ใช้สี legacy!'
   NoModifierPermission: '&fคุณไม่มีสิทธิ์ใช้รหัสจัดรูปแบบ!'
   NoHexPermission: '&fคุณไม่มีสิทธิ์ใช้สี HEX!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fคุณมีสีแชทส่วนตัว ดังนั้นคุณจึงไม่สามารถใช้สีหรือการจัดรูปแบบข้อความในแชทได้! ใช้ <hover:show_text:''<#9B2D30>คลิกเพื่อรีเซ็ตสีแชทของคุณ''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r เพื่อลบมัน'
     Usage: |-
-      &f&fวิธีใช้แชทสี:
+      &f
+      &fวิธีใช้แชทสี:
       &f● <hover:show_text:'&#F34723แนะนำตัวอย่างสี legacy'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— ตั้งสี legacy
       &f● <hover:show_text:'&#F34723แนะนำตัวอย่างสี HEX №1'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— ตั้งสี HEX
       &f● <hover:show_text:'&#F34723แนะนำตัวอย่างสี HEX №2'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— ตั้งสี HEX
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fคุณไม่มีสิทธิ์ใช้แท็ก obfuscated ของ MiniMessage!'
     NoGradient: '&fคุณไม่มีสิทธิ์ใช้แท็ก gradient ของ MiniMessage!'
     NoRainbow: '&fคุณไม่มีสิทธิ์ใช้แท็ก rainbow ของ MiniMessage!'
+    NoTransition: '&fคุณไม่มีสิทธิ์ใช้แท็ก transition ของ MiniMessage!'
+    NoShadow: '&fคุณไม่มีสิทธิ์ใช้แท็ก shadow ของ MiniMessage!'
     NoUrl: '&fคุณไม่มีสิทธิ์ใช้ลิงก์ที่คลิกได้ในแชท!'
     NoSuggest: '&fคุณไม่มีสิทธิ์ใช้แท็ก suggest-command ในแชท!'
     NoCommand: '&fคุณไม่มีสิทธิ์ใช้แท็ก run-command ในแชท!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fคุณไม่มีสิทธิ์ใช้แท็ก font ในแชท!'
     NoLang: '&fคุณไม่มีสิทธิ์ใช้แท็ก translatable ในแชท!'
     NoNewline: '&fคุณไม่มีสิทธิ์ใช้แท็ก newline ในแชท!'
+    NoPride: '&fคุณไม่มีสิทธิ์ใช้แท็ก pride ของ MiniMessage!'
+    NoSprite: '&fคุณไม่มีสิทธิ์ใช้แท็ก sprite ของ MiniMessage!'
+    NoHead: '&fคุณไม่มีสิทธิ์ใช้แท็ก head ของ MiniMessage!'
+    NoNbt: '&fคุณไม่มีสิทธิ์ใช้แท็ก NBT/data ของ MiniMessage!'
+    NoSelector: '&fคุณไม่มีสิทธิ์ใช้แท็ก selector ของ MiniMessage!'
+    NoScore: '&fคุณไม่มีสิทธิ์ใช้แท็ก score ของ MiniMessage!'
+    NoTag: '&fคุณไม่มีสิทธิ์ใช้แท็กนี้!'
   CommandResult:
     NoPermission: '&fคุณไม่มีสิทธิ์สำหรับสิ่งนี้! สิทธิ์: &#9B2D30%perm%&r&f'
     WrongUsage: '&fการใช้ผิดวิธี! กรุณาพิมพ์ <hover:show_text:''&#F34723คลิกเพื่อรัน /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'

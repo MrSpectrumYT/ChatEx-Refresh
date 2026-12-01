@@ -21,7 +21,7 @@ package de.jeter.chatex.utils;
 
 import de.jeter.chatex.ChatEx;
 import de.jeter.chatex.text.Fmt;
-import de.jeter.chatex.text.Rendered;
+import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -49,7 +49,7 @@ public enum Locales {
     MESSAGES_CLEAR("Messages.Commands.Clear.Success", "&fThe chat was cleared by &#9B2D30%clearer%&r&f!"),
     MESSAGES_AD("Messages.Chat.AdDetected", "&fAdvertising is not allowed!"),
     MESSAGES_BLOCKED("Messages.Chat.BlockedWord", "&fThis word is not allowed!"),
-    MESSAGES_AD_NOTIFY("Messages.Chat.AdNotify", "&#9B2D30%player%&r &ftried to write &#9B2D30%message%&r &fin chat!"),
+    MESSAGES_AD_NOTIFY("Messages.Chat.AdNotify", "&#9B2D30%player%&r &ftried to write &#9B2D30%message%&r&f!"),
     NO_COLOR_PERMISSION("Messages.NoColorPermission", "&fYou don't have permission to use legacy colors!"),
     NO_MODIFIER_PERMISSION("Messages.NoModifierPermission", "&fYou don't have permission to use formatting codes!"),
     NO_HEX_PERMISSION("Messages.NoHexPermission", "&fYou don't have permission to use HEX colors!"),
@@ -69,19 +69,28 @@ public enum Locales {
     MM_NO_MAGIC("Messages.MiniMessage.NoMagic", "&fYou don't have permission to use the MiniMessage obfuscated tag!"),
     MM_NO_GRADIENT("Messages.MiniMessage.NoGradient", "&fYou don't have permission to use the MiniMessage gradient tag!"),
     MM_NO_RAINBOW("Messages.MiniMessage.NoRainbow", "&fYou don't have permission to use the MiniMessage rainbow tag!"),
+    MM_NO_TRANSITION("Messages.MiniMessage.NoTransition", "&fYou don't have permission to use the MiniMessage transition tag!"),
+    MM_NO_SHADOW("Messages.MiniMessage.NoShadow", "&fYou don't have permission to use the MiniMessage shadow tag!"),
     MM_NO_URL("Messages.MiniMessage.NoUrl", "&fYou don't have permission to use clickable links in chat!"),
     MM_NO_SUGGEST("Messages.MiniMessage.NoSuggest", "&fYou don't have permission to use the suggest-command tag in chat!"),
     MM_NO_COMMAND("Messages.MiniMessage.NoCommand", "&fYou don't have permission to use the run-command tag in chat!"),
     MM_NO_COPY("Messages.MiniMessage.NoCopy", "&fYou don't have permission to use the copy-to-clipboard tag in chat!"),
     MM_NO_HOVER("Messages.MiniMessage.NoHover", "&fYou don't have permission to use the hover tag in chat!"),
-    MM_NO_INSERTION("Messages.MiniMessage.NoInsertion", "&fYou don't have permission to use the insertion tag in chat!"),
+    MM_NO_INSERTION("Messages.MiniMessage.NoInsertion", "&fYou don't have permission to use the insert tag in chat!"),
     MM_NO_KEYBIND("Messages.MiniMessage.NoKeybind", "&fYou don't have permission to use the keybind tag in chat!"),
     MM_NO_FONT("Messages.MiniMessage.NoFont", "&fYou don't have permission to use the font tag in chat!"),
     MM_NO_LANG("Messages.MiniMessage.NoLang", "&fYou don't have permission to use the translatable tag in chat!"),
     MM_NO_NEWLINE("Messages.MiniMessage.NoNewline", "&fYou don't have permission to use the newline tag in chat!"),
+    MM_NO_PRIDE("Messages.MiniMessage.NoPride", "&fYou don't have permission to use the MiniMessage pride tag!"),
+    MM_NO_SPRITE("Messages.MiniMessage.NoSprite", "&fYou don't have permission to use the sprite tag in chat!"),
+    MM_NO_HEAD("Messages.MiniMessage.NoHead", "&fYou don't have permission to use the head tag in chat!"),
+    MM_NO_NBT("Messages.MiniMessage.NoNbt", "&fYou don't have permission to use the NBT/data tag in chat!"),
+    MM_NO_SELECTOR("Messages.MiniMessage.NoSelector", "&fYou don't have permission to use the selector tag in chat!"),
+    MM_NO_SCORE("Messages.MiniMessage.NoScore", "&fYou don't have permission to use the score tag in chat!"),
+    MM_NO_TAG("Messages.MiniMessage.NoTag", "&fYou don't have permission to use this tag!"),
     COLOR_USAGE("Messages.Color.Usage",
     "&f" +
-    "&fUsage for colored chat:" +
+    "\n&fUsage for colored chat:" +
     "\n&f● <hover:show_text:'&#F34723Suggest a example legacy color'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— set a legacy color." +
     "\n&f● <hover:show_text:'&#F34723Suggest an example №1 HEX color'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— set a HEX color." +
     "\n&f● <hover:show_text:'&#F34723Suggest an example №2 HEX color'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— set a HEX color." +
@@ -99,6 +108,7 @@ public enum Locales {
     COMMAND_RESULT_NO_PERM("Messages.CommandResult.NoPermission", "&fYou don't have permission for this! Permission: &#9B2D30%perm%&r&f."),
     COMMAND_RESULT_WRONG_USAGE("Messages.CommandResult.WrongUsage", "&fWrong usage! Please type <hover:show_text:'&#F34723Click to run /%cmd% help'><click:run_command:'/%cmd% help'>&#F34723/%cmd% help</click></hover>&r&f!"),
     ANTI_SPAM_DENIED("Messages.AntiSpam.Denied", "&fSpam is not allowed! Please wait another &#CA2C92%time% seconds&r&f!"),
+    MESSAGES_EMPTY("Messages.Chat.EmptyMessage", "&fYou can't send an empty message!"),
     PLAYER_JOIN("Messages.Player.Join", "&f● &#6495ED%prefix%%displayname%%suffix%&r &fjoined the game!"),
     PLAYER_JOIN_FIRST_TIME("Messages.Player.JoinFirstTime", "&f● &#6495ED%prefix%%displayname%%suffix%&r &fjoined the server for the first time!"),
     PLAYER_KICK("Messages.Player.Kick", "&f● &#6495ED%prefix%%displayname%%suffix%&r &fwas kicked from the game!"),
@@ -129,7 +139,6 @@ public enum Locales {
     private static volatile boolean loadOk = true;
     private static volatile String loadError = "";
 
-    /** False if the selected locale file could not be read the last time. It is never overwritten in that case. */
     public static boolean isLoadOk() {
         return loadOk;
     }
@@ -142,12 +151,6 @@ public enum Locales {
         return f != null ? f.getName() : Config.LOCALE.getString() + ".yml";
     }
 
-    /**
-     * Loads the selected locale. A broken file is never overwritten or reset: the previous texts
-     * (or the built-in English defaults at startup) stay in use and nothing is saved until it is fixed.
-     *
-     * @return true if the file was read
-     */
     public static boolean load() {
         localeFolder.mkdirs();
         String name = Config.LOCALE.getString();
@@ -158,7 +161,6 @@ public enum Locales {
             try {
                 ChatEx.getInstance().saveResource("locales/" + name + ".yml", true);
             } catch (IllegalArgumentException ex) {
-                // no bundled file with that name: it is created from the built-in defaults below
             }
         }
 
@@ -222,73 +224,58 @@ public enum Locales {
         return cfg != null ? cfg.getString(path, value) : value;
     }
 
-    /**
-     * Placeholders -> text, legacy codes -> MiniMessage, MiniMessage -> output.
-     * Values of {@code additional} are inserted as plain text (they can never add colors or tags).
-     */
-    public Rendered render(Player p, Map<String, String> additional) {
+    private String prepare(Player p, Map<String, String> additional) {
         String text = Utils.replacePlayerPlaceholders(p, getStringRaw());
         if (additional != null) {
             for (Map.Entry<String, String> entry : additional.entrySet()) {
                 text = text.replace(entry.getKey(), Fmt.escape(entry.getValue()));
             }
         }
-        return Fmt.render(text);
+        return text;
     }
 
-    public Rendered render(Player p) {
-        return render(p, null);
+    public Component getComponent(Player p, Map<String, String> additionalPlaceholders) {
+        return Fmt.component(prepare(p, additionalPlaceholders));
     }
 
-    /** Message as section sign string (for the console and for sendMessage). */
+    public Component getComponent(Player p) {
+        return getComponent(p, null);
+    }
+
     public String getString(Player p) {
-        return render(p, null).toLegacy();
+        return Fmt.legacy(prepare(p, null));
     }
 
     public String getString(Player p, Map<String, String> additionalPlaceholders) {
-        return render(p, additionalPlaceholders).toLegacy();
+        return Fmt.legacy(prepare(p, additionalPlaceholders));
     }
 
-    /** Message without any color/format. For logger lines. */
     public String getPlain() {
-        return render(null, null).plain();
+        return Fmt.plain(prepare(null, null));
     }
 
     public String getPlain(Map<String, String> additionalPlaceholders) {
-        return render(null, additionalPlaceholders).plain();
+        return Fmt.plain(prepare(null, additionalPlaceholders));
     }
 
     public String getConsoleString() {
         return getString(null);
     }
 
-    /**
-     * Sends the message.
-     * <ul>
-     *     <li>Players: full render, click/hover tags work.</li>
-     *     <li>Console / command blocks: goes through the Bukkit logger,
-     *     so every line gets the {@code [ChatEx-Refresh]} prefix automatically
-     *     and no raw § or hex codes leak into the console.</li>
-     * </ul>
-     * An empty message is never sent.
-     */
     public void send(CommandSender to) {
-        send(to, Collections.<String, String>emptyMap());
+        send(to, Collections.emptyMap());
     }
 
     public void send(CommandSender to, Map<String, String> additionalPlaceholders) {
         if (to == null) return;
-
-        // Console / command blocks: route through Bukkit logger.
-        if (!(to instanceof Player)) {
-            String plain = getPlain(additionalPlaceholders);
-            if (!plain.isEmpty()) {
-                ChatEx.getInstance().getLogger().info(plain);
-            }
+        if (to instanceof Player player) {
+            player.sendMessage(getComponent(player, additionalPlaceholders));
             return;
         }
-
-        Fmt.send(to, render((Player) to, additionalPlaceholders));
+        String plain = getPlain(additionalPlaceholders);
+        if (!plain.isEmpty()) {
+            ChatEx.getInstance().getLogger().info(plain);
+        }
     }
 
     public void set(Object value, boolean save) {

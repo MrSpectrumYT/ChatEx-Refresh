@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fЖарнакка тыюу салынат!'
     BlockedWord: '&fБул сөзгө тыюу салынат!'
-    AdNotify: '&#9B2D30%player%&r &fчатка &#9B2D30%message%&r &fжазганы аракет кылды!'
+    AdNotify: '&#9B2D30%player%&r &f&#9B2D30%message%&r &fжазганы аракет кылды!'
     NoOneListens: '&fСизди уга турган оюнчулар жакын жерде жок! Глобалдык режимди колдонуп көрүңүз!'
+    EmptyMessage: '&fБош билдирүү жөнөтө албайсыз!'
   NoColorPermission: '&fСизде legacy түстөрдү колдонууга уруксат жок!'
   NoModifierPermission: '&fСизде форматтоо коддорун колдонууга уруксат жок!'
   NoHexPermission: '&fСизде HEX түстөрдү колдонууга уруксат жок!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fСизде жеке чат түсү бар, ошондуктан чатта түстөрдү же текст форматтоосун колдонo албайсыз! Аны жоюу үчүн <hover:show_text:''<#9B2D30>Чат түсүн баштапкы абалга келтирүү үчүн басыңыз''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r колдонуңуз.'
     Usage: |-
-      &f&fТүстүү чатты колдонуу:
+      &f
+      &fТүстүү чатты колдонуу:
       &f● <hover:show_text:'&#F34723Legacy түс үлгүсүн сунуштоо'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— legacy түс коюу.
       &f● <hover:show_text:'&#F34723№1 HEX түс үлгүсүн сунуштоо'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX түс коюу.
       &f● <hover:show_text:'&#F34723№2 HEX түс үлгүсүн сунуштоо'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX түс коюу.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fСизде MiniMessage obfuscated тегин колдонууга уруксат жок!'
     NoGradient: '&fСизде MiniMessage gradient тегин колдонууга уруксат жок!'
     NoRainbow: '&fСизде MiniMessage rainbow тегин колдонууга уруксат жок!'
+    NoTransition: '&fСизде MiniMessage transition тегин колдонууга уруксат жок!'
+    NoShadow: '&fСизде MiniMessage shadow тегин колдонууга уруксат жок!'
     NoUrl: '&fСизде чатта басылуучу шилтемелерди колдонууга уруксат жок!'
     NoSuggest: '&fСизде чатта suggest-command тегин колдонууга уруксат жок!'
     NoCommand: '&fСизде чатта run-command тегин колдонууга уруксат жок!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fСизде чатта font тегин колдонууга уруксат жок!'
     NoLang: '&fСизде чатта translatable тегин колдонууга уруксат жок!'
     NoNewline: '&fСизде чатта newline тегин колдонууга уруксат жок!'
+    NoPride: '&fMiniMessage pride тегин колдонууга уруксатыңыз жок!'
+    NoSprite: '&fMiniMessage sprite тегин колдонууга уруксатыңыз жок!'
+    NoHead: '&fMiniMessage head тегин колдонууга уруксатыңыз жок!'
+    NoNbt: '&fMiniMessage NBT/data тегин колдонууга уруксатыңыз жок!'
+    NoSelector: '&fMiniMessage selector тегин колдонууга уруксатыңыз жок!'
+    NoScore: '&fMiniMessage score тегин колдонууга уруксатыңыз жок!'
+    NoTag: '&fБул тегди колдонууга уруксатыңыз жок!'
   CommandResult:
     NoPermission: '&fБул үчүн уруксатыңыз жок! Уруксат: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fТуура эмес колдонуу! Сураныч, <hover:show_text:''&#F34723/%cmd% help иштетүү үчүн басыңыз''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f жазыңыз!'

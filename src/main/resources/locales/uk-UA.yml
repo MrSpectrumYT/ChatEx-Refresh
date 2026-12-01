@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fРеклама заборонена!'
     BlockedWord: '&fЦе слово заборонено!'
-    AdNotify: '&#9B2D30%player%&r &fспробував написати &#9B2D30%message%&r &fу чат!'
+    AdNotify: '&#9B2D30%player%&r &fспробував написати &#9B2D30%message%&r&f!'
     NoOneListens: '&fПоруч немає гравців, які могли б вас почути! Спробуйте глобальний режим!'
+    EmptyMessage: '&fВи не можете надіслати порожнє повідомлення!'
   NoColorPermission: '&fУ вас немає прав на використання legacy-кольорів!'
   NoModifierPermission: '&fУ вас немає прав на використання кодів форматування!'
   NoHexPermission: '&fУ вас немає прав на використання HEX-кольорів!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fУ вас є особистий колір чату, тому ви не можете використовувати кольори або форматування тексту в чаті! Використайте <hover:show_text:''<#9B2D30>Натисніть, щоб скинути колір чату''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r, щоб прибрати його.'
     Usage: |-
-      &f&fВикористання кольорового чату:
+      &f
+      &fВикористання кольорового чату:
       &f● <hover:show_text:'&#F34723Запропонувати приклад legacy-кольору'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— встановити legacy-колір.
       &f● <hover:show_text:'&#F34723Запропонувати приклад №1 HEX-кольору'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— встановити HEX-колір.
       &f● <hover:show_text:'&#F34723Запропонувати приклад №2 HEX-кольору'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— встановити HEX-колір.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fУ вас немає прав на використання тегу obfuscated у MiniMessage!'
     NoGradient: '&fУ вас немає прав на використання тегу gradient у MiniMessage!'
     NoRainbow: '&fУ вас немає прав на використання тегу rainbow у MiniMessage!'
+    NoTransition: '&fУ вас немає прав на використання тегу transition у MiniMessage!'
+    NoShadow: '&fУ вас немає прав на використання тегу shadow у MiniMessage!'
     NoUrl: '&fУ вас немає прав на використання клікабельних посилань у чаті!'
     NoSuggest: '&fУ вас немає прав на використання тегу suggest-command у чаті!'
     NoCommand: '&fУ вас немає прав на використання тегу run-command у чаті!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fУ вас немає прав на використання тегу font у чаті!'
     NoLang: '&fУ вас немає прав на використання тегу translatable у чаті!'
     NoNewline: '&fУ вас немає прав на використання тегу newline у чаті!'
+    NoPride: '&fУ вас немає прав на використання тегу pride у MiniMessage!'
+    NoSprite: '&fУ вас немає прав на використання тегу sprite у MiniMessage!'
+    NoHead: '&fУ вас немає прав на використання тегу head у MiniMessage!'
+    NoNbt: '&fУ вас немає прав на використання тегу NBT/data у MiniMessage!'
+    NoSelector: '&fУ вас немає прав на використання тегу selector у MiniMessage!'
+    NoScore: '&fУ вас немає прав на використання тегу score у MiniMessage!'
+    NoTag: '&fУ вас немає прав на використання цього тегу!'
   CommandResult:
     NoPermission: '&fУ вас немає прав на це! Право: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fНеправильне використання! Будь ласка, введіть <hover:show_text:''&#F34723Натисніть, щоб виконати /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'

@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fReklama jest niedozwolona!'
     BlockedWord: '&fTo słowo jest niedozwolone!'
-    AdNotify: '&#9B2D30%player%&r &fpróbował napisać &#9B2D30%message%&r &fna czacie!'
+    AdNotify: '&#9B2D30%player%&r &fpróbował napisać &#9B2D30%message%&r&f!'
     NoOneListens: '&fNie ma w pobliżu graczy, którzy mogliby cię usłyszeć! Spróbuj trybu globalnego!'
+    EmptyMessage: '&fNie możesz wysłać pustej wiadomości!'
   NoColorPermission: '&fNie masz uprawnień do używania kolorów legacy!'
   NoModifierPermission: '&fNie masz uprawnień do używania kodów formatowania!'
   NoHexPermission: '&fNie masz uprawnień do używania kolorów HEX!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fMasz osobisty kolor czatu, więc nie możesz używać kolorów ani formatowania tekstu na czacie! Użyj <hover:show_text:''<#9B2D30>Kliknij, aby zresetować kolor czatu''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r, aby go usunąć.'
     Usage: |-
-      &f&fUżycie kolorowego czatu:
+      &f
+      &fUżycie kolorowego czatu:
       &f● <hover:show_text:'&#F34723Zaproponuj przykład koloru legacy'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— ustaw kolor legacy.
       &f● <hover:show_text:'&#F34723Zaproponuj przykład №1 koloru HEX'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— ustaw kolor HEX.
       &f● <hover:show_text:'&#F34723Zaproponuj przykład №2 koloru HEX'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— ustaw kolor HEX.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fNie masz uprawnień do używania tagu obfuscated MiniMessage!'
     NoGradient: '&fNie masz uprawnień do używania tagu gradient MiniMessage!'
     NoRainbow: '&fNie masz uprawnień do używania tagu rainbow MiniMessage!'
+    NoTransition: '&fNie masz uprawnień do używania tagu transition MiniMessage!'
+    NoShadow: '&fNie masz uprawnień do używania tagu shadow MiniMessage!'
     NoUrl: '&fNie masz uprawnień do używania klikalnych linków na czacie!'
     NoSuggest: '&fNie masz uprawnień do używania tagu suggest-command na czacie!'
     NoCommand: '&fNie masz uprawnień do używania tagu run-command na czacie!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fNie masz uprawnień do używania tagu font na czacie!'
     NoLang: '&fNie masz uprawnień do używania tagu translatable na czacie!'
     NoNewline: '&fNie masz uprawnień do używania tagu newline na czacie!'
+    NoPride: '&fNie masz uprawnień do używania tagu pride MiniMessage!'
+    NoSprite: '&fNie masz uprawnień do używania tagu sprite MiniMessage!'
+    NoHead: '&fNie masz uprawnień do używania tagu head MiniMessage!'
+    NoNbt: '&fNie masz uprawnień do używania tagu NBT/data MiniMessage!'
+    NoSelector: '&fNie masz uprawnień do używania tagu selector MiniMessage!'
+    NoScore: '&fNie masz uprawnień do używania tagu score MiniMessage!'
+    NoTag: '&fNie masz uprawnień do używania tego tagu!'
   CommandResult:
     NoPermission: '&fNie masz do tego uprawnień! Uprawnienie: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fNieprawidłowe użycie! Wpisz <hover:show_text:''&#F34723Kliknij, aby wykonać /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'

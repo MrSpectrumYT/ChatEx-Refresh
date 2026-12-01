@@ -20,7 +20,6 @@
 package de.jeter.chatex;
 
 import de.jeter.chatex.text.MessageGuard;
-import de.jeter.chatex.text.MiniParser;
 import de.jeter.chatex.utils.ChatRules;
 import de.jeter.chatex.utils.Config;
 import org.bukkit.entity.Player;
@@ -33,12 +32,10 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/** Applies the ChatEx rules (colors, ads, spam, blocked words) to the commands of Commands.List. */
 public class CommandFilterListener implements Listener {
 
     private static volatile Map<String, Integer> commands = new HashMap<>();
 
-    /** Reads Commands.List. Call after the config was (re)loaded. */
     public static void rebuild() {
         Map<String, Integer> map = new HashMap<>();
         for (String entry : Config.COMMANDS_LIST.getStringList()) {
@@ -50,9 +47,7 @@ public class CommandFilterListener implements Listener {
             if (parts.length > 1) {
                 try {
                     skip = Math.max(0, Integer.parseInt(parts[1]));
-                } catch (NumberFormatException ignored) {
-                    // keep 0
-                }
+                } catch (NumberFormatException ignored) {}
             }
             map.put(name, skip);
         }
@@ -82,7 +77,6 @@ public class CommandFilterListener implements Listener {
         while (pos < full.length() && full.charAt(pos) == ' ') pos++;
         if (pos >= full.length()) return;
 
-        String head = full.substring(0, pos);
         String text = full.substring(pos);
         Player player = event.getPlayer();
 
@@ -100,9 +94,6 @@ public class CommandFilterListener implements Listener {
                 }
                 event.setCancelled(true);
                 return;
-            }
-            if (checked.changed()) {
-                event.setMessage(head + MiniParser.parse(checked.mm()).toLegacy());
             }
         }
     }

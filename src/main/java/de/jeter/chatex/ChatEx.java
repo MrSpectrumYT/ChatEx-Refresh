@@ -22,7 +22,6 @@ package de.jeter.chatex;
 import de.jeter.chatex.plugins.PluginManager;
 import de.jeter.chatex.utils.*;
 import org.bstats.bukkit.Metrics;
-import org.bstats.charts.SimplePie;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -53,7 +52,6 @@ public class ChatEx extends JavaPlugin {
     public void onEnable() {
         INSTANCE = this;
 
-        // must be the very first thing: on old servers nothing else of the plugin may be touched
         if (!ServerVersion.isSupported()) {
             ServerVersion.logUnsupported(getLogger(), getDescription().getName());
             getServer().getPluginManager().disablePlugin(this);
@@ -93,7 +91,6 @@ public class ChatEx extends JavaPlugin {
 
         ColorCommand colorCmd = new ColorCommand();
         getCommand("color").setExecutor(colorCmd);
-        getCommand("color").setTabCompleter(colorCmd);
 
         if (Config.CHECK_UPDATE.getBoolean()) {
             updateChecker = new ModrinthUpdateChecker(this, "chatex-refresh");
@@ -103,22 +100,13 @@ public class ChatEx extends JavaPlugin {
         if (Config.B_STATS.getBoolean()) {
             int pluginId = 31278;
             Metrics metrics = new Metrics(this, pluginId);
-            metrics.addCustomChart(new SimplePie("used_permissions_plugin",
-                    () -> PluginManager.getInstance().getName()));
-            metrics.addCustomChart(new SimplePie("updatechecker_enabled",
-                    () -> String.valueOf(Config.CHECK_UPDATE.getBoolean())));
-
+            CustomCharts.registerAll(metrics);
             getLogger().info(Locales.PLUGIN_BSTATS.getPlain().replace("%id%", String.valueOf(pluginId)));
         }
 
         getLogger().info(Locales.PLUGIN_ENABLED.getPlain());
     }
 
-    /**
-     * /chatex reload. A file that can not be read is never reset: the previous values stay in use.
-     *
-     * @return true if config.yml, the locale and the database were all read
-     */
     public boolean reloadAll() {
         Config.reload(true);
         Locales.fullReload();
@@ -130,7 +118,7 @@ public class ChatEx extends JavaPlugin {
 
         if (Config.CHANGE_TABLIST_NAME.getBoolean()) {
             for (Player p : Bukkit.getOnlinePlayers()) {
-                taskManager.runForEntity(p, () -> p.setPlayerListName(Utils.tablistName(p)));
+                taskManager.runForEntity(p, () -> p.playerListName(Utils.tablistNameComponent(p)));
             }
         }
         return Integrity.allOk();

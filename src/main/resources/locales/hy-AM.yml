@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fԳովազդը արգելված է:'
     BlockedWord: '&fԱյս բառը արգելված է:'
-    AdNotify: '&#9B2D30%player%&r &fփորձեց գրել &#9B2D30%message%&r &fչաթում:'
+    AdNotify: '&#9B2D30%player%&r &fփորձեց գրել &#9B2D30%message%&r&f!'
     NoOneListens: '&fՁեզ լսող խաղացողներ մոտակայքում չկան: Փորձեք գլոբալ ռեժիմը:'
+    EmptyMessage: '&fԴուք չեք կարող ուղարկել դատարկ հաղորդագրություն։'
   NoColorPermission: '&fԴուք չունեք legacy գույներ օգտագործելու թույլտվություն:'
   NoModifierPermission: '&fԴուք չունեք ֆորմատավորման կոդեր օգտագործելու թույլտվություն:'
   NoHexPermission: '&fԴուք չունեք HEX գույներ օգտագործելու թույլտվություն:'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fԴուք ունեք անձնական չաթի գույն, ուստի չեք կարող օգտագործել գույներ կամ տեքստի ֆորմատավորում չաթում: Օգտագործեք <hover:show_text:''<#9B2D30>Սեղմեք ձեր չաթի գույնը վերականգնելու համար''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r այն հեռացնելու համար:'
     Usage: |-
-      &f&fԳունավոր չաթի օգտագործում:
+      &f
+      &fԳունավոր չաթի օգտագործում:
       &f● <hover:show_text:'&#F34723Առաջարկել legacy գույնի օրինակ'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— սահմանել legacy գույն:
       &f● <hover:show_text:'&#F34723Առաջարկել №1 HEX գույնի օրինակ'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— սահմանել HEX գույն:
       &f● <hover:show_text:'&#F34723Առաջարկել №2 HEX գույնի օրինակ'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— սահմանել HEX գույն:
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fԴուք չունեք MiniMessage obfuscated թեգ օգտագործելու թույլտվություն:'
     NoGradient: '&fԴուք չունեք MiniMessage gradient թեգ օգտագործելու թույլտվություն:'
     NoRainbow: '&fԴուք չունեք MiniMessage rainbow թեգ օգտագործելու թույլտվություն:'
+    NoTransition: '&fԴուք չունեք MiniMessage transition թեգ օգտագործելու թույլտվություն:'
+    NoShadow: '&fԴուք չունեք MiniMessage shadow թեգ օգտագործելու թույլտվություն:'
     NoUrl: '&fԴուք չունեք չաթում սեղմվող հղումներ օգտագործելու թույլտվություն:'
     NoSuggest: '&fԴուք չունեք չաթում suggest-command թեգ օգտագործելու թույլտվություն:'
     NoCommand: '&fԴուք չունեք չաթում run-command թեգ օգտագործելու թույլտվություն:'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fԴուք չունեք չաթում font թեգ օգտագործելու թույլտվություն:'
     NoLang: '&fԴուք չունեք չաթում translatable թեգ օգտագործելու թույլտվություն:'
     NoNewline: '&fԴուք չունեք չաթում newline թեգ օգտագործելու թույլտվություն:'
+    NoPride: '&fԴուք չունեք թույլտվություն օգտագործելու MiniMessage pride թեգը։'
+    NoSprite: '&fԴուք չունեք թույլտվություն օգտագործելու MiniMessage sprite թեգը։'
+    NoHead: '&fԴուք չունեք թույլտվություն օգտագործելու MiniMessage head թեգը։'
+    NoNbt: '&fԴուք չունեք թույլտվություն օգտագործելու MiniMessage NBT/data թեգը։'
+    NoSelector: '&fԴուք չունեք թույլտվություն օգտագործելու MiniMessage selector թեգը։'
+    NoScore: '&fԴուք չունեք թույլտվություն օգտագործելու MiniMessage score թեգը։'
+    NoTag: '&fԴուք չունեք թույլտվություն օգտագործելու այս թեգը։'
   CommandResult:
     NoPermission: '&fԴուք չունեք թույլտվություն դրա համար: Թույլտվություն: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fՍխալ օգտագործում: Խնդրում ենք մուտքագրել <hover:show_text:''&#F34723Սեղմեք /%cmd% help գործարկելու համար''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f:'

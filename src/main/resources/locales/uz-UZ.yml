@@ -15,8 +15,9 @@ Messages:
   Chat:
     AdDetected: '&fReklama taqiqlangan!'
     BlockedWord: '&fBu so''z taqiqlangan!'
-    AdNotify: '&#9B2D30%player%&r &fchatga &#9B2D30%message%&r &fyozishga urindi!'
+    AdNotify: '&#9B2D30%player%&r &f&#9B2D30%message%&r &fyozmoqchi bo''ldi!'
     NoOneListens: '&fYaqiningizda sizni eshitadigan o''yinchilar yo''q! Global rejimni sinab ko''ring!'
+    EmptyMessage: '&fBo‘sh xabar yubora olmaysiz!'
   NoColorPermission: '&fSizda legacy ranglardan foydalanish huquqi yo''q!'
   NoModifierPermission: '&fSizda formatlash kodlaridan foydalanish huquqi yo''q!'
   NoHexPermission: '&fSizda HEX ranglardan foydalanish huquqi yo''q!'
@@ -36,7 +37,8 @@ Messages:
   Color:
     PersonalActive: '&fSizda shaxsiy chat rangi bor, shuning uchun chatda ranglar yoki matn formatlashdan foydalana olmaysiz! Uni olib tashlash uchun <hover:show_text:''<#9B2D30>Chat rangingizni tiklash uchun bosing''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r dan foydalaning.'
     Usage: |-
-      &f&fRangli chatdan foydalanish:
+      &f
+      &fRangli chatdan foydalanish:
       &f● <hover:show_text:'&#F34723Legacy rang namunasini taklif qilish'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— legacy rang o''rnatish.
       &f● <hover:show_text:'&#F34723№1 HEX rang namunasini taklif qilish'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX rang o''rnatish.
       &f● <hover:show_text:'&#F34723№2 HEX rang namunasini taklif qilish'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX rang o''rnatish.
@@ -58,6 +60,8 @@ Messages:
     NoMagic: '&fSizda MiniMessage obfuscated tegidan foydalanish huquqi yo''q!'
     NoGradient: '&fSizda MiniMessage gradient tegidan foydalanish huquqi yo''q!'
     NoRainbow: '&fSizda MiniMessage rainbow tegidan foydalanish huquqi yo''q!'
+    NoTransition: '&fSizda MiniMessage transition tegidan foydalanish huquqi yo''q!'
+    NoShadow: '&fSizda MiniMessage shadow tegidan foydalanish huquqi yo''q!'
     NoUrl: '&fSizda chatda bosiladigan havolalardan foydalanish huquqi yo''q!'
     NoSuggest: '&fSizda chatda suggest-command tegidan foydalanish huquqi yo''q!'
     NoCommand: '&fSizda chatda run-command tegidan foydalanish huquqi yo''q!'
@@ -68,6 +72,13 @@ Messages:
     NoFont: '&fSizda chatda font tegidan foydalanish huquqi yo''q!'
     NoLang: '&fSizda chatda translatable tegidan foydalanish huquqi yo''q!'
     NoNewline: '&fSizda chatda newline tegidan foydalanish huquqi yo''q!'
+    NoPride: '&fMiniMessage pride tegidan foydalanishga ruxsatingiz yo‘q!'
+    NoSprite: '&fMiniMessage sprite tegidan foydalanishga ruxsatingiz yo‘q!'
+    NoHead: '&fMiniMessage head tegidan foydalanishga ruxsatingiz yo‘q!'
+    NoNbt: '&fMiniMessage NBT/data tegidan foydalanishga ruxsatingiz yo‘q!'
+    NoSelector: '&fMiniMessage selector tegidan foydalanishga ruxsatingiz yo‘q!'
+    NoScore: '&fMiniMessage score tegidan foydalanishga ruxsatingiz yo‘q!'
+    NoTag: '&fBu tegdan foydalanishga ruxsatingiz yo‘q!'
   CommandResult:
     NoPermission: '&fSizda bunga huquq yo''q! Huquq: &#9B2D30%perm%&r&f.'
     WrongUsage: '&fNoto''g''ri foydalanish! Iltimos, <hover:show_text:''&#F34723/%cmd% help ishga tushirish uchun bosing''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f ni kiriting!'

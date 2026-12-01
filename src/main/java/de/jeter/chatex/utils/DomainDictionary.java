@@ -26,7 +26,6 @@ public class DomainDictionary {
 
     private static volatile Set<String> endingSet;
 
-    /** Call after the config was (re)loaded. */
     public static void reload() {
         endingSet = new HashSet<>(Config.ADS_SMART_DOMAIN_ENDINGS.getStringList());
     }

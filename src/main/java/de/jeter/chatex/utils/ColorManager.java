@@ -20,6 +20,8 @@
 package de.jeter.chatex.utils;
 
 import de.jeter.chatex.ChatEx;
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -32,24 +34,32 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Personal chat colors (/color). Stored by player name in userdata.yml. */
-public class ColorManager {
+public final class ColorManager {
 
-    private static final Map<String, String> COLORS = new ConcurrentHashMap<>();
+    private static final Map<UUID, String> COLORS = new ConcurrentHashMap<>();
+    private static final Map<String, String> LEGACY_BY_NAME = new ConcurrentHashMap<>();
+
     private static final File FILE = new File(ChatEx.getInstance().getDataFolder(), "userdata.yml");
     private static final Object IO_LOCK = new Object();
     private static final Pattern TOKEN = Pattern.compile("&?#([0-9a-fA-F]{6})|&([0-9a-fA-F])|&([klmnoKLMNO])");
+    private static final Pattern UUID_PATTERN = Pattern.compile(
+            "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$");
 
     private static volatile boolean loadOk = true;
     private static volatile String loadError = "";
+    private static volatile boolean dirty;
 
-    /** False if userdata.yml could not be read the last time. It is not overwritten in that case. */
+    private ColorManager() {
+    }
+
     public static boolean isLoadOk() {
         return loadOk;
     }
@@ -62,12 +72,6 @@ public class ColorManager {
         return FILE.getName();
     }
 
-    /**
-     * Loads the database. A broken file is never overwritten: the colors that are already in memory
-     * stay, and nothing is saved until the file can be read again.
-     *
-     * @return true if the file was read
-     */
     public static boolean load() {
         synchronized (IO_LOCK) {
             ChatEx.getInstance().getDataFolder().mkdirs();
@@ -91,66 +95,123 @@ public class ColorManager {
             }
 
             COLORS.clear();
-            for (String nick : config.getKeys(false)) {
-                String color = config.getString(nick + ".color");
-                if (color != null) {
-                    COLORS.put(nick, color);
+            LEGACY_BY_NAME.clear();
+            dirty = false;
+
+            List<String> namesToResolve = new ArrayList<>();
+            Map<String, String> initialLegacy = new HashMap<>();
+
+            for (String key : config.getKeys(false)) {
+                String color = config.getString(key + ".color");
+                if (color == null || color.isEmpty()) continue;
+
+                if (UUID_PATTERN.matcher(key).matches()) {
+                    try {
+                        COLORS.put(UUID.fromString(key), color);
+                    } catch (IllegalArgumentException ignored) {
+                        LEGACY_BY_NAME.put(key.toLowerCase(Locale.ROOT), color);
+                    }
+                } else {
+                    LEGACY_BY_NAME.put(key.toLowerCase(Locale.ROOT), color);
+                    namesToResolve.add(key);
+                    initialLegacy.put(key, color);
                 }
             }
+
             loadOk = true;
             loadError = "";
+
+            if (!namesToResolve.isEmpty()) {
+                ChatEx.getInstance().getLogger().info("ColorManager: " + namesToResolve.size() 
+                        + " legacy nickname entries queued for background migration.");
+                
+                ChatEx.getInstance().getTaskManager().runTaskAsynchronously(() -> {
+                    boolean migratedAny = false;
+                    for (String name : namesToResolve) {
+                        OfflinePlayer off = Bukkit.getOfflinePlayer(name);
+                        if (off.hasPlayedBefore() || off.isOnline()) {
+                            UUID id = off.getUniqueId();
+                            String color = initialLegacy.get(name);
+                            COLORS.put(id, color);
+                            LEGACY_BY_NAME.remove(name.toLowerCase(Locale.ROOT));
+                            migratedAny = true;
+                        }
+                    }
+                    if (migratedAny) {
+                        synchronized (IO_LOCK) {
+                            saveUnlocked();
+                            ChatEx.getInstance().getLogger().info("ColorManager: background migration to UUID complete.");
+                        }
+                    }
+                });
+            } else if (dirty) {
+                saveUnlocked();
+            }
+            
             return true;
         }
     }
 
     public static void save() {
         synchronized (IO_LOCK) {
-            if (!loadOk) {
-                Map<String, String> values = new HashMap<>();
-                values.put("%file%", FILE.getName());
-                Locales.INTEGRITY_DATABASE_SAVE_FAILED.send(
-                    ChatEx.getInstance().getServer().getConsoleSender(), values);
-                return;
-            }
-            YamlConfiguration config = new YamlConfiguration();
-            for (Map.Entry<String, String> entry : COLORS.entrySet()) {
-                config.set(entry.getKey() + ".color", entry.getValue());
-            }
-            try {
-                config.save(FILE);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+            saveUnlocked();
         }
+    }
+
+    private static void saveUnlocked() {
+        if (!loadOk) {
+            Map<String, String> values = new HashMap<>();
+            values.put("%file%", FILE.getName());
+            Locales.INTEGRITY_DATABASE_SAVE_FAILED.send(
+                    ChatEx.getInstance().getServer().getConsoleSender(), values);
+            return;
+        }
+        YamlConfiguration config = new YamlConfiguration();
+        for (Map.Entry<UUID, String> entry : COLORS.entrySet()) {
+            String path = entry.getKey().toString();
+            config.set(path + ".color", entry.getValue());
+        }
+        for (Map.Entry<String, String> entry : LEGACY_BY_NAME.entrySet()) {
+            config.set(entry.getKey() + ".color", entry.getValue());
+        }
+        try {
+            config.save(FILE);
+            dirty = false;
+        } catch (IOException e) {
+            ChatEx.getInstance().getLogger().warning("Could not save userdata.yml: " + e.getMessage());
+        }
+    }
+
+    private static void tryMigrate(Player player) {
+        if (player == null) return;
+        if (COLORS.containsKey(player.getUniqueId())) return;
+        String legacy = LEGACY_BY_NAME.remove(player.getName().toLowerCase(Locale.ROOT));
+        if (legacy == null) return;
+        COLORS.put(player.getUniqueId(), legacy);
+        dirty = true;
+        save();
     }
 
     public static String getRawColor(Player player) {
         if (player == null) return "";
-        return COLORS.getOrDefault(player.getName(), "");
+        tryMigrate(player);
+        return COLORS.getOrDefault(player.getUniqueId(), "");
     }
 
     public static void setPersonalColor(Player player, String rawColor) {
         if (player == null) return;
-        COLORS.put(player.getName(), rawColor);
+        LEGACY_BY_NAME.remove(player.getName().toLowerCase(Locale.ROOT));
+        COLORS.put(player.getUniqueId(), rawColor);
         save();
     }
 
     public static void removePersonalColor(Player player) {
         if (player == null) return;
-        COLORS.remove(player.getName());
+        LEGACY_BY_NAME.remove(player.getName().toLowerCase(Locale.ROOT));
+        COLORS.remove(player.getUniqueId());
         save();
     }
 
-    public static void removeByNick(String nick) {
-        COLORS.remove(nick);
-        save();
-    }
-
-    /**
-     * MiniMessage tags that wrap a chat message with the personal color of the player.
-     *
-     * @return {open, close} or null if the player has no personal color
-     */
     public static String[] wrap(Player player) {
         String raw = getRawColor(player);
         if (raw.isEmpty()) return null;
@@ -162,10 +223,13 @@ public class ColorManager {
             boolean hasColor = false;
             while (m.find()) {
                 if (m.group(1) != null) {
-                    if (!hasColor) colors.add("#" + m.group(1).toUpperCase());
+                    if (!hasColor) colors.add("#" + m.group(1).toUpperCase(Locale.ROOT));
                     hasColor = true;
                 } else if (m.group(2) != null) {
-                    if (!hasColor) colors.add(Utils.legacyToHex("&" + m.group(2)));
+                    if (!hasColor) {
+                        String hex = Utils.legacyToHex("&" + m.group(2));
+                        if (hex != null) colors.add(hex);
+                    }
                     hasColor = true;
                 } else {
                     mods.add(Character.toLowerCase(m.group(3).charAt(0)));
@@ -183,28 +247,64 @@ public class ColorManager {
             close.insert(0, "</color>");
         }
         for (char c : mods) {
-            String name;
-            switch (c) {
-                case 'l':
-                    name = "bold";
-                    break;
-                case 'm':
-                    name = "strikethrough";
-                    break;
-                case 'n':
-                    name = "underlined";
-                    break;
-                case 'o':
-                    name = "italic";
-                    break;
-                default:
-                    name = "obfuscated";
-                    break;
-            }
+            String name = switch (c) {
+                case 'l' -> "bold";
+                case 'm' -> "strikethrough";
+                case 'n' -> "underlined";
+                case 'o' -> "italic";
+                default -> "obfuscated";
+            };
             open.append('<').append(name).append('>');
             close.insert(0, "</" + name + ">");
         }
         if (open.length() == 0) return null;
         return new String[]{open.toString(), close.toString()};
+    }
+
+    public static String applyPersonal(String messageMM, String[] personal) {
+        if (personal == null || personal[0] == null || personal[0].isEmpty()) {
+            return messageMM == null ? "" : messageMM;
+        }
+        String open = personal[0];
+        String close = personal[1] == null ? "" : personal[1];
+        String body = messageMM == null ? "" : messageMM;
+
+        body = body.replace("<reset>", "<reset>" + open);
+
+        StringBuilder sb = new StringBuilder(body.length() + open.length() * 4);
+        int i = 0;
+        int n = body.length();
+        while (i < n) {
+            if (body.charAt(i) == '<' && i + 2 < n && body.charAt(i + 1) == '/') {
+                int end = body.indexOf('>', i + 2);
+                if (end > i) {
+                    String name = body.substring(i + 2, end).trim().toLowerCase(Locale.ROOT);
+                    sb.append(body, i, end + 1);
+                    if (isColorCloseTag(name)) {
+                        sb.append(open);
+                    }
+                    i = end + 1;
+                    continue;
+                }
+            }
+            sb.append(body.charAt(i));
+            i++;
+        }
+        return open + sb + close;
+    }
+
+    private static boolean isColorCloseTag(String name) {
+        if (name.isEmpty()) return false;
+        if (name.equals("gradient") || name.equals("rainbow") || name.equals("color")
+                || name.equals("colour") || name.equals("c") || name.equals("reset")) {
+            return true;
+        }
+        if (name.charAt(0) == '#') return true;
+        return name.equals("black") || name.equals("dark_blue") || name.equals("dark_green")
+                || name.equals("dark_aqua") || name.equals("dark_red") || name.equals("dark_purple")
+                || name.equals("gold") || name.equals("gray") || name.equals("grey")
+                || name.equals("dark_gray") || name.equals("dark_grey") || name.equals("blue")
+                || name.equals("green") || name.equals("aqua") || name.equals("red")
+                || name.equals("light_purple") || name.equals("yellow") || name.equals("white");
     }
 }

@@ -29,11 +29,11 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public enum Config {
 
@@ -50,8 +50,10 @@ public enum Config {
     PERSONAL_COLOR_BLOCKS_CODES("personal-color-blocks-codes", true, "If a player has a personal color (/color), he can not use any color or text modifier in chat (&c, &l, &#hex, §c, <red>, <bold>, <gradient>, <rainbow>, <obfuscated>, <reset>); the message is blocked. Hover, click, links, newline... are still controlled by their own permissions, and colors inside the text of a hover tooltip are allowed (by their permissions)."),
     SYSTEM_MESSAGES("chat-as-system-message", false, "Send chat messages as server (system) messages instead of signed player chat packets. Removes the chat signature / 'not secure' marks. Click/hover MiniMessage tags always use this way."),
     RANGE("chat-range", 100, "The range to talk to other players. Set to -1 to enable world-wide-chat"),
-    MENTION_ENABLED("mention.enabled", true, "Enable player mentions with sound?"),
+    MENTION_ENABLED("mention.enabled", true, "Enable player mentions with sound and name highlighting?"),
     MENTION_SOUND("mention.sound", "BLOCK_NOTE_BLOCK_PLING", "Sound to play when mentioned"),
+    MENTION_FORMAT("mention.format", "&#88FF88%player%&r", "How a mentioned name looks in chat. Supports MiniMessage and legacy colors (& § #). Placeholder: %player%. End with &r so the personal/chat color continues after the name."),
+    MENTION_GLOBAL_FORMAT("mention.global-format", "&#F9E79F%player%&r", "Format for player mentions in global chat. Supports MiniMessage, legacy colors, and placeholders."),
     LOGCHAT("logChat", false, "Should the chat be logged?"),
     DEBUG("debug", false, "Should the debug log be enabled?"),
     PRIORITY("EventPriority", EventPriority.LOWEST.name(), "Choose the Eventpriority here of ChatEx. Listeners are called in following order: LOWEST -> LOW -> NORMAL -> HIGH -> HIGHEST -> MONITOR"),
@@ -82,7 +84,6 @@ public enum Config {
     COMMANDS_SPAM("Commands.ApplyAntiSpam", true, "Apply the anti-spam delay (shared with the chat) to these commands?"),
     COMMANDS_WORDS("Commands.ApplyBlockedWords", true, "Apply the BlockedWords list to the text of these commands?");
 
-    /** Options that do not exist any more. They are removed from the config.yml. */
     private static final String[] LEGACY_KEYS = {"block-magic-color"};
 
     private static final File f = new File(ChatEx.getInstance().getDataFolder(), "config.yml");
@@ -100,7 +101,6 @@ public enum Config {
     private static volatile boolean loadOk = true;
     private static volatile String loadError = "";
 
-    /** False if config.yml could not be read the last time. It is never overwritten in that case. */
     public static boolean isLoadOk() {
         return loadOk;
     }
@@ -109,12 +109,6 @@ public enum Config {
         return loadError;
     }
 
-    /**
-     * Loads config.yml. A broken file is NEVER overwritten or reset: the previous values
-     * (or the defaults at startup) stay in use and nothing is saved until the file is fixed.
-     *
-     * @return true if the file was read
-     */
     public static boolean load() {
         ChatEx.getInstance().getDataFolder().mkdirs();
 
@@ -147,13 +141,8 @@ public enum Config {
         for (Config c : values()) {
             header.add(c.getPath() + ": " + c.getDescription());
         }
-        String headerText = String.join(System.lineSeparator(), header) + System.lineSeparator();
-        try {
-            // setHeader(List) exists since 1.18.1, older servers only have header(String)
-            loaded.options().getClass().getMethod("setHeader", List.class).invoke(loaded.options(), header);
-        } catch (ReflectiveOperationException | RuntimeException e) {
-            loaded.options().header(headerText);
-        }
+        loaded.options().setHeader(header);
+
         try {
             loaded.save(f);
         } catch (IOException ex) {
@@ -166,7 +155,6 @@ public enum Config {
         return true;
     }
 
-    /** Adds missing options. A list option that is written as null / empty in the file stays disabled. */
     private static void fillDefaults(YamlConfiguration target, String text) {
         for (Config c : values()) {
             if (target.contains(c.path)) continue;
@@ -180,7 +168,6 @@ public enum Config {
 
     private static final Pattern YAML_KEY = Pattern.compile("^(\\s*)([^\\s#:][^#:]*?)\\s*:(?:\\s+(.*?))?\\s*$");
 
-    /** True if the key exists in the YAML text with no value (empty, null or ~). */
     static boolean isNullInYaml(String text, String path) {
         String[] lines = text.split("\r?\n", -1);
         List<Integer> indents = new ArrayList<>();
@@ -247,7 +234,6 @@ public enum Config {
         return cfg.getInt(path);
     }
 
-    /** The raw value. Colors are NOT converted, formats go through the text engine (see Fmt). */
     public String getString() {
         String v = cfg.getString(path);
         return v != null ? v : String.valueOf(value);
