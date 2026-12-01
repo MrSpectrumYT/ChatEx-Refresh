@@ -149,7 +149,7 @@ This plugin is built on Paper's Adventure API and tested exclusively on **Folia*
 
 ## 📣 bStats
 
-![bStats](https://bstats.org)
+![bStats](https://bstats.org/signatures/bukkit/ChatEx-Refresh.svg)
 
 ## 📄 License
 This project is licensed under the **GNU General Public License v2.0** — you are free to use, modify, and distribute it, as long as you keep the same license.
@@ -316,7 +316,7 @@ If you encounter issues or have questions:
 
 ## 📣 bStats
 
-![bStats](https://bstats.org)
+![bStats](https://bstats.org/signatures/bukkit/ChatEx-Refresh.svg)
 
 ## 📄 Лицензия
 Проект распространяется под лицензией **GNU General Public License v2.0** — вы можете свободно использовать, изменять и распространять его при условии сохранения той же лицензии.
