@@ -41,6 +41,7 @@
 |------------|---------|-------------|
 | `chatex.allowchat` | `true` | Allows chatting |
 | `chatex.color` | `op` | Use `/color` to change personal chat color |
+| `chatex.color.auto` | `op` | Automatically apply a personal chat color/gradient extracted from `color-auto.source` |
 | `chatex.chat.global` | `op` | Use global chat (`!`) when ranged mode is enabled |
 | `chatex.mention` | `op` | Mention other players with sound and highlight |
 | `chatex.antispam.bypass` | `op` | Bypass the anti-spam system |
@@ -208,6 +209,7 @@ If you encounter issues or have questions:
 |-------|--------------|----------|
 | `chatex.allowchat` | `true` | Разрешает писать в чат |
 | `chatex.color` | `op` | Доступ к команде `/color` для смены цвета чата |
+| `chatex.color.auto` | `op` | Автоматически применять личный цвет или градиент чата из плейсхолдера `color-auto.source` |
 | `chatex.chat.global` | `op` | Доступ к глобальному чату (`!`) при включённом локальном режиме |
 | `chatex.mention` | `op` | Разрешает упоминать игроков со звуком и подсветкой ника |
 | `chatex.antispam.bypass` | `op` | Обход задержки антиспама |
