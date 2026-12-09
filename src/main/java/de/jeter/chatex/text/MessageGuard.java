@@ -107,7 +107,6 @@ public final class MessageGuard {
 
     private MessageGuard() {
     }
-
     public static Result process(String input, Player player) {
         if (input == null) input = "";
         input = Fmt.stripUnsupportedTags(input);
@@ -237,7 +236,6 @@ public final class MessageGuard {
 
         return new Result(out.toString(), denied.isEmpty() ? Set.of() : Set.copyOf(denied), usedStyle);
     }
-
     private static boolean isKnownTag(String name) {
         return COLOR_NAMES.contains(name) || MODIFIER_NAMES.contains(name) || isStructuralColorTag(name)
                 || name.equals("obfuscated") || name.equals("obf") || name.equals("click")
@@ -265,12 +263,18 @@ public final class MessageGuard {
     }
 
     private static int indexOfUnquoted(String s, char target, int from, int to) {
-        boolean inQuote = false;
+        char quote = 0;
         for (int i = from; i < to; i++) {
             char c = s.charAt(i);
-            if (c == '\'') {
-                inQuote = !inQuote;
-            } else if (c == target && !inQuote) {
+            if (c == '\\' && i + 1 < to) {
+                i++;
+                continue;
+            }
+            if (quote == 0 && (c == '\'' || c == '"')) {
+                quote = c;
+            } else if (quote != 0 && c == quote) {
+                quote = 0;
+            } else if (c == target && quote == 0) {
                 return i;
             }
         }
@@ -323,11 +327,20 @@ public final class MessageGuard {
         if (i < n && s.charAt(i) == ':') {
             i++;
             int argStart = i;
-            boolean inQuote = false;
+            char quote = 0;
             while (i < n) {
                 char c = s.charAt(i);
-                if (c == '\'') inQuote = !inQuote;
-                if (c == '>' && !inQuote) break;
+                if (c == '\\' && i + 1 < n) {
+                    i += 2;
+                    continue;
+                }
+                if (quote == 0 && (c == '\'' || c == '"')) {
+                    quote = c;
+                } else if (quote != 0 && c == quote) {
+                    quote = 0;
+                } else if (c == '>' && quote == 0) {
+                    break;
+                }
                 i++;
             }
             arg = s.substring(argStart, i);
@@ -342,7 +355,7 @@ public final class MessageGuard {
         if (i >= n || s.charAt(i) != '>') return null;
         return new TagInfo(i + 1, name, arg, closing, negated);
     }
-    
+
     private static Check tagToCheck(TagInfo tag) {
         String name = tag.name;
         if (name.startsWith("#")) return Check.M_HEX;

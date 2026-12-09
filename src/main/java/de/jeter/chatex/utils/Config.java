@@ -82,7 +82,9 @@ public enum Config {
     COMMANDS_COLORS("Commands.ApplyColors", true, "Apply the color/format permissions (chatex.chat.*) to the text of these commands?"),
     COMMANDS_ADS("Commands.ApplyAdBlocker", true, "Apply the ad blocker to the text of these commands?"),
     COMMANDS_SPAM("Commands.ApplyAntiSpam", true, "Apply the anti-spam delay (shared with the chat) to these commands?"),
-    COMMANDS_WORDS("Commands.ApplyBlockedWords", true, "Apply the BlockedWords list to the text of these commands?");
+    COMMANDS_WORDS("Commands.ApplyBlockedWords", true, "Apply the BlockedWords list to the text of these commands?"),
+    COLOR_AUTO_SOURCE("color-auto.source", "%luckperms_prefix%", "Placeholder source for automatic personal chat color/gradient (requires permission chatex.color.auto). Supports MiniMessage, HEX, and legacy codes. Leave empty \"\" to disable."),
+    COLOR_AUTO_DIRECTION("color-auto.direction", "right", "Gradient direction for color-auto: \"right\" (normal left-to-right) or \"left\" (reversed right-to-left).");
 
     private static final String[] LEGACY_KEYS = {"block-magic-color"};
 

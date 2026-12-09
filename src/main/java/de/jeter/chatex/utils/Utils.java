@@ -23,6 +23,8 @@ import de.jeter.chatex.plugins.PluginManager;
 import de.jeter.chatex.text.Fmt;
 import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -81,13 +83,55 @@ public class Utils {
         }
         return result;
     }
+    public static Component formatPlayerComponent(Player player, String rawFormat, Component messageComponent) {
+        if (player == null || rawFormat == null) return Component.empty();
+
+        String safeName = player.getName();
+        String formatWithTags = rawFormat
+                .replace("<head:%player%>", "<head:" + safeName + ">")
+                .replace("'%player%'", "'" + safeName + "'")
+                .replace("\"%player%\"", "\"" + safeName + "\"")
+                .replace("%player%", "<player>")
+                .replace("%displayname%", "<displayname>")
+                .replace("%prefix%", "<prefix>")
+                .replace("%suffix%", "<suffix>")
+                .replace("%world%", "<world>")
+                .replace("%group%", "<group>");
+
+        if (HookManager.checkPlaceholderAPI()) {
+            formatWithTags = PlaceholderAPI.setPlaceholders(player, formatWithTags);
+        }
+
+        String formatMM = Fmt.toMM(formatWithTags);
+
+        String[] groups = PluginManager.getInstance().getGroupNames(player);
+        String groupName = groups.length > 0 ? groups[0] : "none";
+
+        TagResolver.Builder resolvers = TagResolver.builder()
+                .resolver(Placeholder.unparsed("player", safeName))
+                .resolver(Placeholder.component("displayname", player.displayName()))
+                .resolver(Placeholder.component("prefix", Fmt.component(PluginManager.getInstance().getPrefix(player))))
+                .resolver(Placeholder.component("suffix", Fmt.component(PluginManager.getInstance().getSuffix(player))))
+                .resolver(Placeholder.unparsed("world", player.getWorld().getName()))
+                .resolver(Placeholder.unparsed("group", groupName));
+
+        if (messageComponent != null) {
+            resolvers.resolver(Placeholder.component("message", messageComponent));
+        }
+
+        return Fmt.componentRaw(formatMM, resolvers.build());
+    }
+
+    public static Component formatPlayerComponent(Player player, String rawFormat, TagResolver... extraResolvers) {
+        return formatPlayerComponent(player, rawFormat, (Component) null);
+    }
 
     public static String tablistName(Player player) {
         return Fmt.legacy(replacePlayerPlaceholders(player, Config.TABLIST_FORMAT.getString()));
     }
 
     public static Component tablistNameComponent(Player player) {
-        return Fmt.component(replacePlayerPlaceholders(player, Config.TABLIST_FORMAT.getString()));
+        return formatPlayerComponent(player, Config.TABLIST_FORMAT.getString());
     }
 
     public static boolean checkForBypassString(String message) {
@@ -128,7 +172,7 @@ public class Utils {
         int idx = Character.digit(token.charAt(1), 16);
         return idx >= 0 ? LEGACY_HEX[idx] : null;
     }
-    
+
     public static void sendConsole(Component component) {
         if (component == null) return;
         try {

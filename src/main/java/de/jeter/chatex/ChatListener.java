@@ -26,7 +26,6 @@ import de.jeter.chatex.utils.*;
 import io.papermc.paper.event.player.AsyncChatEvent;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -104,7 +103,6 @@ public class ChatListener implements Listener {
                 event.viewers().removeIf(a -> a instanceof Player p && !local.contains(p));
             }
         }
-
         MessageGuard.Result checked = MessageGuard.process(cleanMessage, player);
         String[] personal = ColorManager.wrap(player);
         if (personal != null && checked.usedStyle() && Config.PERSONAL_COLOR_BLOCKS_CODES.getBoolean()) {
@@ -148,12 +146,9 @@ public class ChatListener implements Listener {
             messageMM = ColorManager.applyPersonal(messageMM, personal);
         }
 
-        String formatMM = Fmt.toMM(Utils.replacePlayerPlaceholders(player, rawFormat));
+        String formatWithMessageTag = rawFormat.replace("%message%", "<message>");
         Component messageComponent = Fmt.component(messageMM);
-        Component formatComponent = Fmt.componentRaw(formatMM.replace("%message%", "<message>"));
-
-        Component rendered = formatComponent.replaceText(builder ->
-                builder.matchLiteral("<message>").replacement(messageComponent));
+        Component rendered = Utils.formatPlayerComponent(player, formatWithMessageTag, messageComponent);
 
         if (Config.SYSTEM_MESSAGES.getBoolean()) {
             event.setCancelled(true);
@@ -173,8 +168,7 @@ public class ChatListener implements Listener {
 
         event.renderer((source, sourceDisplayName, msg, viewer) -> {
             Component finalMsg = msg.equals(event.message()) ? messageComponent : msg;
-            return formatComponent.replaceText(builder ->
-                    builder.matchLiteral("<message>").replacement(finalMsg));
+            return Utils.formatPlayerComponent(player, formatWithMessageTag, finalMsg);
         });
 
         ChatLogger.writeToFile(player, cleanMessage);

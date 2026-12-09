@@ -22,6 +22,7 @@ package de.jeter.chatex.text;
 import de.jeter.chatex.utils.ServerVersion;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.command.CommandSender;
@@ -103,7 +104,6 @@ public final class Fmt {
         s = stripUnsupportedTags(s);
         return convertRegion(s, 0, s.length());
     }
-
     private static String convertRegion(String s, int from, int to) {
         StringBuilder out = new StringBuilder(to - from + 16);
         Matcher bungee = BUNGEE_HEX.matcher(s);
@@ -189,12 +189,18 @@ public final class Fmt {
     }
 
     private static int indexOfUnquoted(String s, char target, int from, int to) {
-        boolean inQuote = false;
+        char quote = 0;
         for (int i = from; i < to; i++) {
             char c = s.charAt(i);
-            if (c == '\'') {
-                inQuote = !inQuote;
-            } else if (c == target && !inQuote) {
+            if (c == '\\' && i + 1 < to) {
+                i++;
+                continue;
+            }
+            if (quote == 0 && (c == '\'' || c == '"')) {
+                quote = c;
+            } else if (quote != 0 && c == quote) {
+                quote = 0;
+            } else if (c == target && quote == 0) {
                 return i;
             }
         }
@@ -214,21 +220,26 @@ public final class Fmt {
         if (i < n && s.charAt(i) == '/') i++;
         if (i < n && s.charAt(i) == '!') i++;
         if (i >= n || !isTagNameStart(s.charAt(i))) return -1;
-        boolean inQuote = false;
+        char quote = 0;
         while (i < n) {
             char c = s.charAt(i);
-            if (c == '\'') {
-                inQuote = !inQuote;
-            } else if (c == '>' && !inQuote) {
+            if (c == '\\' && i + 1 < n) {
+                i += 2;
+                continue;
+            }
+            if (quote == 0 && (c == '\'' || c == '"')) {
+                quote = c;
+            } else if (quote != 0 && c == quote) {
+                quote = 0;
+            } else if (c == '>' && quote == 0) {
                 return i + 1;
-            } else if ((c == '<' || c == '\n' || c == '\r') && !inQuote) {
+            } else if ((c == '<' || c == '\n' || c == '\r') && quote == 0) {
                 return -1;
             }
             i++;
         }
         return -1;
     }
-
     private static boolean isTagNameStart(char c) {
         return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
                 || (c >= '0' && c <= '9') || c == '_' || c == '-' || c == '#' || c == '!';
@@ -259,6 +270,16 @@ public final class Fmt {
         mm = stripUnsupportedTags(mm);
         try {
             return MM.deserialize(mm);
+        } catch (Exception e) {
+            return Component.text(mm);
+        }
+    }
+
+    public static Component componentRaw(String mm, TagResolver... resolvers) {
+        if (mm == null || mm.isEmpty()) return Component.empty();
+        mm = stripUnsupportedTags(mm);
+        try {
+            return MM.deserialize(mm, resolvers);
         } catch (Exception e) {
             return Component.text(mm);
         }
@@ -314,7 +335,7 @@ public final class Fmt {
 
             int bestDist = Integer.MAX_VALUE;
             int bestCode = 15;
-            
+
             for (int[] p : palette) {
                 int dist = (r - p[0])*(r - p[0]) + (g - p[1])*(g - p[1]) + (b - p[2])*(b - p[2]);
                 if (dist < bestDist) {

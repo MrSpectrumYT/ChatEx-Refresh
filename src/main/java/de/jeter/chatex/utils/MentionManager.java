@@ -56,7 +56,7 @@ public final class MentionManager {
             ChatEx.getInstance().getTaskManager().runForEntity(target, () -> playMentionSound(target));
         }
     }
-    
+
     public static String applyFormat(Player sender, String messageMM, String plain, Collection<Player> recipients) {
         return applyFormat(sender, messageMM, plain, recipients, false);
     }
@@ -67,10 +67,6 @@ public final class MentionManager {
 
         Set<Player> mentioned = findMentioned(sender, plain, recipients);
         if (mentioned.isEmpty()) return messageMM;
-
-        for (Player target : mentioned) {
-            ChatEx.getInstance().getTaskManager().runForEntity(target, () -> playMentionSound(target));
-        }
 
         String format = isGlobal ? Config.MENTION_GLOBAL_FORMAT.getString() : Config.MENTION_FORMAT.getString();
         if (isGlobal && (format == null || format.isEmpty())) {
@@ -93,18 +89,45 @@ public final class MentionManager {
             if (names.length() > 0) names.append('|');
             names.append(Pattern.quote(name));
         }
-
         Pattern pat = Pattern.compile("(?i)(?<!\\w)@?(?:" + names + ")(?!\\w)");
         Matcher m = pat.matcher(messageMM);
         StringBuffer sb = new StringBuffer();
+        Set<Player> actuallyMentioned = new HashSet<>();
+
         while (m.find()) {
+            if (isInsideTag(messageMM, m.start())) {
+                m.appendReplacement(sb, Matcher.quoteReplacement(m.group()));
+                continue;
+            }
+
             String found = m.group();
             if (found.startsWith("@")) found = found.substring(1);
+            Player target = Bukkit.getPlayerExact(found);
+            if (target != null) {
+                actuallyMentioned.add(target);
+            }
             String replacement = replacements.get(found.toLowerCase(Locale.ROOT));
             m.appendReplacement(sb, Matcher.quoteReplacement(replacement != null ? replacement : m.group()));
         }
         m.appendTail(sb);
+
+        for (Player target : actuallyMentioned) {
+            ChatEx.getInstance().getTaskManager().runForEntity(target, () -> playMentionSound(target));
+        }
+
         return sb.toString();
+    }
+
+    private static boolean isInsideTag(String text, int index) {
+        for (int i = index - 1; i >= 0; i--) {
+            char c = text.charAt(i);
+            if (c == '>') return false;
+            if (c == '<') {
+                if (i > 0 && text.charAt(i - 1) == '\\') return false;
+                return true;
+            }
+        }
+        return false;
     }
 
     private static Set<Player> findMentioned(Player sender, String plain, Collection<Player> recipients) {

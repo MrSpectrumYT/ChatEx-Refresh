@@ -27,6 +27,8 @@ public final class ServerVersion {
 
     public static final int MIN_MINOR = 18;
     public static final int MIN_PATCH = 2;
+    public static final int TESTED_MAX_MAJOR = 26;
+    public static final int TESTED_MAX_MINOR = 4;
 
     private static int major = 1;
     private static int minor = 0;
@@ -91,6 +93,12 @@ public final class ServerVersion {
         return atLeast(MIN_MINOR, MIN_PATCH);
     }
 
+    public static boolean isUntestedNewer() {
+        parse();
+        if (major == 99) return false;
+        return major > TESTED_MAX_MAJOR || (major == TESTED_MAX_MAJOR && minor > TESTED_MAX_MINOR);
+    }
+
     public static boolean isPaper() {
         parse();
         return paper;
@@ -127,6 +135,20 @@ public final class ServerVersion {
         } catch (RuntimeException ex) {
             return "unknown";
         }
+    }
+
+    public static void logUntestedWarning(Logger log, String pluginName) {
+        if (!isUntestedNewer()) return;
+        String line = "============================================================";
+        log.warning(line);
+        log.warning(" " + pluginName + " has not been officially tested on " + major + "." + minor + " yet!");
+        log.warning(" ");
+        log.warning(" Detected version: " + getVersion());
+        log.warning(" Latest tested version: 1." + MIN_MINOR + "." + MIN_PATCH + " - " + TESTED_MAX_MAJOR + "." + TESTED_MAX_MINOR);
+        log.warning(" ");
+        log.warning(" The plugin will still attempt to run, but if you encounter");
+        log.warning(" any issues, please check for updates on Modrinth/GitHub.");
+        log.warning(line);
     }
 
     public static void logUnsupported(Logger log, String pluginName) {

@@ -58,6 +58,8 @@ public class ChatEx extends JavaPlugin {
             return;
         }
 
+        ServerVersion.logUntestedWarning(getLogger(), getDescription().getName());
+
         try {
             startup();
             started = true;

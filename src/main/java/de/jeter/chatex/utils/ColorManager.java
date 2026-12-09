@@ -20,6 +20,8 @@
 package de.jeter.chatex.utils;
 
 import de.jeter.chatex.ChatEx;
+import de.jeter.chatex.text.Fmt;
+import me.clip.placeholderapi.PlaceholderAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -31,6 +33,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -46,16 +49,25 @@ public final class ColorManager {
 
     private static final Map<UUID, String> COLORS = new ConcurrentHashMap<>();
     private static final Map<String, String> LEGACY_BY_NAME = new ConcurrentHashMap<>();
+    private static final Map<UUID, AutoCacheEntry> AUTO_CACHE = new ConcurrentHashMap<>();
+    private static final String[] EMPTY_WRAP = new String[0];
 
     private static final File FILE = new File(ChatEx.getInstance().getDataFolder(), "userdata.yml");
     private static final Object IO_LOCK = new Object();
     private static final Pattern TOKEN = Pattern.compile("&?#([0-9a-fA-F]{6})|&([0-9a-fA-F])|&([klmnoKLMNO])");
+    private static final Pattern MM_HEX = Pattern.compile("<(?:#|color:#|colour:#|c:#)([0-9a-fA-F]{6})>", Pattern.CASE_INSENSITIVE);
+    private static final Pattern MM_GRADIENT = Pattern.compile("<(?:gradient|transition):([^>]+)>", Pattern.CASE_INSENSITIVE);
+    private static final Pattern MM_NAMED_COLOR = Pattern.compile("<(?:color:|colour:|c:)?([a-z_]+)>", Pattern.CASE_INSENSITIVE);
+    private static final Pattern MM_MOD = Pattern.compile("<(bold|b|italic|i|em|underlined|u|strikethrough|st|obfuscated|obf)>", Pattern.CASE_INSENSITIVE);
     private static final Pattern UUID_PATTERN = Pattern.compile(
             "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$");
 
     private static volatile boolean loadOk = true;
     private static volatile String loadError = "";
     private static volatile boolean dirty;
+
+    private record AutoCacheEntry(String sourceValue, String direction, String[] wrap) {
+    }
 
     private ColorManager() {
     }
@@ -70,6 +82,16 @@ public final class ColorManager {
 
     public static String getFileName() {
         return FILE.getName();
+    }
+
+    public static void clearAutoCache(Player player) {
+        if (player != null) {
+            AUTO_CACHE.remove(player.getUniqueId());
+        }
+    }
+
+    public static void clearAllAutoCache() {
+        AUTO_CACHE.clear();
     }
 
     public static boolean load() {
@@ -96,6 +118,7 @@ public final class ColorManager {
 
             COLORS.clear();
             LEGACY_BY_NAME.clear();
+            AUTO_CACHE.clear();
             dirty = false;
 
             List<String> namesToResolve = new ArrayList<>();
@@ -151,7 +174,6 @@ public final class ColorManager {
             return true;
         }
     }
-
     public static void save() {
         synchronized (IO_LOCK) {
             saveUnlocked();
@@ -209,13 +231,177 @@ public final class ColorManager {
         if (player == null) return;
         LEGACY_BY_NAME.remove(player.getName().toLowerCase(Locale.ROOT));
         COLORS.remove(player.getUniqueId());
+        AUTO_CACHE.remove(player.getUniqueId());
         save();
     }
 
     public static String[] wrap(Player player) {
-        String raw = getRawColor(player);
-        if (raw.isEmpty()) return null;
+        if (player == null) return null;
 
+        String raw = getRawColor(player);
+        if (!raw.isEmpty()) {
+            return buildManualWrap(raw);
+        }
+
+        if (!player.hasPermission("chatex.color.auto")) {
+            AUTO_CACHE.remove(player.getUniqueId());
+            return null;
+        }
+
+        return getAutoWrap(player);
+    }
+
+    private static String[] getAutoWrap(Player player) {
+        String source = Config.COLOR_AUTO_SOURCE.getString();
+        if (source == null || source.isBlank() || !HookManager.checkPlaceholderAPI()) {
+            return null;
+        }
+
+        String resolved = PlaceholderAPI.setPlaceholders(player, source);
+        if (resolved == null || resolved.isBlank() || resolved.equals(source)) {
+            return null;
+        }
+
+        String direction = Config.COLOR_AUTO_DIRECTION.getString();
+        if (direction == null) direction = "right";
+        direction = direction.trim().toLowerCase(Locale.ROOT);
+
+        AutoCacheEntry cached = AUTO_CACHE.get(player.getUniqueId());
+        if (cached != null && cached.sourceValue().equals(resolved) && cached.direction().equals(direction)) {
+            return cached.wrap().length == 0 ? null : cached.wrap();
+        }
+
+        String[] built = parseAutoSource(resolved, "left".equals(direction));
+        AUTO_CACHE.put(player.getUniqueId(), new AutoCacheEntry(resolved, direction, built == null ? EMPTY_WRAP : built));
+        return built;
+    }
+
+    private static String[] parseAutoSource(String resolved, boolean reverseLeft) {
+        String mm = Fmt.toMM(resolved);
+        List<String> colors = new ArrayList<>();
+        Set<String> mods = new LinkedHashSet<>();
+
+        int i = 0;
+        int n = mm.length();
+        while (i < n) {
+            if (mm.charAt(i) == '<') {
+                int end = mm.indexOf('>', i + 1);
+                if (end > i) {
+                    String tag = mm.substring(i, end + 1);
+                    String lower = tag.toLowerCase(Locale.ROOT);
+
+                    if (!lower.startsWith("</") && !lower.startsWith("<!")) {
+                        Matcher mGrad = MM_GRADIENT.matcher(tag);
+                        if (mGrad.matches()) {
+                            for (String stop : mGrad.group(1).split(":")) {
+                                String hex = normalizeColorStop(stop.trim());
+                                if (hex != null) addColorUniqueAdjacent(colors, hex);
+                            }
+                            i = end + 1;
+                            continue;
+                        }
+
+                        Matcher mHex = MM_HEX.matcher(tag);
+                        if (mHex.matches()) {
+                            addColorUniqueAdjacent(colors, "#" + mHex.group(1).toUpperCase(Locale.ROOT));
+                            i = end + 1;
+                            continue;
+                        }
+
+                        Matcher mMod = MM_MOD.matcher(tag);
+                        if (mMod.matches()) {
+                            mods.add(normalizeModName(mMod.group(1).toLowerCase(Locale.ROOT)));
+                            i = end + 1;
+                            continue;
+                        }
+
+                        Matcher mNamed = MM_NAMED_COLOR.matcher(tag);
+                        if (mNamed.matches()) {
+                            String hex = namedToHex(mNamed.group(1).toLowerCase(Locale.ROOT));
+                            if (hex != null) {
+                                addColorUniqueAdjacent(colors, hex);
+                            }
+                            i = end + 1;
+                            continue;
+                        }
+                    }
+                    i = end + 1;
+                    continue;
+                }
+            }
+            i++;
+        }
+
+        if (colors.isEmpty() && mods.isEmpty()) return null;
+
+        if (reverseLeft && colors.size() >= 2) {
+            Collections.reverse(colors);
+        }
+
+        StringBuilder open = new StringBuilder();
+        StringBuilder close = new StringBuilder();
+
+        if (colors.size() >= 2) {
+            open.append("<gradient:").append(String.join(":", colors)).append('>');
+            close.insert(0, "</gradient>");
+        } else if (colors.size() == 1) {
+            open.append("<color:").append(colors.get(0)).append('>');
+            close.insert(0, "</color>");
+        }
+
+        for (String mod : mods) {
+            open.append('<').append(mod).append('>');
+            close.insert(0, "</" + mod + ">");
+        }
+
+        return open.length() == 0 ? null : new String[]{open.toString(), close.toString()};
+    }
+    private static void addColorUniqueAdjacent(List<String> colors, String hex) {
+        if (colors.isEmpty() || !colors.get(colors.size() - 1).equalsIgnoreCase(hex)) {
+            colors.add(hex);
+        }
+    }
+
+    private static String normalizeColorStop(String stop) {
+        if (stop.startsWith("#") && stop.matches("^#[0-9a-fA-F]{6}$")) {
+            return stop.toUpperCase(Locale.ROOT);
+        }
+        return namedToHex(stop.toLowerCase(Locale.ROOT));
+    }
+
+    private static String normalizeModName(String raw) {
+        return switch (raw) {
+            case "b", "bold" -> "bold";
+            case "i", "em", "italic" -> "italic";
+            case "u", "underlined" -> "underlined";
+            case "st", "strikethrough" -> "strikethrough";
+            default -> "obfuscated";
+        };
+    }
+
+    private static String namedToHex(String name) {
+        return switch (name) {
+            case "black" -> "#000000";
+            case "dark_blue" -> "#0000AA";
+            case "dark_green" -> "#00AA00";
+            case "dark_aqua" -> "#00AAAA";
+            case "dark_red" -> "#AA0000";
+            case "dark_purple" -> "#AA00AA";
+            case "gold" -> "#FFAA00";
+            case "gray", "grey" -> "#AAAAAA";
+            case "dark_gray", "dark_grey" -> "#555555";
+            case "blue" -> "#5555FF";
+            case "green" -> "#55FF55";
+            case "aqua" -> "#55FFFF";
+            case "red" -> "#FF5555";
+            case "light_purple" -> "#FF55FF";
+            case "yellow" -> "#FFFF55";
+            case "white" -> "#FFFFFF";
+            default -> null;
+        };
+    }
+
+    private static String[] buildManualWrap(String raw) {
         List<String> colors = new ArrayList<>();
         Set<Character> mods = new LinkedHashSet<>();
         for (String part : raw.split(",")) {
