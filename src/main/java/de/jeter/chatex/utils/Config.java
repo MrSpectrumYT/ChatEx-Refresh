@@ -57,7 +57,7 @@ public enum Config {
     LOGCHAT("logChat", false, "Should the chat be logged?"),
     DEBUG("debug", false, "Should the debug log be enabled?"),
     PRIORITY("EventPriority", EventPriority.LOWEST.name(), "Choose the Eventpriority here of ChatEx. Listeners are called in following order: LOWEST -> LOW -> NORMAL -> HIGH -> HIGHEST -> MONITOR"),
-    LOCALE("Locale", "en-EN", "Which language do you want? (You can choose betwenn az-AZ.yml, be-BY.yml, bg-BG.yml, cs-CZ.yml, da-DK.yml, de-DE.yml, el-GR.yml, es-ES.yml, fi-FI.yml, fr-FR.yml, hu-HU.yml, hy-AM.yml, it-IT.yml, ja-JP.yml, ka-GE.yml, kk-KZ.yml, ky-KG.yml, nl-NL.yml, no-NO.yml, pl-PL.yml, pt-BR.yml, ro-RO.yml, ru-RU.yml, sk-SK.yml, sr-Latn-SP.yml, sr-SP.yml, sv-SE.yml, tg-TJ.yml, th-TH.yml, tr-TR.yml, uk-UA.yml, uz-UZ.yml, vi-VN.yml, zh-CN.yml and en-EN by default.)"),
+    LOCALE("Locale", "en-EN", "Which language do you want? (You can choose betwenn ar-SA.yml, az-AZ.yml, be-BY.yml, bg-BG.yml, cs-CZ.yml, da-DK.yml, de-DE.yml, el-GR.yml, es-ES.yml, es-MX.yml, fi-FI.yml, fr-FR.yml, hi-IN.yml, hu-HU.yml, hy-AM.yml, id-ID.yml, it-IT.yml, ja-JP.yml, ka-GE.yml, kk-KZ.yml, ko-KR.yml, ky-KG.yml, nl-NL.yml, no-NO.yml, pl-PL.yml, pt-BR.yml, ro-RO.yml, ru-RU.yml, sk-SK.yml, sr-Latn-SP.yml, sr-SP.yml, sv-SE.yml, tg-TJ.yml, th-TH.yml, tr-TR.yml, uk-UA.yml, uz-UZ.yml, vi-VN.yml, zh-CN.yml, zh-TW.yml and en-EN by default.)"),
     ADS_ENABLED("Ads.Enabled", true, "Should we check for ads?"),
     ADS_BYPASS("Ads.Bypass", Arrays.asList("127.0.0.1", "my-domain.com"), "A list with allowed ips or domains. Write [] or null for an empty list."),
     ADS_LOG("Ads.Log", true, "Should the ads be logged in a file?"),

@@ -1,0 +1,116 @@
+Messages:
+  Help:
+    Message: |-
+      &f
+      &fAyuda del chat:
+      &f● <hover:show_text:'&#F34723Haz clic para ejecutar /%cmd% clear'><click:run_command:'/%cmd% clear'>&#F34723/%cmd% clear</click></hover>&r &f— limpia el chat.
+      &f● <hover:show_text:'&#F34723Haz clic para ejecutar /%cmd% help'><click:run_command:'/%cmd% help'>&#F34723/%cmd% help</click></hover>&r &f— muestra la ayuda del chat.
+      &f● <hover:show_text:'&#F34723Haz clic para ejecutar /%cmd% reload'><click:run_command:'/%cmd% reload'>&#F34723/%cmd% reload</click></hover>&r &f— recarga el plugin.
+      &f
+  Commands:
+    Reload:
+      Success: '&f¡Configuración, idiomas y base de datos recargados correctamente!'
+    Clear:
+      Success: '&f¡El chat fue limpiado por &#9B2D30%clearer%&r&f!'
+  Chat:
+    AdDetected: '&f¡No se permite hacer spam o publicidad!'
+    BlockedWord: '&f¡Esta palabra no está permitida!'
+    AdNotify: '&#9B2D30%player%&r &fintentó escribir &#9B2D30%message%&r&f!'
+    NoOneListens: '&f¡No hay jugadores cerca para escucharte! ¡Intenta usar el modo global para hablar con todos!'
+    EmptyMessage: '&f¡No puedes enviar un mensaje vacío!'
+  NoColorPermission: '&f¡No tienes permiso para usar colores clásicos!'
+  NoModifierPermission: '&f¡No tienes permiso para usar códigos de formato!'
+  NoHexPermission: '&f¡No tienes permiso para usar colores HEX!'
+  NoGradientPermission: '&f¡No tienes permiso para usar colores degradados!'
+  MagicBlocked: '&f¡No tienes permiso para usar el color mágico!'
+  Integrity:
+    Config:
+      Loaded: ¡config.yml cargado correctamente!
+      Failed: 'config.yml está dañado: %error% — ¡el archivo NO fue modificado! ¡Se usarán los valores anteriores o por defecto! Corrige el archivo y usa /chatex reload.'
+    Locale:
+      Loaded: '¡Idioma %file% cargado correctamente!'
+      Failed: 'El idioma %file% está dañado: %error% — ¡el archivo NO fue modificado! ¡Se usarán los textos en inglés anteriores o integrados! Corrige el archivo y usa /chatex reload.'
+    Database:
+      Loaded: '¡Base de datos %file% cargada correctamente!'
+      Failed: 'La base de datos %file% está dañada: %error% — ¡el archivo NO fue modificado y no se guardará nada hasta que se arregle (los colores personales se perderán al reiniciar)! Corrige el archivo y usa /chatex reload.'
+      SaveFailed: 'La base de datos %file% está dañada, ¡así que el cambio NO se guardó en el disco (el archivo quedó intacto)! Corrige el archivo y usa /chatex reload.'
+  Color:
+    PersonalActive: '&fTienes un color de chat personal activo, ¡así que no puedes usar colores ni formato en el chat! Usa <hover:show_text:''<#9B2D30>Haz clic para restablecer tu color de chat''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r para quitarlo.'
+    Usage: |-
+      &f
+      &fUso del chat con colores:
+      &f● <hover:show_text:'&#F34723Sugerir un ejemplo de color clásico'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— establece un color clásico.
+      &f● <hover:show_text:'&#F34723Sugerir un ejemplo №1 de color HEX'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— establece un color HEX.
+      &f● <hover:show_text:'&#F34723Sugerir un ejemplo №2 de color HEX'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— establece un color HEX.
+      &f● <hover:show_text:'&#F34723Sugerir un ejemplo de degradado HEX'><click:suggest_command:'/color &#FF0000,#00FF00'>&#F34723/color &#F34723#&#F34723HEX1,&#F34723&&#F34723#&#F34723HEX2,...</click></hover>&r &f— establece un degradado HEX.
+      &f● <hover:show_text:'&#F34723Sugerir un ejemplo de degradado clásico'><click:suggest_command:'/color &4,&f'>&#F34723/color &#F34723&&#F34723x1,&#F34723&&#F34723x2,...</click></hover>&r &f— establece un degradado clásico.
+      &f● <hover:show_text:'&#F34723Haz clic para restablecer tu color personal'><click:run_command:'/color reset'>&#F34723/color reset</click></hover>&r &f— restablece tu color.
+      &f
+      &fAl elegir cualquier color, los modificadores (ej. &#F34723&&#F34723l&r&f) se colocan justo después del color sin comas ni espacios; ¡en un degradado, solo después del último color!
+      &f
+    Set: '&f¡Tu color de chat ha sido actualizado!'
+    Invalid: '&f¡Ese no es un código de color válido!'
+    Reset: '&f¡Tu color de chat ha sido restablecido!'
+    OnlyPlayers: '&f¡Solo los jugadores pueden usar este comando!'
+    GradientMinTwo: '&f¡El degradado requiere al menos &#CA2C922 colores&r&f!'
+  MiniMessage:
+    NoColor: '&f¡No tienes permiso para usar colores de MiniMessage!'
+    NoModifier: '&f¡No tienes permiso para usar etiquetas de formato de MiniMessage!'
+    NoHex: '&f¡No tienes permiso para usar colores HEX de MiniMessage!'
+    NoMagic: '&f¡No tienes permiso para usar la etiqueta ofuscada de MiniMessage!'
+    NoGradient: '&f¡No tienes permiso para usar la etiqueta de degradado de MiniMessage!'
+    NoRainbow: '&f¡No tienes permiso para usar la etiqueta arcoíris de MiniMessage!'
+    NoTransition: '&f¡No tienes permiso para usar la etiqueta de transición de MiniMessage!'
+    NoShadow: '&f¡No tienes permiso para usar la etiqueta de sombra de MiniMessage!'
+    NoUrl: '&f¡No tienes permiso para usar enlaces clicables en el chat!'
+    NoSuggest: '&f¡No tienes permiso para usar la etiqueta de sugerir comando en el chat!'
+    NoCommand: '&f¡No tienes permiso para usar la etiqueta de ejecutar comando en el chat!'
+    NoCopy: '&f¡No tienes permiso para usar la etiqueta de copiar al portapapeles en el chat!'
+    NoHover: '&f¡No tienes permiso para usar la etiqueta hover en el chat!'
+    NoInsertion: '&f¡No tienes permiso para usar la etiqueta de inserción en el chat!'
+    NoKeybind: '&f¡No tienes permiso para usar la etiqueta de atajos de teclado en el chat!'
+    NoFont: '&f¡No tienes permiso para usar la etiqueta de fuente en el chat!'
+    NoLang: '&f¡No tienes permiso para usar la etiqueta de traducción en el chat!'
+    NoNewline: '&f¡No tienes permiso para usar la etiqueta de salto de línea en el chat!'
+    NoPride: '&f¡No tienes permiso para usar la etiqueta pride de MiniMessage!'
+    NoSprite: '&f¡No tienes permiso para usar la etiqueta sprite en el chat!'
+    NoHead: '&f¡No tienes permiso para usar la etiqueta de cabeza en el chat!'
+    NoNbt: '&f¡No tienes permiso para usar la etiqueta NBT/datos en el chat!'
+    NoSelector: '&f¡No tienes permiso para usar la etiqueta de selector en el chat!'
+    NoScore: '&f¡No tienes permiso para usar la etiqueta de puntuación en el chat!'
+    NoTag: '&f¡No tienes permiso para usar esta etiqueta!'
+  CommandResult:
+    NoPermission: '&f¡No tienes permiso para hacer esto! Permiso: &#9B2D30%perm%&r&f.'
+    WrongUsage: '&f¡Uso incorrecto! Por favor escribe <hover:show_text:''&#F34723Haz clic para ejecutar /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'
+  AntiSpam:
+    Denied: '&f¡No se permite el spam! ¡Por favor espera otros &#CA2C92%time% segundos&r&f!'
+  Player:
+    Join: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f¡se unió al juego!'
+    JoinFirstTime: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f¡entró al servidor por primera vez!'
+    Kick: '&f● &#6495ED%prefix%%displayname%%suffix%&r &ffue expulsado del juego!'
+    Quit: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fsalió del juego!'
+  Plugin:
+    Enabled: ¡ChatEx-Refresh ya está activado!
+    Disabled: ¡ChatEx-Refresh ha sido desactivado!
+    bStats: 'Gracias por usar bStats, ¡ha sido activado! ID del plugin: %id%.'
+    Hooked:
+      LuckPerms: ¡Conectado correctamente con LuckPerms!
+      PlaceholderAPI: ¡Conectado correctamente con PlaceholderAPI!
+    NoPermissions: ¡No se encontró ningún plugin de permisos! Usando permisos por defecto.
+  Update:
+    Available:
+      Console: '¡Hay una nueva versión de ChatEx-Refresh disponible en Modrinth! Versión actual: %current%. Última versión: %latest%. Descarga: %url%.'
+    UpToDate: '¡ChatEx-Refresh está actualizado! Versión: %current%.'
+    Failed: ¡Error al buscar actualizaciones para ChatEx-Refresh!
+    Notify:
+      Player: |-
+        &f
+        &f¡Nueva versión de &#3EB489ChatEx-Refresh&r &fdisponible en &#3EB489Modrinth&r&f!
+        &f● Versión actual: &#3EB489%current%&r&f.
+        &f● Última versión: &#3EB489%latest%&r&f.
+        &f● Descarga: <hover:show_text:'&fHaz clic para abrir nuestra página de &#3EB489Modrinth&r'><click:open_url:'%url%'><#3EB489>%url%</click></hover>&r&f.
+        &f
+Commands:
+  Clear:
+    Console: CONSOLE
+    Unknown: UNKNOWN

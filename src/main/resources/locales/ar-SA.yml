@@ -1,0 +1,116 @@
+Messages:
+  Help:
+    Message: |-
+      &f
+      &fمساعدة الدردشة:
+      &f● <hover:show_text:'&#F34723انقر لتشغيل /%cmd% clear'><click:run_command:'/%cmd% clear'>&#F34723/%cmd% clear</click></hover>&r &f— مسح الدردشة.
+      &f● <hover:show_text:'&#F34723انقر لتشغيل /%cmd% help'><click:run_command:'/%cmd% help'>&#F34723/%cmd% help</click></hover>&r &f— عرض مساعدة الدردشة.
+      &f● <hover:show_text:'&#F34723انقر لتشغيل /%cmd% reload'><click:run_command:'/%cmd% reload'>&#F34723/%cmd% reload</click></hover>&r &f— إعادة تحميل الإضافة.
+      &f
+  Commands:
+    Reload:
+      Success: '&fتمت إعادة تحميل الإعدادات واللغات وقاعدة البيانات بنجاح!'
+    Clear:
+      Success: '&fتم مسح الدردشة بواسطة &#9B2D30%clearer%&r&f!'
+  Chat:
+    AdDetected: '&fالإعلانات غير مسموح بها!'
+    BlockedWord: '&fهذه الكلمة غير مسموح بها!'
+    AdNotify: '&#9B2D30%player%&r &fحاول كتابة &#9B2D30%message%&r&f!'
+    NoOneListens: '&fلا يوجد لاعبون بالقرب منك لسماعك! حاول استخدام الوضع العام للتحدث مع الجميع!'
+    EmptyMessage: '&fلا يمكنك إرسال رسالة فارغة!'
+  NoColorPermission: '&fليس لديك صلاحية لاستخدام الألوان التقليدية!'
+  NoModifierPermission: '&fليس لديك صلاحية لاستخدام رموز تنسيق النص!'
+  NoHexPermission: '&fليس لديك صلاحية لاستخدام ألوان HEX!'
+  NoGradientPermission: '&fليس لديك صلاحية لاستخدام الألوان المتدرجة!'
+  MagicBlocked: '&fليس لديك صلاحية لاستخدام اللون السحري!'
+  Integrity:
+    Config:
+      Loaded: تم تحميل config.yml بنجاح!
+      Failed: 'ملف config.yml تالف: %error% — لم يتم تعديل الملف! يتم استخدام القيم السابقة/الافتراضية! أصلح الملف واستخدم /chatex reload.'
+    Locale:
+      Loaded: 'تم تحميل ملف اللغة %file% بنجاح!'
+      Failed: 'ملف اللغة %file% تالف: %error% — لم يتم تعديل الملف! يتم استخدام النصوص الإنجليزية السابقة/المدمجة! أصلح الملف واستخدم /chatex reload.'
+    Database:
+      Loaded: 'تم تحميل قاعدة البيانات %file% بنجاح!'
+      Failed: 'قاعدة البيانات %file% تالفة: %error% — لم يتم تعديل الملف ولن يتم حفظ أي شيء حتى يتم إصلاحها (ستُفقد الألوان الشخصية عند إعادة التشغيل)! أصلح الملف واستخدم /chatex reload.'
+      SaveFailed: 'قاعدة البيانات %file% تالفة، لذلك لم يتم حفظ التغيير على القرص (تم ترك الملف كما هو)! أصلح الملف واستخدم /chatex reload.'
+  Color:
+    PersonalActive: '&fلديك لون دردشة شخصي، لذا لا يمكنك استخدام الألوان أو تنسيق النص في الدردشة! استخدم <hover:show_text:''<#9B2D30>انقر لإعادة ضبط لون الدردشة''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r لإزالته.'
+    Usage: |-
+      &f
+      &fطريقة استخدام الدردشة الملونة:
+      &f● <hover:show_text:'&#F34723اقتراح مثال للون تقليدي'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— تعيين لون تقليدي.
+      &f● <hover:show_text:'&#F34723اقتراح مثال №1 للون HEX'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— تعيين لون HEX.
+      &f● <hover:show_text:'&#F34723اقتراح مثال №2 للون HEX'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— تعيين لون HEX.
+      &f● <hover:show_text:'&#F34723اقتراح مثال لتدرج HEX'><click:suggest_command:'/color &#FF0000,#00FF00'>&#F34723/color &#F34723#&#F34723HEX1,&#F34723&&#F34723#&#F34723HEX2,...</click></hover>&r &f— تعيين تدرج ألوان HEX.
+      &f● <hover:show_text:'&#F34723اقتراح مثال لتدرج تقليدي'><click:suggest_command:'/color &4,&f'>&#F34723/color &#F34723&&#F34723x1,&#F34723&&#F34723x2,...</click></hover>&r &f— تعيين تدرج ألوان تقليدي.
+      &f● <hover:show_text:'&#F34723انقر لإعادة ضبط اللون الشخصي'><click:run_command:'/color reset'>&#F34723/color reset</click></hover>&r &f— إعادة ضبط لونك.
+      &f
+      &fعند تعيين أي لون، توضع رموز التنسيق (مثل &#F34723&&#F34723l&r&f) بعد اللون مباشرة بدون فواصل أو مسافات؛ ومع التدرج، توضع بعد اللون الأخير فقط!
+      &f
+    Set: '&fتم تحديث لون الدردشة الخاص بك!'
+    Invalid: '&fرمز اللون هذا غير صالح!'
+    Reset: '&fتمت إعادة ضبط لون الدردشة الخاص بك!'
+    OnlyPlayers: '&fيمكن للاعبين فقط استخدام هذا الأمر!'
+    GradientMinTwo: '&fيتطلب التدرج &#CA2C92لونين&r&f على الأقل!'
+  MiniMessage:
+    NoColor: '&fليس لديك صلاحية لاستخدام ألوان MiniMessage!'
+    NoModifier: '&fليس لديك صلاحية لاستخدام وسوم تنسيق MiniMessage!'
+    NoHex: '&fليس لديك صلاحية لاستخدام ألوان HEX في MiniMessage!'
+    NoMagic: '&fليس لديك صلاحية لاستخدام وسم التشويش في MiniMessage!'
+    NoGradient: '&fليس لديك صلاحية لاستخدام وسم التدرج في MiniMessage!'
+    NoRainbow: '&fليس لديك صلاحية لاستخدام وسم قوس قزح في MiniMessage!'
+    NoTransition: '&fليس لديك صلاحية لاستخدام وسم الانتقال في MiniMessage!'
+    NoShadow: '&fليس لديك صلاحية لاستخدام وسم الظل في MiniMessage!'
+    NoUrl: '&fليس لديك صلاحية لاستخدام الروابط القابلة للنقر في الدردشة!'
+    NoSuggest: '&fليس لديك صلاحية لاستخدام وسم اقتراح الأوامر في الدردشة!'
+    NoCommand: '&fليس لديك صلاحية لاستخدام وسم تشغيل الأوامر في الدردشة!'
+    NoCopy: '&fليس لديك صلاحية لاستخدام وسم النسخ إلى الحافظة في الدردشة!'
+    NoHover: '&fليس لديك صلاحية لاستخدام وسم التمرير (Hover) في الدردشة!'
+    NoInsertion: '&fليس لديك صلاحية لاستخدام وسم إدراج النص في الدردشة!'
+    NoKeybind: '&fليس لديك صلاحية لاستخدام وسم اختصارات المفاتيح في الدردشة!'
+    NoFont: '&fليس لديك صلاحية لاستخدام وسم الخطوط في الدردشة!'
+    NoLang: '&fليس لديك صلاحية لاستخدام وسم الترجمة في الدردشة!'
+    NoNewline: '&fليس لديك صلاحية لاستخدام وسم السطر الجديد في الدردشة!'
+    NoPride: '&fليس لديك صلاحية لاستخدام وسم pride في MiniMessage!'
+    NoSprite: '&fليس لديك صلاحية لاستخدام وسم الرسوميات في الدردشة!'
+    NoHead: '&fليس لديك صلاحية لاستخدام وسم رأس اللاعب في الدردشة!'
+    NoNbt: '&fليس لديك صلاحية لاستخدام وسم NBT/البيانات في الدردشة!'
+    NoSelector: '&fليس لديك صلاحية لاستخدام وسم المحدد في الدردشة!'
+    NoScore: '&fليس لديك صلاحية لاستخدام وسم النقاط في الدردشة!'
+    NoTag: '&fليس لديك صلاحية لاستخدام هذا الوسم!'
+  CommandResult:
+    NoPermission: '&fليس لديك صلاحية للقيام بذلك! الصلاحية: &#9B2D30%perm%&r&f.'
+    WrongUsage: '&fاستخدام خاطئ! يرجى كتابة <hover:show_text:''&#F34723انقر لتشغيل /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'
+  AntiSpam:
+    Denied: '&fالرسائل المزعجة غير مسموح بها! يرجى الانتظار &#CA2C92%time% ثوانٍ&r&f أخرى!'
+  Player:
+    Join: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fانضم إلى اللعبة!'
+    JoinFirstTime: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fانضم إلى السيرفر لأول مرة!'
+    Kick: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fتم طرده من اللعبة!'
+    Quit: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fغادر اللعبة!'
+  Plugin:
+    Enabled: تم تفعيل ChatEx-Refresh الآن!
+    Disabled: تم تعطيل ChatEx-Refresh الآن!
+    bStats: 'شكراً لاستخدامك bStats، تم تفعيله! معرف الإضافة: %id%.'
+    Hooked:
+      LuckPerms: تم الربط بنجاح مع LuckPerms!
+      PlaceholderAPI: تم الربط بنجاح مع PlaceholderAPI!
+    NoPermissions: لم يتم العثور على إضافة صلاحيات! سيتم استخدام الصلاحيات الافتراضية.
+  Update:
+    Available:
+      Console: 'يتوفر إصدار جديد من ChatEx-Refresh على Modrinth! الإصدار الحالي: %current%. أحدث إصدار: %latest%. التحميل: %url%.'
+    UpToDate: 'إضافة ChatEx-Refresh محدثة لآخر إصدار! الإصدار: %current%.'
+    Failed: فشل التحقق من وجود تحديثات لإضافة ChatEx-Refresh!
+    Notify:
+      Player: |-
+        &f
+        &fيتوفر إصدار جديد من &#3EB489ChatEx-Refresh&r &fعلى &#3EB489Modrinth&r&f!
+        &f● الإصدار الحالي: &#3EB489%current%&r&f.
+        &f● أحدث إصدار: &#3EB489%latest%&r&f.
+        &f● التحميل: <hover:show_text:'&fانقر لفتح صفحتنا على &#3EB489Modrinth&r'><click:open_url:'%url%'><#3EB489>%url%</click></hover>&r&f.
+        &f
+Commands:
+  Clear:
+    Console: CONSOLE
+    Unknown: UNKNOWN

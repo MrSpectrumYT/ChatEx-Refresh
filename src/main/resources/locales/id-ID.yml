@@ -1,0 +1,116 @@
+Messages:
+  Help:
+    Message: |-
+      &f
+      &fBantuan untuk chat:
+      &f● <hover:show_text:'&#F34723Klik untuk menjalankan /%cmd% clear'><click:run_command:'/%cmd% clear'>&#F34723/%cmd% clear</click></hover>&r &f— membersihkan chat.
+      &f● <hover:show_text:'&#F34723Klik untuk menjalankan /%cmd% help'><click:run_command:'/%cmd% help'>&#F34723/%cmd% help</click></hover>&r &f— bantuan untuk chat.
+      &f● <hover:show_text:'&#F34723Klik untuk menjalankan /%cmd% reload'><click:run_command:'/%cmd% reload'>&#F34723/%cmd% reload</click></hover>&r &f— memuat ulang plugin.
+      &f
+  Commands:
+    Reload:
+      Success: '&fKonfigurasi, bahasa, dan database berhasil dimuat ulang!'
+    Clear:
+      Success: '&fChat telah dibersihkan oleh &#9B2D30%clearer%&r&f!'
+  Chat:
+    AdDetected: '&fPromosi/iklan tidak diperbolehkan!'
+    BlockedWord: '&fKata ini tidak diperbolehkan!'
+    AdNotify: '&#9B2D30%player%&r &fmencoba menulis &#9B2D30%message%&r&f!'
+    NoOneListens: '&fTidak ada pemain di dekatmu yang bisa mendengarmu! Coba gunakan mode global untuk chat ke seluruh server!'
+    EmptyMessage: '&fKamu tidak bisa mengirim pesan kosong!'
+  NoColorPermission: '&fKamu tidak memiliki izin untuk menggunakan warna legacy!'
+  NoModifierPermission: '&fKamu tidak memiliki izin untuk menggunakan kode format teks!'
+  NoHexPermission: '&fKamu tidak memiliki izin untuk menggunakan warna HEX!'
+  NoGradientPermission: '&fKamu tidak memiliki izin untuk menggunakan warna gradasi!'
+  MagicBlocked: '&fKamu tidak memiliki izin untuk menggunakan warna acak (magic)!'
+  Integrity:
+    Config:
+      Loaded: config.yml berhasil dimuat!
+      Failed: 'config.yml rusak: %error% — file TIDAK diubah! Nilai sebelumnya/bawaan digunakan! Perbaiki file lalu jalankan /chatex reload.'
+    Locale:
+      Loaded: 'Bahasa %file% berhasil dimuat!'
+      Failed: 'Bahasa %file% rusak: %error% — file TIDAK diubah! Teks bahasa Inggris sebelumnya/bawaan digunakan! Perbaiki file lalu jalankan /chatex reload.'
+    Database:
+      Loaded: 'Database %file% berhasil dimuat!'
+      Failed: 'Database %file% rusak: %error% — file TIDAK diubah dan tidak ada yang disimpan sampai diperbaiki (warna pribadi akan hilang saat restart)! Perbaiki file lalu jalankan /chatex reload.'
+      SaveFailed: 'Database %file% rusak, sehingga perubahan TIDAK disimpan ke disk (file dibiarkan apa adanya)! Perbaiki file lalu jalankan /chatex reload.'
+  Color:
+    PersonalActive: '&fKamu memiliki warna chat pribadi, jadi kamu tidak bisa menggunakan warna atau format teks di chat! Gunakan <hover:show_text:''<#9B2D30>Klik untuk mereset warna chatmu''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r untuk menghapusnya.'
+    Usage: |-
+      &f
+      &fPanduan penggunaan warna chat:
+      &f● <hover:show_text:'&#F34723Contoh warna legacy'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— atur warna legacy.
+      &f● <hover:show_text:'&#F34723Contoh warna HEX №1'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— atur warna HEX.
+      &f● <hover:show_text:'&#F34723Contoh warna HEX №2'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— atur warna HEX.
+      &f● <hover:show_text:'&#F34723Contoh gradasi HEX'><click:suggest_command:'/color &#FF0000,#00FF00'>&#F34723/color &#F34723#&#F34723HEX1,&#F34723&&#F34723#&#F34723HEX2,...</click></hover>&r &f— atur gradasi HEX.
+      &f● <hover:show_text:'&#F34723Contoh gradasi legacy'><click:suggest_command:'/color &4,&f'>&#F34723/color &#F34723&&#F34723x1,&#F34723&&#F34723x2,...</click></hover>&r &f— atur gradasi legacy.
+      &f● <hover:show_text:'&#F34723Klik untuk mereset warna pribadi'><click:run_command:'/color reset'>&#F34723/color reset</click></hover>&r &f— reset warnamu.
+      &f
+      &fSaat mengatur warna apa pun, kode format (misalnya &#F34723&&#F34723l&r&f) diletakkan tepat setelah warna tanpa koma atau spasi; untuk gradasi, hanya setelah warna terakhir!
+      &f
+    Set: '&fWarna chatmu telah diperbarui!'
+    Invalid: '&fItu bukan kode warna yang valid!'
+    Reset: '&fWarna chatmu telah direset!'
+    OnlyPlayers: '&fHanya pemain yang dapat menggunakan perintah ini!'
+    GradientMinTwo: '&fGradasi membutuhkan minimal &#CA2C922 warna&r&f!'
+  MiniMessage:
+    NoColor: '&fKamu tidak memiliki izin untuk menggunakan warna MiniMessage!'
+    NoModifier: '&fKamu tidak memiliki izin untuk menggunakan tag format MiniMessage!'
+    NoHex: '&fKamu tidak memiliki izin untuk menggunakan warna HEX MiniMessage!'
+    NoMagic: '&fKamu tidak memiliki izin untuk menggunakan tag obfuscated MiniMessage!'
+    NoGradient: '&fKamu tidak memiliki izin untuk menggunakan tag gradasi MiniMessage!'
+    NoRainbow: '&fKamu tidak memiliki izin untuk menggunakan tag pelangi MiniMessage!'
+    NoTransition: '&fKamu tidak memiliki izin untuk menggunakan tag transisi MiniMessage!'
+    NoShadow: '&fKamu tidak memiliki izin untuk menggunakan tag bayangan MiniMessage!'
+    NoUrl: '&fKamu tidak memiliki izin untuk menggunakan tautan yang dapat diklik di chat!'
+    NoSuggest: '&fKamu tidak memiliki izin untuk menggunakan tag saran perintah di chat!'
+    NoCommand: '&fKamu tidak memiliki izin untuk menggunakan tag jalankan perintah di chat!'
+    NoCopy: '&fKamu tidak memiliki izin untuk menggunakan tag salin ke papan klip di chat!'
+    NoHover: '&fKamu tidak memiliki izin untuk menggunakan tag hover di chat!'
+    NoInsertion: '&fKamu tidak memiliki izin untuk menggunakan tag sisipan teks di chat!'
+    NoKeybind: '&fKamu tidak memiliki izin untuk menggunakan tag tombol pintas di chat!'
+    NoFont: '&fKamu tidak memiliki izin untuk menggunakan tag font di chat!'
+    NoLang: '&fKamu tidak memiliki izin untuk menggunakan tag terjemahan di chat!'
+    NoNewline: '&fKamu tidak memiliki izin untuk menggunakan tag baris baru di chat!'
+    NoPride: '&fKamu tidak memiliki izin untuk menggunakan tag pride MiniMessage!'
+    NoSprite: '&fKamu tidak memiliki izin untuk menggunakan tag sprite di chat!'
+    NoHead: '&fKamu tidak memiliki izin untuk menggunakan tag kepala pemain di chat!'
+    NoNbt: '&fKamu tidak memiliki izin untuk menggunakan tag NBT/data di chat!'
+    NoSelector: '&fKamu tidak memiliki izin untuk menggunakan tag selektor di chat!'
+    NoScore: '&fKamu tidak memiliki izin untuk menggunakan tag skor di chat!'
+    NoTag: '&fKamu tidak memiliki izin untuk menggunakan tag ini!'
+  CommandResult:
+    NoPermission: '&fKamu tidak memiliki izin untuk melakukan ini! Izin: &#9B2D30%perm%&r&f.'
+    WrongUsage: '&fPenggunaan salah! Silakan ketik <hover:show_text:''&#F34723Klik untuk menjalankan /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f!'
+  AntiSpam:
+    Denied: '&fSpam tidak diperbolehkan! Harap tunggu &#CA2C92%time% detik&r&f lagi!'
+  Player:
+    Join: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fbergabung ke dalam permainan!'
+    JoinFirstTime: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fbergabung ke server untuk pertama kalinya!'
+    Kick: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fdikeluarkan dari permainan!'
+    Quit: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fkeluar dari permainan!'
+  Plugin:
+    Enabled: ChatEx-Refresh sekarang aktif!
+    Disabled: ChatEx-Refresh sekarang dinonaktifkan!
+    bStats: 'Terima kasih telah menggunakan bStats, statistik telah diaktifkan! ID Plugin: %id%.'
+    Hooked:
+      LuckPerms: Berhasil terhubung ke LuckPerms!
+      PlaceholderAPI: Berhasil terhubung ke PlaceholderAPI!
+    NoPermissions: Plugin izin tidak ditemukan! Menggunakan izin bawaan.
+  Update:
+    Available:
+      Console: 'Versi baru ChatEx-Refresh tersedia di Modrinth! Versi saat ini: %current%. Versi terbaru: %latest%. Unduh: %url%.'
+    UpToDate: 'ChatEx-Refresh sudah versi terbaru! Versi: %current%.'
+    Failed: Gagal memeriksa pembaruan untuk ChatEx-Refresh!
+    Notify:
+      Player: |-
+        &f
+        &fVersi baru &#3EB489ChatEx-Refresh&r &ftersedia di &#3EB489Modrinth&r&f!
+        &f● Versi saat ini: &#3EB489%current%&r&f.
+        &f● Versi terbaru: &#3EB489%latest%&r&f.
+        &f● Unduh: <hover:show_text:'&fKlik untuk membuka halaman &#3EB489Modrinth&r kami'><click:open_url:'%url%'><#3EB489>%url%</click></hover>&r&f.
+        &f
+Commands:
+  Clear:
+    Console: CONSOLE
+    Unknown: UNKNOWN

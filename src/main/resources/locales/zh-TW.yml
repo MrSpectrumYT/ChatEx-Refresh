@@ -1,0 +1,116 @@
+Messages:
+  Help:
+    Message: |-
+      &f
+      &f聊天說明：
+      &f● <hover:show_text:'&#F34723點擊執行 /%cmd% clear'><click:run_command:'/%cmd% clear'>&#F34723/%cmd% clear</click></hover>&r &f— 清除聊天室。
+      &f● <hover:show_text:'&#F34723點擊執行 /%cmd% help'><click:run_command:'/%cmd% help'>&#F34723/%cmd% help</click></hover>&r &f— 聊天說明。
+      &f● <hover:show_text:'&#F34723點擊執行 /%cmd% reload'><click:run_command:'/%cmd% reload'>&#F34723/%cmd% reload</click></hover>&r &f— 重新載入插件。
+      &f
+  Commands:
+    Reload:
+      Success: '&f設定檔、語言檔和資料庫已成功重新載入！'
+    Clear:
+      Success: '&f聊天室已被 &#9B2D30%clearer%&r&f 清除！'
+  Chat:
+    AdDetected: '&f不允許發送廣告！'
+    BlockedWord: '&f不允許使用此詞語！'
+    AdNotify: '&#9B2D30%player%&r &f試圖發送 &#9B2D30%message%&r&f！'
+    NoOneListens: '&f附近沒有玩家能聽到你說話！請嘗試使用全域模式！'
+    EmptyMessage: '&f您無法發送空訊息！'
+  NoColorPermission: '&f你沒有使用傳統顏色的權限！'
+  NoModifierPermission: '&f你沒有使用格式代碼的權限！'
+  NoHexPermission: '&f你沒有使用HEX顏色的權限！'
+  NoGradientPermission: '&f你沒有使用漸層顏色的權限！'
+  MagicBlocked: '&f你沒有使用魔法顏色的權限！'
+  Integrity:
+    Config:
+      Loaded: config.yml 載入成功！
+      Failed: 'config.yml 已損壞：%error% — 檔案未被更改！正在使用之前/預設的值！請修復檔案並使用 /chatex reload。'
+    Locale:
+      Loaded: '%file% 語言檔載入成功！'
+      Failed: '%file% 語言檔已損壞：%error% — 檔案未被更改！正在使用之前/內建的英文文本！請修復檔案並使用 /chatex reload。'
+    Database:
+      Loaded: '%file% 資料庫載入成功！'
+      Failed: '%file% 資料庫已損壞：%error% — 檔案未被更改，在修復之前不會儲存任何內容（個人顏色將在重新啟動後遺失）！請修復檔案並使用 /chatex reload。'
+      SaveFailed: '%file% 資料庫已損壞，因此變更未儲存至磁碟（檔案保持原樣）！請修復檔案並使用 /chatex reload。'
+  Color:
+    PersonalActive: '&f你擁有個人聊天顏色，因此無法在聊天中使用顏色或文字格式！請使用 <hover:show_text:''<#9B2D30>點擊重設你的聊天顏色''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r 來移除它。'
+    Usage: |-
+      &f
+      &f彩色聊天用法：
+      &f● <hover:show_text:'&#F34723建議一個傳統顏色範例'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— 設定傳統顏色。
+      &f● <hover:show_text:'&#F34723建議一個HEX顏色範例 №1'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— 設定HEX顏色。
+      &f● <hover:show_text:'&#F34723建議一個HEX顏色範例 №2'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— 設定HEX顏色。
+      &f● <hover:show_text:'&#F34723建議一個HEX漸層範例'><click:suggest_command:'/color &#FF0000,#00FF00'>&#F34723/color &#F34723#&#F34723HEX1,&#F34723&&#F34723#&#F34723HEX2,...</click></hover>&r &f— 設定HEX漸層。
+      &f● <hover:show_text:'&#F34723建議一個傳統漸層範例'><click:suggest_command:'/color &4,&f'>&#F34723/color &#F34723&&#F34723x1,&#F34723&&#F34723x2,...</click></hover>&r &f— 設定傳統漸層。
+      &f● <hover:show_text:'&#F34723點擊重設個人顏色'><click:run_command:'/color reset'>&#F34723/color reset</click></hover>&r &f— 重設你的顏色。
+      &f
+      &f設定任何顏色時，修飾符（例如 &#F34723&&#F34723l&r&f）放在顏色之後，不帶逗號或空格；漸層時，僅放在最後一個顏色之後！
+      &f
+    Set: '&f你的聊天顏色已更新！'
+    Invalid: '&f這不是有效的顏色代碼！'
+    Reset: '&f你的聊天顏色已重設！'
+    OnlyPlayers: '&f只有玩家可以使用此指令！'
+    GradientMinTwo: '&f漸層至少需要 &#CA2C922 種顏色&r&f！'
+  MiniMessage:
+    NoColor: '&f你沒有使用MiniMessage顏色的權限！'
+    NoModifier: '&f你沒有使用MiniMessage格式標籤的權限！'
+    NoHex: '&f你沒有使用MiniMessage HEX顏色的權限！'
+    NoMagic: '&f你沒有使用MiniMessage obfuscated標籤的權限！'
+    NoGradient: '&f你沒有使用MiniMessage gradient標籤的權限！'
+    NoRainbow: '&f你沒有使用MiniMessage rainbow標籤的權限！'
+    NoTransition: '&f你沒有使用MiniMessage transition標籤的權限！'
+    NoShadow: '&f你沒有使用MiniMessage shadow標籤的權限！'
+    NoUrl: '&f你沒有在聊天中使用可點擊連結的權限！'
+    NoSuggest: '&f你沒有在聊天中使用 suggest-command 標籤的權限！'
+    NoCommand: '&f你沒有在聊天中使用 run-command 標籤的權限！'
+    NoCopy: '&f你沒有在聊天中使用 copy-to-clipboard 標籤的權限！'
+    NoHover: '&f你沒有在聊天中使用 hover 標籤的權限！'
+    NoInsertion: '&f你沒有在聊天中使用 insertion 標籤的權限！'
+    NoKeybind: '&f你沒有在聊天中使用 keybind 標籤的權限！'
+    NoFont: '&f你沒有在聊天中使用 font 標籤的權限！'
+    NoLang: '&f你沒有在聊天中使用 translatable 標籤的權限！'
+    NoNewline: '&f你沒有在聊天中使用 newline 標籤的權限！'
+    NoPride: '&f您沒有權限使用 MiniMessage pride 標籤！'
+    NoSprite: '&f您沒有權限使用 MiniMessage sprite 標籤！'
+    NoHead: '&f您沒有權限使用 MiniMessage head 標籤！'
+    NoNbt: '&f您沒有權限使用 MiniMessage NBT/data 標籤！'
+    NoSelector: '&f您沒有權限使用 MiniMessage selector 標籤！'
+    NoScore: '&f您沒有權限使用 MiniMessage score 標籤！'
+    NoTag: '&f您沒有權限使用此標籤！'
+  CommandResult:
+    NoPermission: '&f你沒有此權限！權限：&#9B2D30%perm%&r&f。'
+    WrongUsage: '&f用法錯誤！請輸入 <hover:show_text:''&#F34723點擊執行 /%cmd% help''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f！'
+  AntiSpam:
+    Denied: '&f不允許發送垃圾訊息！請再等待 &#CA2C92%time% 秒&r&f！'
+  Player:
+    Join: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f加入了遊戲！'
+    JoinFirstTime: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f首次加入了伺服器！'
+    Kick: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f被踢出了遊戲！'
+    Quit: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f離開了遊戲！'
+  Plugin:
+    Enabled: ChatEx-Refresh 已啟用！
+    Disabled: ChatEx-Refresh 已停用！
+    bStats: '感謝使用 bStats，它已啟用！插件 ID：%id%。'
+    Hooked:
+      LuckPerms: 已成功連接到 LuckPerms！
+      PlaceholderAPI: 已成功連接到 PlaceholderAPI！
+    NoPermissions: 未找到權限插件！正在使用預設權限。
+  Update:
+    Available:
+      Console: 'ChatEx-Refresh 有新版本可在 Modrinth 上取得！目前版本：%current%。最新版本：%latest%。下載：%url%。'
+    UpToDate: 'ChatEx-Refresh 已是最新版本！版本：%current%。'
+    Failed: 無法檢查 ChatEx-Refresh 的更新！
+    Notify:
+      Player: |-
+        &f
+        &f&#3EB489ChatEx-Refresh&r &f有新版本可在 &#3EB489Modrinth&r&f 上取得！
+        &f● 目前版本：&#3EB489%current%&r&f。
+        &f● 最新版本：&#3EB489%latest%&r&f。
+        &f● 下載：<hover:show_text:'&f點擊打開我們的 &#3EB489Modrinth&r 頁面'><click:open_url:'%url%'><#3EB489>%url%</click></hover>&r&f。
+        &f
+Commands:
+  Clear:
+    Console: CONSOLE
+    Unknown: UNKNOWN

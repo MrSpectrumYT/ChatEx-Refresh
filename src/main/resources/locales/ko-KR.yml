@@ -1,0 +1,116 @@
+Messages:
+  Help:
+    Message: |-
+      &f
+      &f채팅 도움말:
+      &f● <hover:show_text:'&#F34723클릭하여 /%cmd% clear 실행'><click:run_command:'/%cmd% clear'>&#F34723/%cmd% clear</click></hover>&r &f— 채팅창을 비웁니다.
+      &f● <hover:show_text:'&#F34723클릭하여 /%cmd% help 실행'><click:run_command:'/%cmd% help'>&#F34723/%cmd% help</click></hover>&r &f— 채팅 도움말을 표시합니다.
+      &f● <hover:show_text:'&#F34723클릭하여 /%cmd% reload 실행'><click:run_command:'/%cmd% reload'>&#F34723/%cmd% reload</click></hover>&r &f— 플러그인을 다시 불러옵니다.
+      &f
+  Commands:
+    Reload:
+      Success: '&f설정, 언어 파일 및 데이터베이스를 성공적으로 다시 불러왔습니다!'
+    Clear:
+      Success: '&#9B2D30%clearer%&r&f 님이 채팅창을 청소했습니다!'
+  Chat:
+    AdDetected: '&f광고는 허용되지 않습니다!'
+    BlockedWord: '&f금지된 단어입니다!'
+    AdNotify: '&#9B2D30%player%&r &f님이 &#9B2D30%message%&r&f 입력을 시도했습니다!'
+    NoOneListens: '&f주변에 대화를 들을 플레이어가 없습니다! 전체 채팅 모드를 사용해 보세요!'
+    EmptyMessage: '&f빈 메시지는 보낼 수 없습니다!'
+  NoColorPermission: '&f기본 색상 코드를 사용할 권한이 없습니다!'
+  NoModifierPermission: '&f텍스트 서식 코드를 사용할 권한이 없습니다!'
+  NoHexPermission: '&fHEX 색상을 사용할 권한이 없습니다!'
+  NoGradientPermission: '&f그라데이션 색상을 사용할 권한이 없습니다!'
+  MagicBlocked: '&f난독화(매직) 색상을 사용할 권한이 없습니다!'
+  Integrity:
+    Config:
+      Loaded: config.yml 파일을 성공적으로 불러왔습니다!
+      Failed: 'config.yml 파일이 손상되었습니다: %error% — 파일은 수정되지 않았습니다! 이전/기본값을 사용합니다! 파일을 수정한 후 /chatex reload 명령어를 사용하세요.'
+    Locale:
+      Loaded: '%file% 언어 파일을 성공적으로 불러왔습니다!'
+      Failed: '%file% 언어 파일이 손상되었습니다: %error% — 파일은 수정되지 않았습니다! 이전/기본 영어 텍스트를 사용합니다! 파일을 수정한 후 /chatex reload 명령어를 사용하세요.'
+    Database:
+      Loaded: '%file% 데이터베이스를 성공적으로 불러왔습니다!'
+      Failed: '%file% 데이터베이스가 손상되었습니다: %error% — 파일은 수정되지 않았으며, 복구되기 전까지 저장되지 않습니다 (재시작 시 개인 색상이 초기화됩니다)! 파일을 수정한 후 /chatex reload 명령어를 사용하세요.'
+      SaveFailed: '%file% 데이터베이스가 손상되어 변경 사항이 디스크에 저장되지 않았습니다 (원본 파일 유지)! 파일을 수정한 후 /chatex reload 명령어를 사용하세요.'
+  Color:
+    PersonalActive: '&f개인 채팅 색상이 설정되어 있어 채팅에서 색상이나 서식을 사용할 수 없습니다! <hover:show_text:''<#9B2D30>클릭하여 채팅 색상 초기화''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r 명령어로 해제할 수 있습니다.'
+    Usage: |-
+      &f
+      &f채팅 색상 사용법:
+      &f● <hover:show_text:'&#F34723기본 색상 예시 입력'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— 기본 색상을 설정합니다.
+      &f● <hover:show_text:'&#F34723HEX 색상 예시 №1 입력'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX 색상을 설정합니다.
+      &f● <hover:show_text:'&#F34723HEX 색상 예시 №2 입력'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX 색상을 설정합니다.
+      &f● <hover:show_text:'&#F34723HEX 그라데이션 예시 입력'><click:suggest_command:'/color &#FF0000,#00FF00'>&#F34723/color &#F34723#&#F34723HEX1,&#F34723&&#F34723#&#F34723HEX2,...</click></hover>&r &f— HEX 그라데이션을 설정합니다.
+      &f● <hover:show_text:'&#F34723기본 그라데이션 예시 입력'><click:suggest_command:'/color &4,&f'>&#F34723/color &#F34723&&#F34723x1,&#F34723&&#F34723x2,...</click></hover>&r &f— 기본 그라데이션을 설정합니다.
+      &f● <hover:show_text:'&#F34723클릭하여 개인 색상 초기화'><click:run_command:'/color reset'>&#F34723/color reset</click></hover>&r &f— 색상을 초기화합니다.
+      &f
+      &f색상 설정 시 서식 코드(예: &#F34723&&#F34723l&r&f)는 쉼표나 공백 없이 색상 바로 뒤에 붙여야 하며, 그라데이션의 경우 마지막 색상 뒤에만 붙이세요!
+      &f
+    Set: '&f채팅 색상이 업데이트되었습니다!'
+    Invalid: '&f올바르지 않은 색상 코드입니다!'
+    Reset: '&f채팅 색상이 초기화되었습니다!'
+    OnlyPlayers: '&f플레이어만 이 명령어를 사용할 수 있습니다!'
+    GradientMinTwo: '&f그라데이션에는 최소 &#CA2C922개의 색상&r&f이 필요합니다!'
+  MiniMessage:
+    NoColor: '&fMiniMessage 색상을 사용할 권한이 없습니다!'
+    NoModifier: '&fMiniMessage 서식 태그를 사용할 권한이 없습니다!'
+    NoHex: '&fMiniMessage HEX 색상을 사용할 권한이 없습니다!'
+    NoMagic: '&fMiniMessage 난독화 태그를 사용할 권한이 없습니다!'
+    NoGradient: '&fMiniMessage 그라데이션 태그를 사용할 권한이 없습니다!'
+    NoRainbow: '&fMiniMessage 무지개 태그를 사용할 권한이 없습니다!'
+    NoTransition: '&fMiniMessage 전환 태그를 사용할 권한이 없습니다!'
+    NoShadow: '&fMiniMessage 그림자 태그를 사용할 권한이 없습니다!'
+    NoUrl: '&f채팅에서 클릭 가능한 링크를 사용할 권한이 없습니다!'
+    NoSuggest: '&f채팅에서 명령어 제안 태그를 사용할 권한이 없습니다!'
+    NoCommand: '&f채팅에서 명령어 실행 태그를 사용할 권한이 없습니다!'
+    NoCopy: '&f채팅에서 클립보드 복사 태그를 사용할 권한이 없습니다!'
+    NoHover: '&f채팅에서 호버(마우스 오버) 태그를 사용할 권한이 없습니다!'
+    NoInsertion: '&f채팅에서 텍스트 삽입 태그를 사용할 권한이 없습니다!'
+    NoKeybind: '&f채팅에서 키 바인딩 태그를 사용할 권한이 없습니다!'
+    NoFont: '&f채팅에서 폰트 태그를 사용할 권한이 없습니다!'
+    NoLang: '&f채팅에서 번역 태그를 사용할 권한이 없습니다!'
+    NoNewline: '&f채팅에서 줄바꿈 태그를 사용할 권한이 없습니다!'
+    NoPride: '&fMiniMessage 프라이드 태그를 사용할 권한이 없습니다!'
+    NoSprite: '&f채팅에서 스프라이트 태그를 사용할 권한이 없습니다!'
+    NoHead: '&f채팅에서 플레이어 머리 태그를 사용할 권한이 없습니다!'
+    NoNbt: '&f채팅에서 NBT/데이터 태그를 사용할 권한이 없습니다!'
+    NoSelector: '&f채팅에서 선택자 태그를 사용할 권한이 없습니다!'
+    NoScore: '&f채팅에서 스코어 태그를 사용할 권한이 없습니다!'
+    NoTag: '&f이 태그를 사용할 권한이 없습니다!'
+  CommandResult:
+    NoPermission: '&f이 명령어를 사용할 권한이 없습니다! 필요 권한: &#9B2D30%perm%&r&f.'
+    WrongUsage: '&f잘못된 사용법입니다! <hover:show_text:''&#F34723클릭하여 /%cmd% help 실행''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f 를 입력해 주세요!'
+  AntiSpam:
+    Denied: '&f도배는 금지되어 있습니다! &#CA2C92%time%초&r&f 후에 다시 시도해 주세요!'
+  Player:
+    Join: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f님이 게임에 접속했습니다!'
+    JoinFirstTime: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f님이 서버에 처음으로 접속했습니다!'
+    Kick: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f님이 게임에서 추방되었습니다!'
+    Quit: '&f● &#6495ED%prefix%%displayname%%suffix%&r &f님이 게임에서 퇴장했습니다!'
+  Plugin:
+    Enabled: ChatEx-Refresh 플러그인이 활성화되었습니다!
+    Disabled: ChatEx-Refresh 플러그인이 비활성화되었습니다!
+    bStats: 'bStats를 사용해 주셔서 감사합니다. 활성화되었습니다! 플러그인 ID: %id%.'
+    Hooked:
+      LuckPerms: LuckPerms와 성공적으로 연동되었습니다!
+      PlaceholderAPI: PlaceholderAPI와 성공적으로 연동되었습니다!
+    NoPermissions: 권한 플러그인을 찾을 수 없습니다! 기본 권한 설정을 사용합니다.
+  Update:
+    Available:
+      Console: 'Modrinth에 ChatEx-Refresh의 새 버전이 출시되었습니다! 현재 버전: %current%. 최신 버전: %latest%. 다운로드: %url%.'
+    UpToDate: 'ChatEx-Refresh가 최신 버전입니다! 버전: %current%.'
+    Failed: ChatEx-Refresh 업데이트 확인에 실패했습니다!
+    Notify:
+      Player: |-
+        &f
+        &f&#3EB489Modrinth&r&f에 &#3EB489ChatEx-Refresh&r &f의 새 버전이 출시되었습니다!
+        &f● 현재 버전: &#3EB489%current%&r&f.
+        &f● 최신 버전: &#3EB489%latest%&r&f.
+        &f● 다운로드: <hover:show_text:'&f클릭하여 &#3EB489Modrinth&r 페이지 열기'><click:open_url:'%url%'><#3EB489>%url%</click></hover>&r&f.
+        &f
+Commands:
+  Clear:
+    Console: CONSOLE
+    Unknown: UNKNOWN

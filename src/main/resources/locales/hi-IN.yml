@@ -1,0 +1,116 @@
+Messages:
+  Help:
+    Message: |-
+      &f
+      &fचैट के लिए सहायता:
+      &f● <hover:show_text:'&#F34723/%cmd% clear चलाने के लिए क्लिक करें'><click:run_command:'/%cmd% clear'>&#F34723/%cmd% clear</click></hover>&r &f— चैट साफ़ करता है।
+      &f● <hover:show_text:'&#F34723/%cmd% help चलाने के लिए क्लिक करें'><click:run_command:'/%cmd% help'>&#F34723/%cmd% help</click></hover>&r &f— चैट सहायता दिखाता है।
+      &f● <hover:show_text:'&#F34723/%cmd% reload चलाने के लिए क्लिक करें'><click:run_command:'/%cmd% reload'>&#F34723/%cmd% reload</click></hover>&r &f— प्लगइन को रीलोड करता है।
+      &f
+  Commands:
+    Reload:
+      Success: '&fकॉन्फ़िगरेशन, भाषाएँ और डेटाबेस सफलतापूर्वक रीलोड हो गए हैं!'
+    Clear:
+      Success: '&fचैट को &#9B2D30%clearer%&r&f द्वारा साफ़ किया गया!'
+  Chat:
+    AdDetected: '&fविज्ञापन (प्रचार) की अनुमति नहीं है!'
+    BlockedWord: '&fइस शब्द की अनुमति नहीं है!'
+    AdNotify: '&#9B2D30%player%&r &fने &#9B2D30%message%&r&f लिखने की कोशिश की!'
+    NoOneListens: '&fआपकी बात सुनने के लिए आपके आस-पास कोई खिलाड़ी नहीं है! सभी से बात करने के लिए ग्लोबल मोड का उपयोग करें!'
+    EmptyMessage: '&fआप खाली संदेश नहीं भेज सकते!'
+  NoColorPermission: '&fआपको पुराने (legacy) रंगों का उपयोग करने की अनुमति नहीं है!'
+  NoModifierPermission: '&fआपको टेक्स्ट फ़ॉर्मेटिंग कोड का उपयोग करने की अनुमति नहीं है!'
+  NoHexPermission: '&fआपको HEX रंगों का उपयोग करने की अनुमति नहीं है!'
+  NoGradientPermission: '&fआपको ग्रेडिएंट रंगों का उपयोग करने की अनुमति नहीं है!'
+  MagicBlocked: '&fआपको मैजिक (जादुई) रंग का उपयोग करने की अनुमति नहीं है!'
+  Integrity:
+    Config:
+      Loaded: config.yml सफलतापूर्वक लोड हो गया!
+      Failed: 'config.yml ख़राब है: %error% — फ़ाइल में कोई बदलाव नहीं किया गया है! पिछले/डिफ़ॉल्ट मान उपयोग किए जा रहे हैं! फ़ाइल को ठीक करें और /chatex reload का उपयोग करें।'
+    Locale:
+      Loaded: '%file% भाषा फ़ाइल सफलतापूर्वक लोड हो गई!'
+      Failed: '%file% भाषा फ़ाइल ख़राब है: %error% — फ़ाइल में कोई बदलाव नहीं किया गया है! पिछले/अंतर्निहित अंग्रेज़ी टेक्स्ट उपयोग किए जा रहे हैं! फ़ाइल को ठीक करें और /chatex reload का उपयोग करें।'
+    Database:
+      Loaded: '%file% डेटाबेस सफलतापूर्वक लोड हो गया!'
+      Failed: '%file% डेटाबेस ख़राब है: %error% — फ़ाइल में कोई बदलाव नहीं किया गया है और ठीक होने तक इसमें कुछ भी सहेजा नहीं जाएगा (रीस्टार्ट पर व्यक्तिगत रंग खो जाएंगे)! फ़ाइल को ठीक करें और /chatex reload का उपयोग करें।'
+      SaveFailed: '%file% डेटाबेस ख़राब है, इसलिए बदलाव डिस्क पर सहेजा नहीं गया (फ़ाइल को वैसा ही छोड़ दिया गया है)! फ़ाइल को ठीक करें और /chatex reload का उपयोग करें।'
+  Color:
+    PersonalActive: '&fआपका व्यक्तिगत चैट रंग सक्रिय है, इसलिए आप चैट में रंगों या टेक्स्ट फ़ॉर्मेटिंग का उपयोग नहीं कर सकते! इसे हटाने के लिए <hover:show_text:''<#9B2D30>अपना चैट रंग रीसेट करने के लिए क्लिक करें''><click:run_command:''/color reset''><#9B2D30>/color reset</click></hover>&r का उपयोग करें।'
+    Usage: |-
+      &f
+      &fरंगीन चैट का उपयोग:
+      &f● <hover:show_text:'&#F34723पुराने रंग का उदाहरण सुझाएं'><click:suggest_command:'/color &9'>&#F34723/color &#F34723&&#F34723x</click></hover>&r &f— पुराना रंग सेट करें।
+      &f● <hover:show_text:'&#F34723HEX रंग का उदाहरण №1 सुझाएं'><click:suggest_command:'/color &#FFAA00'>&#F34723/color &#F34723&&#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX रंग सेट करें।
+      &f● <hover:show_text:'&#F34723HEX रंग का उदाहरण №2 सुझाएं'><click:suggest_command:'/color #00AAFF'>&#F34723/color &#F34723#&#F34723HEXHEX</click></hover>&r &f— HEX रंग सेट करें।
+      &f● <hover:show_text:'&#F34723HEX ग्रेडिएंट का उदाहरण सुझाएं'><click:suggest_command:'/color &#FF0000,#00FF00'>&#F34723/color &#F34723#&#F34723HEX1,&#F34723&&#F34723#&#F34723HEX2,...</click></hover>&r &f— HEX ग्रेडिएंट सेट करें।
+      &f● <hover:show_text:'&#F34723पुराने ग्रेडिएंट का उदाहरण सुझाएं'><click:suggest_command:'/color &4,&f'>&#F34723/color &#F34723&&#F34723x1,&#F34723&&#F34723x2,...</click></hover>&r &f— पुराना ग्रेडिएंट सेट करें।
+      &f● <hover:show_text:'&#F34723व्यक्तिगत रंग रीसेट करने के लिए क्लिक करें'><click:run_command:'/color reset'>&#F34723/color reset</click></hover>&r &f— अपना रंग रीसेट करें।
+      &f
+      &fकोई भी रंग सेट करते समय, मॉडिफ़ायर (जैसे &#F34723&&#F34723l&r&f) बिना कॉमा या स्पेस के रंग के ठीक बाद रखे जाते हैं; ग्रेडिएंट के साथ, केवल अंतिम रंग के बाद!
+      &f
+    Set: '&fआपका चैट रंग अपडेट कर दिया गया है!'
+    Invalid: '&fयह एक मान्य रंग कोड नहीं है!'
+    Reset: '&fआपका चैट रंग रीसेट कर दिया गया है!'
+    OnlyPlayers: '&fकेवल खिलाड़ी ही इस कमांड का उपयोग कर सकते हैं!'
+    GradientMinTwo: '&fग्रेडिएंट के लिए कम से कम &#CA2C922 रंगों&r&f की आवश्यकता होती है!'
+  MiniMessage:
+    NoColor: '&fआपको MiniMessage रंगों का उपयोग करने की अनुमति नहीं है!'
+    NoModifier: '&fआपको MiniMessage फ़ॉर्मेटिंग टैग का उपयोग करने की अनुमति नहीं है!'
+    NoHex: '&fआपको MiniMessage HEX रंगों का उपयोग करने की अनुमति नहीं है!'
+    NoMagic: '&fआपको MiniMessage obfuscated टैग का उपयोग करने की अनुमति नहीं है!'
+    NoGradient: '&fआपको MiniMessage ग्रेडिएंट टैग का उपयोग करने की अनुमति नहीं है!'
+    NoRainbow: '&fआपको MiniMessage इंद्रधनुष (rainbow) टैग का उपयोग करने की अनुमति नहीं है!'
+    NoTransition: '&fआपको MiniMessage ट्रांज़िशन टैग का उपयोग करने की अनुमति नहीं है!'
+    NoShadow: '&fआपको MiniMessage शैडो (छाया) टैग का उपयोग करने की अनुमति नहीं है!'
+    NoUrl: '&fआपको चैट में क्लिक करने योग्य लिंक का उपयोग करने की अनुमति नहीं है!'
+    NoSuggest: '&fआपको चैट में कमांड सुझाव टैग का उपयोग करने की अनुमति नहीं है!'
+    NoCommand: '&fआपको चैट में कमांड चलाने वाले टैग का उपयोग करने की अनुमति नहीं है!'
+    NoCopy: '&fआपको चैट में क्लिपबोर्ड पर कॉपी करने वाले टैग का उपयोग करने की अनुमति नहीं है!'
+    NoHover: '&fआपको चैट में होवर टैग का उपयोग करने की अनुमति नहीं है!'
+    NoInsertion: '&fआपको चैट में इंसर्शन टैग का उपयोग करने की अनुमति नहीं है!'
+    NoKeybind: '&fआपको चैट में की-बाइंड टैग का उपयोग करने की अनुमति नहीं है!'
+    NoFont: '&fआपको चैट में फ़ॉन्ट टैग का उपयोग करने की अनुमति नहीं है!'
+    NoLang: '&fआपको चैट में अनुवाद (translatable) टैग का उपयोग करने की अनुमति नहीं है!'
+    NoNewline: '&fआपको चैट में नई लाइन टैग का उपयोग करने की अनुमति नहीं है!'
+    NoPride: '&fआपको MiniMessage प्राइड टैग का उपयोग करने की अनुमति नहीं है!'
+    NoSprite: '&fआपको चैट में स्प्राइट टैग का उपयोग करने की अनुमति नहीं है!'
+    NoHead: '&fआपको चैट में हेड (सिर) टैग का उपयोग करने की अनुमति नहीं है!'
+    NoNbt: '&fआपको चैट में NBT/डेटा टैग का उपयोग करने की अनुमति नहीं है!'
+    NoSelector: '&fआपको चैट में सेलेक्टर टैग का उपयोग करने की अनुमति नहीं है!'
+    NoScore: '&fआपको चैट में स्कोर टैग का उपयोग करने की अनुमति नहीं है!'
+    NoTag: '&fआपको इस टैग का उपयोग करने की अनुमति नहीं है!'
+  CommandResult:
+    NoPermission: '&fआपको इसके लिए अनुमति नहीं है! अनुमति: &#9B2D30%perm%&r&f.'
+    WrongUsage: '&fगलत उपयोग! कृपया <hover:show_text:''&#F34723/%cmd% help चलाने के लिए क्लिक करें''><click:run_command:''/%cmd% help''>&#F34723/%cmd% help</click></hover>&r&f टाइप करें!'
+  AntiSpam:
+    Denied: '&fस्पैम की अनुमति नहीं है! कृपया &#CA2C92%time% सेकंड&r&f और प्रतीक्षा करें!'
+  Player:
+    Join: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fखेल में शामिल हुए!'
+    JoinFirstTime: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fपहली बार सर्वर में शामिल हुए!'
+    Kick: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fको खेल से निकाल दिया गया!'
+    Quit: '&f● &#6495ED%prefix%%displayname%%suffix%&r &fने खेल छोड़ दिया!'
+  Plugin:
+    Enabled: ChatEx-Refresh अब सक्रिय है!
+    Disabled: ChatEx-Refresh अब निष्क्रिय है!
+    bStats: 'bStats का उपयोग करने के लिए धन्यवाद, यह सक्रिय हो गया है! प्लगइन ID: %id%.'
+    Hooked:
+      LuckPerms: LuckPerms के साथ सफलतापूर्वक जुड़ गया!
+      PlaceholderAPI: PlaceholderAPI के साथ सफलतापूर्वक जुड़ गया!
+    NoPermissions: कोई अनुमति प्लगइन नहीं मिला! डिफ़ॉल्ट अनुमतियों का उपयोग किया जा रहा है।
+  Update:
+    Available:
+      Console: 'Modrinth पर ChatEx-Refresh का नया संस्करण उपलब्ध है! वर्तमान संस्करण: %current%. नवीनतम संस्करण: %latest%. डाउनलोड: %url%.'
+    UpToDate: 'ChatEx-Refresh अप-टू-डेट है! संस्करण: %current%.'
+    Failed: ChatEx-Refresh के लिए अपडेट की जाँच करने में विफल!
+    Notify:
+      Player: |-
+        &f
+        &f&#3EB489Modrinth&r &fपर &#3EB489ChatEx-Refresh&r &fका नया संस्करण उपलब्ध है!
+        &f● वर्तमान संस्करण: &#3EB489%current%&r&f.
+        &f● नवीनतम संस्करण: &#3EB489%latest%&r&f.
+        &f● डाउनलोड: <hover:show_text:'&fहमारे &#3EB489Modrinth&r पेज को खोलने के लिए क्लिक करें'><click:open_url:'%url%'><#3EB489>%url%</click></hover>&r&f.
+        &f
+Commands:
+  Clear:
+    Console: CONSOLE
+    Unknown: UNKNOWN
