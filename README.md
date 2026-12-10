@@ -19,7 +19,7 @@
 - **Player Mentions** — highlights mentioned names (`@Player` or plain nickname) with configurable sound and separate local/global styles
 - **Personal Chat Color** — players can set their own chat color or gradient via `/color` (stored by UUID)
 - **Config & Data Integrity Protection** — never wipes broken YAML files on syntax errors; safely falls back until `/chatex reload`
-- **34 languages** — including English, Русский, Українська, Қазақша, and more
+- **40 languages** — including English, Русский, Українська, Қазақша, and more
 - **Async Logging** — non-blocking chat and ad logs with daily rotation
 - **Message formatting** — fully customizable with LuckPerms and PlaceholderAPI support
 
